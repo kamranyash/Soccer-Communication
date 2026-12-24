@@ -149,7 +149,7 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
       d += `C${start.x} ${start.y + half} ${via.x} ${via.y - half} ${via.x} ${via.y}`;
       const at = length();
       sizes.push([at * 0.45, big * 0.9], [at, via.w / 2]);
-      stops.push({ scroll: reach(via.y, 0.74), s: at }, { scroll: reach(via.y, 0.36), s: at });
+      stops.push({ scroll: reach(via.y, 0.74), s: at }, { scroll: reach(via.y, 0.2), s: at });
       from = via;
     }
 
