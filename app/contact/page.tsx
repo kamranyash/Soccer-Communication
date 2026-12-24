@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact us">
+      <PageHeader title="Contact us" photo="net">
         <p>Ask a question, report a post or profile, or tell us what&apos;s missing.</p>
       </PageHeader>
       <div className="page relative z-10 -mt-16 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">

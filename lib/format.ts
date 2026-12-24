@@ -107,10 +107,3 @@ export function excerpt(text: string, max = 155) {
 export function safePath(path?: string | null, fallback = '/') {
   return path && /^\/(?![/\\])/.test(path) ? path : fallback;
 }
-
-/** The artwork for a region, at the time of day something happens there. */
-export function sceneUrl(regionSlug?: string | null, date?: Date | string | null) {
-  const hour = date ? Number(toPacificInput(date).slice(11, 13)) : 12;
-  const time = hour < 11 ? 'morning' : hour < 16 ? 'day' : hour < 19 ? 'dusk' : 'night';
-  return regionSlug ? `/scenes/${regionSlug}-${time}.svg` : null;
-}

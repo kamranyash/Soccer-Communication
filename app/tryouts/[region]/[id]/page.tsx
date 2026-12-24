@@ -6,9 +6,9 @@ import Crest from '@/components/Crest';
 import JsonLd from '@/components/JsonLd';
 import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
-import { dateNote, DateTile, PostType, SpotCard } from '@/components/cards';
+import { dateNote, DateTile, POST_LIST, PostType, SpotCard } from '@/components/cards';
 import { Breadcrumbs } from '@/components/list-parts';
-import { formatDay, formatFullDay, formatTime, joinParts, sceneUrl } from '@/lib/format';
+import { excerpt, formatDay, formatFullDay, formatTime, joinParts } from '@/lib/format';
 import {
   agesLabel,
   getListing,
@@ -23,6 +23,7 @@ import {
 } from '@/lib/listings';
 import { openGraph } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
+import { regionPhoto } from '@/lib/photos';
 import { listSpots } from '@/lib/queries';
 import { breadcrumbs, listingEvents } from '@/lib/structured-data';
 
@@ -48,11 +49,9 @@ export function generateMetadata({ params }: Props): Metadata {
   const { listing } = load(params);
   const gender = listing.gender === 'Boys and girls' ? null : listing.gender;
   const title = `${joinParts(listing.club, agesLabel(listing.ages), gender).join(' ')} Tryouts, ${listing.region}`;
-  const description = joinParts(
-    `${listing.club} ${listingTitle(listing)}: ${summary(listing)}.`,
-    listing.note,
-    'Dates, field and a link to the club’s page.'
-  ).join(' ');
+  const description = excerpt(
+    joinParts(`${listing.club} ${listingTitle(listing)}: ${summary(listing)}.`, listing.note).join(' ')
+  );
   const { images: _default, ...og } = openGraph({ title, description, url: listingPath(listing) });
   return {
     title,
@@ -88,7 +87,7 @@ export default async function ListingPage({ params }: Props) {
           ],
         }}
       />
-      <Banner scene={sceneUrl(region.slug, sessionDate(next))} />
+      <Banner photo={regionPhoto(region.slug) ?? 'corner'} />
       <div className="page relative -mt-24 grid gap-6 pb-6 sm:-mt-28 lg:grid-cols-[1fr_21rem]">
         <article className="min-w-0 rounded-2xl bg-white p-5 shadow-card sm:p-9">
           <Breadcrumbs items={crumbs} />
@@ -171,7 +170,7 @@ export default async function ListingPage({ params }: Props) {
       {nearby.length > 0 && (
         <section className="page pt-10">
           <h2 className="text-heading">More in {region.inName}</h2>
-          <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={`mt-5 ${POST_LIST}`}>
             {nearby.map((spot) => (
               <li key={spot.id}>
                 <SpotCard spot={spot} as="h3" />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import FilterBar from '@/components/FilterBar';
 import PageHeader from '@/components/PageHeader';
 import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
-import { CoachCard, POST_GRID } from '@/components/cards';
+import { CoachCard, COACH_GRID } from '@/components/cards';
 import { listMetadata, readFilters, type SearchParams } from '@/lib/list-params';
 import { LEVELS, REGION_NAMES } from '@/lib/options';
 import { listCoaches } from '@/lib/queries';
@@ -24,7 +24,7 @@ export default async function CoachesPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader title="Club soccer coaches in Southern California">
+      <PageHeader title="Club soccer coaches in Southern California" photo="drone">
         <p>See who coaches where, what level they run and which spots they have open.</p>
       </PageHeader>
       <FilterBar
@@ -41,7 +41,7 @@ export default async function CoachesPage({ searchParams }: Props) {
         {total > 0 ? (
           <>
             <ResultCount total={total} one="coach" many="coaches" />
-            <ul className={POST_GRID}>
+            <ul className={COACH_GRID}>
               {items.map((coach) => (
                 <li key={coach.userId}>
                   <CoachCard coach={coach} />

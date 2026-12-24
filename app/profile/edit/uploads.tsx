@@ -104,7 +104,7 @@ export function PhotoUpload({
 
 export function VideoUpload({ media }: { media: { id: string; type: string; url: string }[] }) {
   const router = useRouter();
-  const [clips, setClips] = useState(media.filter((m) => m.type === 'VIDEO').map((m) => m.url));
+  const clips = media.filter((m) => m.type === 'VIDEO');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -114,7 +114,6 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
     try {
       const failed = 'The clip did not upload. Try again.';
       const config = await fetch('/api/upload/profile-video/config');
-      let url: string;
       if (config.ok) {
         // Straight to Cloudinary, because clips are too big to go through our server.
         const { cloudName, uploadPreset } = await config.json();
@@ -125,14 +124,12 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
         const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/video/upload`, { method: 'POST', body: form });
         const { secure_url } = await readJson(res, failed);
         await sendJson('/api/upload/profile-video', 'POST', { url: secure_url });
-        url = secure_url;
       } else {
         const form = new FormData();
         form.append('file', file);
         const res = await fetch('/api/upload/profile-video', { method: 'POST', body: form });
-        url = (await readJson(res, failed)).url;
+        await readJson(res, failed);
       }
-      setClips((prev) => [url, ...prev]);
       router.refresh();
     } catch (err) {
       setError((err as Error).message);
@@ -143,10 +140,9 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
 
   return (
     <section className="border-t border-socal-line pt-8">
-      <h2 className="text-heading">Highlights</h2>
+      <h2 className="text-heading">Clips</h2>
       <p className="mb-4 mt-2 max-w-[60ch] text-socal-slate">
-        Short clips work best. Members with a verified email can watch them on your profile. Clips save as soon as they
-        upload.
+        Short clips from your phone. For full games, add a link below. Clips save as soon as they upload.
       </p>
       <FileButton label="Add a clip" accept="video/*" busy={busy} onFile={upload} />
       {error && (
@@ -156,13 +152,49 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
       )}
       {clips.length > 0 && (
         <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-          {clips.map((url, i) => (
-            <li key={url}>
-              <video src={url} controls playsInline preload="metadata" aria-label={`Clip ${i + 1}`} className="aspect-video w-full rounded-lg bg-socal-ink" />
+          {clips.map((clip, i) => (
+            <li key={clip.id}>
+              <video src={clip.url} controls playsInline preload="metadata" aria-label={`Clip ${i + 1}`} className="aspect-video w-full rounded-lg bg-socal-ink" />
+              <RemoveMedia id={clip.id} label={`clip ${i + 1}`} />
             </li>
           ))}
         </ul>
       )}
     </section>
+  );
+}
+
+/** Takes a clip or link off the profile, after a second press. */
+export function RemoveMedia({ id, label }: { id: string; label: string }) {
+  const router = useRouter();
+  const [state, setState] = useState<'idle' | 'sure' | 'busy'>('idle');
+  const [error, setError] = useState('');
+
+  const press = async () => {
+    if (state === 'idle') return setState('sure');
+    setState('busy');
+    try {
+      await sendJson('/api/profile/media', 'DELETE', { id });
+      router.refresh();
+    } catch (err) {
+      setError((err as Error).message);
+      setState('idle');
+    }
+  };
+
+  return (
+    <span>
+      <button
+        type="button"
+        onClick={press}
+        onBlur={() => state === 'sure' && setState('idle')}
+        disabled={state === 'busy'}
+        aria-label={state === 'sure' ? undefined : `Remove ${label}`}
+        className={`py-2 font-semibold hover:underline ${state === 'idle' ? 'text-socal-blue' : 'text-socal-red'}`}
+      >
+        {state === 'idle' ? 'Remove' : state === 'sure' ? 'Press again to remove' : 'Removing'}
+      </button>
+      {error && <span role="alert" className="ml-3 text-socal-red">{error}</span>}
+    </span>
   );
 }

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Page not found' };
 export default function NotFound() {
   return (
     <>
-      <PageHeader title="This page isn’t here" />
+      <PageHeader title="This page isn’t here" photo="ball" />
       <div className="page relative z-10 -mt-24">
       <EmptyState
         title="Try one of these instead"

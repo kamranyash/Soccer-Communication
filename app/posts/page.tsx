@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import FilterBar from '@/components/FilterBar';
 import PageHeader from '@/components/PageHeader';
+import TryoutLinks from '@/components/TryoutLinks';
 import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
-import { SpotCard, POST_GRID } from '@/components/cards';
+import { SpotCard, POST_LIST } from '@/components/cards';
 import { listMetadata, readFilters, type SearchParams } from '@/lib/list-params';
 import { LEVELS, POST_TYPES, REGION_NAMES, TRYOUT_AGES } from '@/lib/options';
 import { listSpots } from '@/lib/queries';
@@ -59,7 +60,7 @@ export default async function PostsPage({ searchParams }: Props) {
         {total > 0 ? (
           <>
             <ResultCount total={total} one="tryout or guest spot" many="tryouts and guest spots" />
-            <ul className={POST_GRID}>
+            <ul className={POST_LIST}>
               {items.map((spot) => (
                 <li key={spot.id}>
                   <SpotCard spot={spot} />
@@ -89,6 +90,9 @@ export default async function PostsPage({ searchParams }: Props) {
             you by position before they post.
           </EmptyState>
         )}
+        <div className="mt-14">
+          <TryoutLinks />
+        </div>
       </div>
     </>
   );

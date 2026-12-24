@@ -12,7 +12,7 @@ const nextConfig = {
   experimental: {
     // Share images read these from disk, which the bundler can't see.
     outputFileTracingIncludes: {
-      '/**/opengraph-image': ['./assets/fonts/**', './public/scenes/**'],
+      '/**/opengraph-image': ['./assets/fonts/**', './public/photos/share-*.jpg', './public/wordmark.svg'],
     },
   },
   async headers() {

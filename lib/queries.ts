@@ -38,7 +38,13 @@ const coachCard = {
   teamName: true,
   level: true,
   region: true,
+  record: true,
 } satisfies Prisma.CoachProfileSelect;
+
+const media = {
+  select: { id: true, type: true, url: true, caption: true },
+  orderBy: { createdAt: 'desc' },
+} as const;
 
 const postCard = {
   id: true,
@@ -74,6 +80,7 @@ export type Filters = {
   level?: string;
   region?: string;
   ageGroup?: string;
+  gender?: 'Boys' | 'Girls';
   position?: string;
   type?: string;
   sort?: string;
@@ -172,6 +179,8 @@ export async function listSpots(f: Filters, pageSize = PAGE_SIZE): Promise<{ ite
   if (f.ageGroup) {
     and.push({ OR: [f.ageGroup, f.ageGroup.replace('U', 'U-'), `${f.ageGroup.slice(1)}U`].flatMap(mentions) });
   }
+  // Nor one for boys or girls.
+  if (f.gender) and.push({ OR: mentions(f.gender) });
   const where: Prisma.PostWhereInput = {
     status: 'active',
     ...((f.type === 'TRYOUT' || f.type === 'GUEST_PLAYER') && { type: f.type }),
@@ -228,8 +237,8 @@ export const getCoach = cache(async (userId: string, signedIn: boolean) =>
     where: { userId, ...listed },
     select: {
       ...coachCard,
-      record: true,
       bio: true,
+      media,
       contactEmail: signedIn,
       contactPhone: signedIn,
       posts: {
@@ -250,7 +259,7 @@ export const getPlayerForMember = cache(async (userId: string) =>
       bio: true,
       contactEmail: true,
       contactPhone: true,
-      media: { select: { id: true, type: true, url: true, caption: true }, orderBy: { createdAt: 'desc' } },
+      media,
     },
   })
 );
@@ -275,14 +284,14 @@ export const getOwnPlayer = (userId: string) =>
       team: true,
       position: true,
       ageGroup: true,
-      media: { select: { id: true, type: true, url: true, caption: true }, orderBy: { createdAt: 'desc' } },
+      media,
     },
   });
 
 export const getOwnCoach = (userId: string) =>
   prisma.coachProfile.findUnique({
     where: { userId },
-    select: { ...ownFields, club: true, teamName: true, record: true },
+    select: { ...ownFields, club: true, teamName: true, record: true, media },
   });
 
 export type OwnPlayer = NonNullable<Awaited<ReturnType<typeof getOwnPlayer>>>;

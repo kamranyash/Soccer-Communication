@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-socal-mist font-sans text-[1.0625rem] leading-relaxed text-socal-ink antialiased;
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-socal-ink antialiased;
   }
 
   h1,
@@ -64,22 +64,51 @@
 
   a.card,
   .card-link {
-    @apply transition duration-200 hover:-translate-y-1 hover:shadow-lift;
+    @apply transition-shadow duration-150 hover:shadow-[0_0_0_2px_#1a56db];
   }
 
   .chip {
-    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold leading-tight;
+    @apply inline-flex items-center whitespace-nowrap rounded px-2 py-1 text-sm font-semibold leading-tight;
   }
 
-  /* Evening sky, from overhead down to the ridgeline. */
-  .sky {
-    background: linear-gradient(#0b1636, #15307a 36%, #4a559c 60%, #c07d92 82%, #ffb98a);
-  }
-
+  /* Real grass, from above. */
   .turf {
-    background: repeating-linear-gradient(90deg, #1f9150 0 2.75rem, #1b8449 2.75rem 5.5rem);
+    background: #3f5f2c url('/photos/grass-900.webp') center / cover;
   }
 
+  /* Space above the footer, unless the page ends in its own full-width section. */
+  main > .page:last-child {
+    padding-bottom: 4rem;
+  }
+
+  .guide h2 {
+    @apply mt-11 text-heading;
+  }
+  .guide p {
+    @apply mt-3.5 max-w-[65ch];
+  }
+  .guide ul {
+    @apply mt-3.5 max-w-[65ch] list-disc space-y-2 pl-5 marker:text-socal-slate;
+  }
+  .guide table {
+    @apply mt-5 w-full max-w-2xl border-b border-socal-line text-left leading-snug;
+  }
+  .guide .dates {
+    @apply whitespace-nowrap text-[0.9rem] sm:text-base;
+  }
+  .guide th,
+  .guide td {
+    @apply py-2.5 pr-3 align-top last:pr-0;
+  }
+  .guide thead th {
+    @apply text-sm text-socal-slate;
+  }
+  .guide tbody tr {
+    @apply border-t border-socal-line;
+  }
+  .guide :is(p, li, th) > a {
+    @apply font-semibold text-socal-blue underline decoration-socal-blue/40 underline-offset-4 hover:decoration-socal-blue;
+  }
   .link {
     @apply font-medium text-socal-blue underline decoration-socal-blue/35 underline-offset-[3px] hover:decoration-socal-blue;
   }
@@ -109,39 +138,37 @@
   }
 }
 
-/* Homepage: the floodlights come on, the lineup drops in, the open spot is lit. */
-@keyframes lamp-on {
-  0%, 18%, 30% { opacity: 0; }
-  12%, 24%, 46%, 100% { opacity: 1; }
+@keyframes keeper {
+  from { transform: translateX(-70%) rotate(-3deg); }
+  to { transform: translateX(70%) rotate(3deg); }
 }
 
-@keyframes shirt-in {
-  from { transform: translateY(-3.5rem); opacity: 0; }
-  60% { transform: translateY(0.25rem); opacity: 1; }
+.keeper {
+  animation: keeper 1.5s ease-in-out infinite alternate;
 }
 
-@keyframes spot-pulse {
-  50% { opacity: 0.7; }
+/* The logo bear notices you. */
+@keyframes ear-twitch {
+  30% { transform: rotate(-9deg) scale(1.08); }
+  60% { transform: rotate(6deg); }
 }
 
-.lamp {
-  animation: lamp-on 700ms linear backwards;
-  animation-delay: var(--delay, 0ms);
+@keyframes blink {
+  50% { transform: scaleY(0.08); }
 }
 
-.shirt-in {
-  animation: shirt-in 520ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
-  animation-delay: calc(var(--i) * 45ms + 250ms);
+.bear-ear,
+.bear-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.beam {
-  transition: left 550ms cubic-bezier(0.6, 0, 0.2, 1), top 550ms cubic-bezier(0.6, 0, 0.2, 1),
-    width 550ms cubic-bezier(0.6, 0, 0.2, 1);
-  animation: lamp-on 600ms linear 900ms backwards;
+a:hover .bear-ear {
+  animation: ear-twitch 420ms ease-out;
 }
 
-.open-shirt {
-  animation: spot-pulse 2.4s ease-in-out infinite;
+a:hover .bear-eyes {
+  animation: blink 220ms ease-in-out 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

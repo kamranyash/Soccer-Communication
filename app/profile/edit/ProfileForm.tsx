@@ -8,6 +8,8 @@ import Notice from '@/components/Notice';
 import { AGE_GROUPS, LEVELS, POSITION_NAMES, REGION_NAMES } from '@/lib/options';
 import type { OwnCoach, OwnPlayer } from '@/lib/queries';
 import { formValues, sendJson } from '@/lib/submit';
+import Links from './Links';
+import RecordFields from './RecordFields';
 import { PhotoUpload, VideoUpload } from './uploads';
 
 export default function ProfileForm({ player, coach }: { player: OwnPlayer | null; coach: OwnCoach | null }) {
@@ -50,13 +52,24 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
             <>
               <TextField label="Club" name="club" maxLength={120} autoComplete="organization" defaultValue={coach.club ?? ''} />
               <TextField label="Team" name="teamName" maxLength={120} defaultValue={coach.teamName ?? ''} />
-              <TextField label="Record" name="record" maxLength={60} placeholder="12-3-2" defaultValue={coach.record ?? ''} />
             </>
           )}
           <SelectField label="Level" name="level" options={LEVELS} placeholder="Choose one" defaultValue={profile.level ?? ''} />
           <SelectField label="Region" name="region" options={REGION_NAMES} placeholder="Choose one" defaultValue={profile.region ?? ''} />
         </div>
-        <TextArea label="About" name="bio" rows={5} maxLength={3000} defaultValue={profile.bio ?? ''} />
+        {coach && <RecordFields record={coach.record} />}
+        <TextArea
+          label="About"
+          name="bio"
+          rows={6}
+          maxLength={3000}
+          hint={
+            coach
+              ? 'Worth covering: your license, years coaching, practice nights and fields, how your team plays, what you’re looking for.'
+              : 'Worth covering: stronger foot, other positions, grad year, height, what kind of team you want.'
+          }
+          defaultValue={profile.bio ?? ''}
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField label="Contact email" name="contactEmail" type="email" maxLength={200} defaultValue={profile.contactEmail ?? ''} />
           <TextField label="Contact phone" name="contactPhone" type="tel" maxLength={40} defaultValue={profile.contactPhone ?? ''} />
@@ -86,6 +99,7 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
       </form>
 
       {player && <VideoUpload media={player.media} />}
+      <Links media={profile.media} isCoach={!!coach} />
     </div>
   );
 }

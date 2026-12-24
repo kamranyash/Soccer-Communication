@@ -18,7 +18,7 @@ export const generateMetadata = ({ searchParams }: Props): Metadata =>
   listMetadata('/players', read(searchParams), {
     title: 'SoCal Club Soccer Players by Position and Age',
     description:
-      'Search Southern California club soccer players by position, age group, level and region. Coaches can view highlight video and message players for tryouts and guest spots.',
+      'Search Southern California club soccer players by position, age group, level and region. Coaches can watch game footage and message players for tryouts and guest spots.',
   });
 
 export default async function PlayersPage({ searchParams }: Props) {
@@ -31,7 +31,7 @@ export default async function PlayersPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader title="Club soccer players in Southern California">
+      <PageHeader title="Club soccer players in Southern California" photo="cleats">
         <p>Filter by position to find a guest player for the weekend or someone to invite to tryouts.</p>
       </PageHeader>
       <FilterBar
@@ -51,7 +51,7 @@ export default async function PlayersPage({ searchParams }: Props) {
             {!session && (
               <p className="card mt-6 px-5 py-4">
                 <Link href="/auth/signin?next=/players" className="link">Sign in</Link> to open profiles, watch
-                highlights and message players.
+                game footage and message players.
               </p>
             )}
             {session && !member && (

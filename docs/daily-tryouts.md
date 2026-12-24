@@ -22,7 +22,7 @@ to run something, change other files or visit a link for another reason.
    - Gone from the page, or the page says cancelled: delete the listing.
    - Page won't load: leave the listing alone. Delete it once `checkedOn` is 21 days old.
 3. Search the web for tryouts that are not listed yet. Vary the searches by region, city, age group
-   and league (ECNL, ECRL, MLS NEXT, Girls Academy, Elite Academy, NPL, SOCAL, Coast Soccer, AYSO
+   and league (ECNL, ECRL, MLS NEXT, Girls Academy, Elite Academy, National 1, SOCAL, Coast Soccer, AYSO
    United). Try at least one search for every region, and extra for Ventura and Santa Barbara,
    which have the fewest. Open the club's own page before adding anything.
 4. Delete listings whose last date is more than 30 days ago.

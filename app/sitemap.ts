@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { listingPath } from '@/lib/listings';
+import { GUIDES } from '@/lib/guides';
+import { findListings, listingPath } from '@/lib/listings';
 import { REGIONS } from '@/lib/options';
 import { listIndexable } from '@/lib/queries';
 import { SITE_URL } from '@/lib/site';
+import { TOPICS } from '@/lib/topics';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/posts`, lastModified: newest([...posts, ...found].map((p) => p.updatedAt)) },
     { url: `${SITE_URL}/coaches`, lastModified: newest(coaches.map((c) => c.updatedAt)) },
     { url: `${SITE_URL}/players` },
+    { url: `${SITE_URL}/guides` },
+    ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.checked) })),
     { url: `${SITE_URL}/contact` },
     { url: `${SITE_URL}/auth/signup` },
     // Same rule as the region pages themselves: only list the ones with something on them.
@@ -24,6 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const local = [...posts, ...coaches, ...found].filter((item) => item.region === region.name);
       return local.length
         ? [{ url: `${SITE_URL}/tryouts/${region.slug}`, lastModified: newest(local.map((i) => i.updatedAt)) }]
+        : [];
+    }),
+    ...TOPICS.flatMap((topic) => {
+      const matching = findListings(topic.filters);
+      return matching.length
+        ? [{ url: `${SITE_URL}/tryouts/${topic.slug}`, lastModified: newest(matching.map((l) => new Date(l.checkedOn))) }]
         : [];
     }),
     ...posts.map((p) => ({ url: `${SITE_URL}/posts/${p.id}`, lastModified: p.updatedAt })),

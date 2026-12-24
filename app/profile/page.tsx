@@ -4,12 +4,15 @@ import Banner from '@/components/Banner';
 import Crest from '@/components/Crest';
 import Disc from '@/components/Disc';
 import Notice from '@/components/Notice';
-import { ContactDetails, Facts, Highlights } from '@/components/ProfileParts';
+import Footage from '@/components/Footage';
+import { ContactDetails, Facts, Seasons, TeamLinks } from '@/components/ProfileParts';
 import VerifyNotice from '@/components/VerifyNotice';
 import { PlayerShirt } from '@/components/cards';
-import { fullName, sceneUrl } from '@/lib/format';
+import { fullName } from '@/lib/format';
 import { regionByName } from '@/lib/options';
+import { regionPhoto } from '@/lib/photos';
 import { getOwnCoach, getOwnPlayer } from '@/lib/queries';
+import { latestRecord } from '@/lib/record';
 import { requireUser } from '@/lib/session';
 import DeleteAccount from './DeleteAccount';
 
@@ -29,7 +32,7 @@ export default async function ProfilePage() {
     ? [
         { label: 'Team', value: coach.teamName },
         { label: 'Level', value: coach.level },
-        { label: 'Record', value: coach.record },
+        { label: 'Record', value: latestRecord(coach.record) },
         { label: 'Region', value: coach.region },
       ]
     : [
@@ -43,12 +46,12 @@ export default async function ProfilePage() {
     ...(coach && !coach.club ? ['club'] : []),
     ...facts.filter((f) => !f.value && f.label !== 'Record').map((f) => f.label.toLowerCase()),
     ...(profile?.photoUrl ? [] : ['photo']),
-    ...(player && !player.media.length ? ['highlight video'] : []),
+    ...(player && !player.media.length ? ['game footage'] : []),
   ];
 
   return (
     <>
-      <Banner turf={!isCoach} scene={isCoach ? sceneUrl(regionByName(profile?.region)?.slug) : null} />
+      <Banner photo={(isCoach && regionPhoto(regionByName(profile?.region)?.slug)) || 'grass'} />
       <div className="page relative -mt-24 max-w-5xl pb-12 sm:-mt-28">
       <div className="space-y-9 rounded-2xl bg-white p-5 shadow-card sm:p-9">
         {!user.emailVerified ? (
@@ -102,7 +105,9 @@ export default async function ProfilePage() {
           <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{profile.bio}</p>
         </section>
       )}
-      {player && <Highlights media={player.media} name={name} />}
+      {coach && <Seasons record={coach.record} />}
+      {coach && <TeamLinks media={coach.media} />}
+      {player && <Footage media={player.media} name={name} />}
       {(profile?.contactEmail || profile?.contactPhone) && (
         <section>
           <h2 className="mb-3 text-heading">Contact details members see</h2>

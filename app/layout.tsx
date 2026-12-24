@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Barlow, Barlow_Condensed } from 'next/font/google';
+import { Libre_Franklin } from 'next/font/google';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { openGraph } from '@/lib/metadata';
@@ -7,17 +7,8 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import { Providers } from './providers';
 import './globals.css';
 
-// Barlow is drawn from California's highway signs and license plates.
-const body = Barlow({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
-});
-const display = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-display',
-});
+// Franklin Gothic set the sports pages of American newspapers for most of a century. This is its open version.
+const franklin = Libre_Franklin({ subsets: ['latin'], variable: '--font-franklin' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={franklin.variable}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

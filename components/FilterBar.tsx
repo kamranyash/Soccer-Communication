@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 export type FilterField = {
@@ -27,6 +27,8 @@ export default function FilterBar({
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const [pending, startTransition] = useTransition();
   const active = fields.some((f) => values[f.name]);
+  // On a phone the menus stay folded until asked for.
+  const [open, setOpen] = useState(() => fields.some((f) => f.options && values[f.name]));
 
   const go = (url: string) => startTransition(() => router.replace(url, { scroll: false }));
 
@@ -57,9 +59,9 @@ export default function FilterBar({
       }}
       className="page relative z-10 -mt-16"
     >
-      <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-2xl bg-white p-5 shadow-lift lg:flex lg:items-end">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl bg-white p-4 shadow-lift sm:p-5 lg:flex lg:items-end">
         {fields.map((field) => (
-          <div key={field.name} className={field.options ? 'min-w-0 lg:flex-1' : 'col-span-2 lg:flex-[1.5]'}>
+          <div key={field.name} className={field.options ? `min-w-0 lg:block lg:flex-1 ${open ? '' : 'hidden sm:block'}` : 'col-span-2 lg:flex-[1.5]'}>
             <label htmlFor={`filter-${field.name}`} className="field-label">
               {field.label}
             </label>
@@ -99,6 +101,11 @@ export default function FilterBar({
             )}
           </div>
         ))}
+        {!open && (
+          <button type="button" aria-expanded={false} onClick={() => setOpen(true)} className="btn-outline col-span-2 !py-2 sm:hidden">
+            Filter by {fields.filter((f) => f.options).slice(0, 2).map((f) => f.label.toLowerCase()).join(', ')} and more
+          </button>
+        )}
         <noscript>
           <button className="btn-primary">Apply</button>
         </noscript>

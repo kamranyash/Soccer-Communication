@@ -1,4 +1,4 @@
-import { excerpt, formatDay, formatTime, joinParts, sceneUrl } from '@/lib/format';
+import { excerpt, formatDay, formatTime, joinParts } from '@/lib/format';
 import { ogImage, ogSize } from '@/lib/og-image';
 import { postTypeLabel, regionByName } from '@/lib/options';
 import { getPost } from '@/lib/queries';
@@ -12,7 +12,7 @@ export default async function Image({ params }: { params: { postId: string } }) 
   if (!post) return new Response('Not found', { status: 404 });
   return ogImage({
     label: postTypeLabel(post.type),
-    scene: sceneUrl(regionByName(post.region)?.slug, post.date),
+    region: regionByName(post.region)?.slug,
     title: excerpt(post.title, 90),
     detail: excerpt(
       joinParts(

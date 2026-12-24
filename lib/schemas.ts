@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { REGION_NAMES } from './options';
+import { formatRecord, parseRecord } from './record';
 
 const optionalText = (max: number) =>
   z
@@ -42,5 +43,5 @@ export const coachSchema = z.object({
   ...profileFields,
   club: optionalText(120),
   teamName: optionalText(120),
-  record: optionalText(60),
+  record: optionalText(1500).transform((v) => formatRecord(parseRecord(v)) || null),
 });

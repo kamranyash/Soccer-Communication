@@ -1,4 +1,4 @@
-import { excerpt, formatDay, joinParts, sceneUrl } from '@/lib/format';
+import { excerpt, formatDay, joinParts } from '@/lib/format';
 import { getListing, listingTitle, nextSession, sessionDate } from '@/lib/listings';
 import { ogImage, ogSize } from '@/lib/og-image';
 import { regionByName } from '@/lib/options';
@@ -15,7 +15,7 @@ export default function Image({ params }: { params: { id: string } }) {
   const prefix = { on: '', from: 'Starting ', week: 'Week of ' }[listing.starts];
   return ogImage({
     label: 'Tryout',
-    scene: sceneUrl(regionByName(listing.region)?.slug, date),
+    region: regionByName(listing.region)?.slug,
     title: excerpt(`${listing.club} ${listingTitle(listing)}`, 90),
     detail: excerpt(joinParts(`${prefix}${formatDay(date)}`, next.place ?? listing.region).join(' · '), 100),
   });

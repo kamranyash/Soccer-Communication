@@ -82,6 +82,8 @@ export const LEVELS = [
   'Girls Academy',
   'Elite Academy',
   'E64',
+  'National 1',
+  // Ended in 2026. Still on some profiles.
   'NPL',
   'SOCAL',
   'SCDSL',

@@ -17,7 +17,7 @@ export default async function MessagesPage() {
 
   return (
     <>
-      <PageHeader title="Messages" />
+      <PageHeader title="Messages" photo="net" />
       <div className="page relative z-10 -mt-16 max-w-3xl">
       {!user.emailVerified && (
         <div className="card mb-4 p-4">

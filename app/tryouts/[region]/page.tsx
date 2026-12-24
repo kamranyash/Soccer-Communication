@@ -4,13 +4,17 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
+import TopicPage, { topicMetadata } from '@/components/TopicPage';
 import { EmptyState } from '@/components/list-parts';
-import { CoachCard, SpotCard } from '@/components/cards';
+import { CoachCard, POST_LIST, SpotCard } from '@/components/cards';
 import { openGraph } from '@/lib/metadata';
 import { REGIONS, regionBySlug, type Region } from '@/lib/options';
+import { regionPhoto } from '@/lib/photos';
 import { listCoaches, listSpots } from '@/lib/queries';
 import { breadcrumbs } from '@/lib/structured-data';
+import { topicBySlug } from '@/lib/topics';
 
+/** A region, or a topic such as u13, girls or ecnl. */
 type Props = { params: { region: string } };
 
 const load = cache(async (region: string) => {
@@ -23,6 +27,8 @@ function find(params: Props['params']): Region {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const topic = topicBySlug(params.region);
+  if (topic) return topicMetadata(topic);
   const region = find(params);
   const { posts, coaches } = await load(region.name);
   const title = `Club Soccer Tryouts in ${region.searchName}`;
@@ -41,6 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function RegionPage({ params }: Props) {
+  const topic = topicBySlug(params.region);
+  if (topic) return <TopicPage topic={topic} />;
   const region = find(params);
   const { posts, coaches } = await load(region.name);
   const filterQuery = new URLSearchParams({ region: region.name });
@@ -56,17 +64,17 @@ export default async function RegionPage({ params }: Props) {
           ]),
         }}
       />
-      <PageHeader title={`Club soccer tryouts in ${region.inName}`} scene={`/scenes/${region.slug}-dusk.svg`}>
+      <PageHeader title={`Club soccer tryouts in ${region.inName}`} photo={regionPhoto(region.slug) ?? 'corner'} flat>
         <p>{region.intro}</p>
       </PageHeader>
 
-      <div className="page relative z-10 -mt-16 grid gap-x-10 gap-y-12 lg:grid-cols-[1fr_18rem]">
+      <div className="page grid gap-x-12 gap-y-12 pt-8 sm:pt-12 lg:grid-cols-[1fr_18rem]">
         <div className="min-w-0 space-y-14">
           <section>
             <h2 className="sr-only">Open spots</h2>
             {posts.total > 0 ? (
               <>
-                <ul className="grid gap-6 sm:grid-cols-2">
+                <ul className={POST_LIST}>
                   {posts.items.map((spot) => (
                     <li key={spot.id}>
                       <SpotCard spot={spot} as="h3" />
@@ -97,7 +105,7 @@ export default async function RegionPage({ params }: Props) {
           {coaches.total > 0 && (
             <section>
               <h2 className="text-heading">Coaches in {region.inName}</h2>
-              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {coaches.items.map((coach) => (
                   <li key={coach.userId}>
                     <CoachCard coach={coach} as="h3" />

@@ -72,6 +72,7 @@ export function findListings(f: Filters): Listing[] {
     if (!upcomingSessions(l).length) return false;
     if (f.region && l.region !== f.region) return false;
     if (f.level && !l.levels.includes(f.level)) return false;
+    if (f.gender && !l.gender?.toLowerCase().includes(f.gender.toLowerCase())) return false;
     if (f.ageGroup && !l.ages.includes(f.ageGroup)) return false;
     const text = [l.club, listingTitle(l), ...l.ages, ...l.levels, l.region, ...l.sessions.map((s) => s.place), l.note]
       .join(' ')

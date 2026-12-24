@@ -5,13 +5,15 @@ import Crest from '@/components/Crest';
 import Disc from '@/components/Disc';
 import JsonLd from '@/components/JsonLd';
 import MessageButton from '@/components/MessageButton';
-import { ContactDetails, Facts } from '@/components/ProfileParts';
+import { ContactDetails, Facts, Seasons, TeamLinks } from '@/components/ProfileParts';
 import { Breadcrumbs } from '@/components/list-parts';
-import { PostCard } from '@/components/cards';
+import { POST_LIST, PostCard } from '@/components/cards';
 import { excerpt, fullName, joinParts } from '@/lib/format';
 import { openGraph } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
+import { regionPhoto } from '@/lib/photos';
 import { getCoach } from '@/lib/queries';
+import { latestRecord } from '@/lib/record';
 import { getSession, isMember } from '@/lib/session';
 import { SITE_URL } from '@/lib/site';
 import { breadcrumbs } from '@/lib/structured-data';
@@ -29,11 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { coach } = await load(params.userId);
   const name = fullName(coach, 'Coach');
   const title = joinParts(name, coach.club && `${coach.club} Soccer Coach`.replace(/soccer soccer/i, 'Soccer')).join(', ');
+  const about = `${name} coaches ${joinParts(coach.teamName, coach.level, coach.club).join(', ') || 'club soccer'} in ${
+    regionByName(coach.region)?.inName ?? 'Southern California'
+  }.`;
+  // A one-line bio says too little by itself.
   const description = excerpt(
-    coach.bio ||
-      `${name} coaches ${joinParts(coach.teamName, coach.level, coach.club).join(', ') || 'club soccer'} in ${
-        regionByName(coach.region)?.inName ?? 'Southern California'
-      }. See open tryouts and guest player spots and send a message.`
+    coach.bio && coach.bio.length > 80
+      ? coach.bio
+      : joinParts(about, coach.bio, 'See open tryouts and guest player spots and send a message.').join(' ')
   );
   return {
     title,
@@ -77,7 +82,7 @@ export default async function CoachPage({ params }: Props) {
           ],
         }}
       />
-      <Banner scene={region && `/scenes/${region.slug}-dusk.svg`} />
+      <Banner photo={regionPhoto(region?.slug) ?? 'corner'} />
       <div className="page relative -mt-24 grid gap-6 pb-12 sm:-mt-28 lg:grid-cols-[1fr_21rem]">
         <div className="min-w-0 space-y-9 rounded-2xl bg-white p-5 shadow-card sm:p-9">
           <Breadcrumbs
@@ -101,7 +106,7 @@ export default async function CoachPage({ params }: Props) {
             items={[
               { label: 'Team', value: coach.teamName },
               { label: 'Level', value: coach.level },
-              { label: 'Record', value: coach.record },
+              { label: 'Record', value: latestRecord(coach.record) },
               { label: 'Region', value: coach.region },
             ]}
           />
@@ -111,10 +116,12 @@ export default async function CoachPage({ params }: Props) {
               <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{coach.bio}</p>
             </section>
           )}
+          <Seasons record={coach.record} />
+          <TeamLinks media={coach.media} />
           <section>
             <h2 className="text-heading">Open spots</h2>
             {coach.posts.length > 0 ? (
-              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
+              <ul className={`mt-4 ${POST_LIST}`}>
                 {coach.posts.map((post) => (
                   <li key={post.id}>
                     <PostCard post={post} as="h3" />

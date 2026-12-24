@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BallField from '@/components/BallField';
 import JsonLd from '@/components/JsonLd';
-import { Floodlight, Ridgeline } from '@/components/Evening';
-import OpenSpot from '@/components/OpenSpot';
-import { PlayerCard, PostType, SpotCard, POST_GRID } from '@/components/cards';
-import { sceneUrl } from '@/lib/format';
-import { LEVELS, REGIONS } from '@/lib/options';
+import Lineup from '@/components/Lineup';
+import Photo from '@/components/Photo';
+import Shootout from '@/components/Shootout';
+import { POST_LIST, SpotCard } from '@/components/cards';
+import { REGIONS } from '@/lib/options';
 import { openGraph } from '@/lib/metadata';
+import { PHOTOS, photoSrc, type PhotoId } from '@/lib/photos';
 import { listSpots } from '@/lib/queries';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
 
@@ -18,14 +20,16 @@ export const metadata: Metadata = {
   openGraph: openGraph({ title: 'Find your spot in SoCal club soccer', description: SITE_DESCRIPTION, url: '/' }),
 };
 
-const FAQ = [
+const FAQ: { q: string; a: string; more?: { href: string; label: string } }[] = [
   {
     q: 'What is a guest player?',
     a: 'A player who joins another team for one tournament or a few games, usually because that team is short. The league or tournament decides how many guests a team can carry and what player card or paperwork they need, so ask the coach before you commit.',
+    more: { href: '/guides/guest-player', label: 'How guest playing works' },
   },
   {
     q: 'When are club soccer tryouts in Southern California?',
-    a: 'For the 2027/28 season, clubs in the SOCAL Soccer League can start U6 to U9 tryouts on December 7, 2026, U10 to U14 on March 1, 2027 and U15 to U19 on April 26, 2027. Each club then picks its own days, and other leagues keep their own calendars. Many clubs also look at players all year when a team has room.',
+    a: 'For the 2027/28 season, clubs in the SOCAL Soccer League can start U6 to U9 tryouts on December 7, 2026, U10 to U15 on March 1, 2027 and U16 to U19 on April 26, 2027. Each club then picks its own days. Many also look at players all year when a team has room.',
+    more: { href: '/guides/club-soccer-tryout-dates', label: 'Dates for every age group' },
   },
   {
     q: 'Where do the tryouts come from?',
@@ -33,7 +37,8 @@ const FAQ = [
   },
   {
     q: 'Which levels are listed?',
-    a: `${LEVELS.slice(0, -1).join(', ')} and ${LEVELS[LEVELS.length - 1]}. You can filter players, coaches and tryouts by any of them.`,
+    a: 'MLS NEXT, ECNL, ECNL Regional League, Girls Academy, Elite Academy, National 1 League, SOCAL, Coast Soccer League and more. You can filter players, coaches and tryouts by any of them.',
+    more: { href: '/guides/southern-california-soccer-leagues', label: 'What each league is' },
   },
   {
     q: 'Who can see a player’s profile?',
@@ -55,36 +60,45 @@ async function nextSpots() {
   }
 }
 
-/** Each region at its best hour. */
-const REGION_ART: Record<string, string> = {
-  'los-angeles': '/scenes/los-angeles-night.svg',
-  'orange-county': '/scenes/orange-county-dusk.svg',
-  'inland-empire': '/scenes/inland-empire-morning.svg',
-  'san-diego': '/scenes/san-diego-day.svg',
-  'ventura-central-coast': '/scenes/ventura-central-coast-dusk.svg',
-};
-
-function Steps({ items }: { items: string[] }) {
+function Steps({ items }: { items: readonly string[] }) {
   return (
-    <ol className="mt-6 space-y-4 text-lg leading-snug">
-      {items.map((item, i) => (
-        <li key={item} className="flex gap-3.5">
-          <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white font-display text-xl font-extrabold leading-none text-socal-ink"
-            aria-hidden="true"
-          >
-            {i + 1}
-          </span>
-          <span className="pt-0.5">{item}</span>
+    <ol className="mt-3 list-decimal space-y-2 pl-5 leading-snug marker:font-bold marker:text-socal-slate sm:mt-4">
+      {items.map((item) => (
+        <li key={item} className="pl-1.5">
+          {item}
         </li>
       ))}
     </ol>
   );
 }
 
+const SIDES = [
+  {
+    title: 'If you play',
+    photo: 'sit',
+    steps: [
+      'Sign up with your position and region.',
+      'Verify your email. That puts you in the player directory.',
+      'Add game footage from YouTube, Hudl or Veo, then message coaches.',
+    ],
+    href: '/auth/signup',
+    action: 'Create a player profile',
+  },
+  {
+    title: 'If you coach',
+    photo: 'field',
+    steps: [
+      'Sign up and add your club, level and season record.',
+      'Verify your email, then post a tryout or the guest spot you need filled.',
+      'Players message you. Or search by position and message them first.',
+    ],
+    href: '/auth/signup?role=coach',
+    action: 'Create a coach profile',
+  },
+] as const;
+
 export default async function Home() {
   const spots = await nextSpots();
-  const saturday = new Date('2027-02-06T17:30:00Z');
 
   return (
     <>
@@ -115,156 +129,135 @@ export default async function Home() {
         }}
       />
 
-      <section className="on-dark relative overflow-hidden text-white">
-        <OpenSpot
-          backdrop={
-            <>
-              <Ridgeline className="h-[15rem] sm:h-[19rem]" />
-              <Floodlight left={3.5} className="w-14 sm:w-28" delay={150} />
-              <Floodlight left={96.5} className="w-14 sm:w-28" delay={300} />
-              <Floodlight left={34} className="w-7 sm:w-11" delay={480} />
-              <Floodlight left={66} className="w-7 sm:w-11" delay={600} />
-            </>
-          }
-        >
-          <h1 className="max-w-[12ch] text-hero sm:max-w-none">
-            Find your spot <br className="hidden sm:block" />
-            in SoCal club soccer
-          </h1>
-          <p className="mt-5 max-w-[34rem] text-xl font-medium leading-snug [text-shadow:0_1px_12px_rgb(11_22_54/0.5)]">
-            Tryouts and guest player spots from Santa Barbara to San Diego. Players post a profile, coaches post
-            what they need, and you message each other for free.
-          </p>
-        </OpenSpot>
-      </section>
-
-      {spots.length > 0 && (
-        <section className="page pt-16 sm:pt-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-title">Coming up</h2>
-            <Link href="/posts" className="btn-outline">
-              See all tryouts and guest spots
-            </Link>
+      <BallField>
+        <section className="on-dark relative flex min-h-[33rem] items-start pb-44 overflow-hidden bg-[#04141c] text-white sm:min-h-[min(46rem,calc(100svh-4rem))]">
+          <picture className="absolute inset-0">
+            <source media="(max-width: 639px)" srcSet="/photos/hero-phone-1000.webp" />
+            <img
+              src={photoSrc('hero', 1400)}
+              srcSet={PHOTOS.hero.widths.map((w) => `${photoSrc('hero', w)} ${w}w`).join(', ')}
+              sizes="100vw"
+              alt={PHOTOS.hero.alt}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[50%_82%]"
+            />
+          </picture>
+          {/* Keeps the words readable where the floodlight haze is brightest. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#04141c]/70 from-40% to-transparent to-75% lg:bg-gradient-to-r lg:from-[#04141c]/65 lg:from-20% lg:to-transparent lg:to-65%" />
+          <div className="page relative z-20 pt-16 sm:pt-20">
+            <h1 className="max-w-[11ch] text-hero">Find your spot in SoCal club soccer</h1>
+            <p className="mt-5 max-w-[30rem] text-lg leading-snug sm:text-xl">
+              Tryouts and guest player spots from Santa Barbara to San Diego. Free for players and coaches.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+              <Link href="/posts" className="btn-bib sm:text-lg">
+                Find a tryout
+              </Link>
+              <Link href="/auth/signup" className="btn-ghost sm:text-lg">
+                Make a free profile
+              </Link>
+            </div>
           </div>
-          <ul className={`mt-8 ${POST_GRID}`}>
-            {spots.slice(0, 6).map((spot) => (
-              <li key={spot.id}>
-                <SpotCard spot={spot} as="h3" />
-              </li>
-            ))}
+          {/* Where the ball waits. */}
+          <span
+            data-roll="start"
+            className="absolute bottom-[7%] left-[64%] aspect-square w-[clamp(2.5rem,4.2vw,3.75rem)] sm:left-[46%]"
+            aria-hidden="true"
+          />
+        </section>
+
+        <Lineup />
+
+        {spots.length > 0 && (
+          <section data-roll="section" className="page relative z-20 pt-14 sm:pt-28">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+              <h2 className="text-title">Coming up</h2>
+              <Link href="/posts" className="link">
+                All {spots.length} tryouts and guest spots
+              </Link>
+            </div>
+            <ul className={`mt-5 sm:mt-7 ${POST_LIST}`}>
+              {spots.slice(0, 6).map((spot, i) => (
+                <li key={spot.id} className={i > 3 ? 'hidden sm:block' : ''}>
+                  <SpotCard spot={spot} as="h3" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section data-roll="section" className="page relative z-20 pt-16 sm:pt-32">
+          <h2 className="text-title">Tryouts by region</h2>
+          <ul className="mt-4 divide-y divide-socal-line border-y border-socal-line sm:mt-7 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 sm:divide-y-0 sm:border-0 lg:grid-cols-6">
+            {REGIONS.map((region, i) => {
+              const count = spots.filter((s) => s.region === region.name).length;
+              return (
+                <li key={region.slug} className={i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'sm:col-span-2' : ''}`}>
+                  <Link href={`/tryouts/${region.slug}`} className="group flex items-baseline justify-between gap-4 py-3.5 sm:block sm:py-0">
+                    <span className={`hidden overflow-hidden rounded-lg bg-socal-mist sm:block ${i < 2 ? 'sm:h-64 lg:h-80' : 'sm:h-64 lg:h-56'}`}>
+                      <Photo
+                        id={region.slug as PhotoId}
+                        sizes={i < 2 ? '(min-width: 1024px) 38rem, 50vw' : '(min-width: 1024px) 25rem, 50vw'}
+                      />
+                    </span>
+                    <h3 className="text-subheading group-hover:text-socal-blue group-hover:underline group-hover:underline-offset-4 sm:mt-3.5 sm:text-heading">
+                      {region.name}
+                    </h3>
+                    <p className="shrink-0 text-socal-slate sm:mt-1 sm:text-socal-ink">
+                      {count > 0 ? `${count} coming up` : 'None posted yet'}
+                    </p>
+                    <p className="mt-1 hidden leading-snug text-socal-slate sm:block">{region.cities.join(', ')}</p>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
-      )}
 
-      <section className="page pt-20 sm:pt-28">
-        <h2 className="text-title">Pick a region you can reach on a weeknight</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
-          {REGIONS.map((region, i) => {
-            const count = spots.filter((s) => s.region === region.name).length;
-            return (
-              <li key={region.slug} className={i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'sm:col-span-2' : ''}`}>
-                <Link
-                  href={`/tryouts/${region.slug}`}
-                  className={`card group relative block text-white ${i < 2 ? 'h-64 sm:h-80' : 'h-64'}`}
-                >
-                  <img
-                    src={REGION_ART[region.slug]}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-socal-night/95 via-socal-night/55 via-30% to-transparent to-60%" />
-                  {count > 0 && <span className="chip absolute right-4 top-4 bg-socal-bib text-socal-ink">{count} coming up</span>}
-                  <div className="absolute inset-x-5 bottom-4">
-                    <h3 className={i < 2 ? 'text-title' : 'text-heading'}>{region.name}</h3>
-                    <p className="mt-1.5 truncate font-medium text-white/90">{region.cities.join(', ')}</p>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="page grid gap-6 pt-20 sm:pt-28 lg:grid-cols-2">
-        <div className="turf on-dark relative overflow-hidden rounded-3xl text-white shadow-card">
-          <div className="absolute inset-0 bg-gradient-to-b from-socal-night/10 to-socal-night/55" />
-          <div className="relative flex h-full flex-col gap-10 p-6 sm:p-10">
-            <div>
-              <h2 className="text-title">If you play</h2>
-              <Steps
-                items={[
-                  'Sign up with your position and region.',
-                  'Verify your email. That puts you in the player directory.',
-                  'Add your team, level and highlights, then message coaches.',
-                ]}
-              />
-            </div>
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-8">
-              <Link href="/auth/signup" className="btn-bib text-lg">
-                Create a player profile
+        <section data-roll="section" className="page relative z-20 grid gap-x-5 gap-y-10 pt-16 sm:pt-32 lg:grid-cols-2">
+          {SIDES.map((side) => (
+            <div key={side.title}>
+              <div className="mb-6 hidden h-72 overflow-hidden rounded-lg sm:block">
+                <Photo id={side.photo} sizes="(min-width: 1024px) 38rem, 100vw" described />
+              </div>
+              <h2 className="text-title">{side.title}</h2>
+              <Steps items={side.steps} />
+              <Link href={side.href} className="btn-primary mt-5">
+                {side.action}
               </Link>
-              <figure className="w-56 rotate-3 text-socal-ink">
-                <PlayerCard
-                  as="p"
-                  linked={false}
-                  player={{ userId: '', firstName: 'Your', lastName: 'name', position: 'Left back', ageGroup: 'U16', level: 'ECRL', region: 'Orange County' }}
-                />
-                <figcaption className="sr-only">Example of a player card in the directory</figcaption>
-              </figure>
             </div>
-          </div>
-        </div>
-
-        <div className="sky on-dark relative overflow-hidden rounded-3xl text-white shadow-card">
-          <Ridgeline className="h-56" />
-          <div className="relative flex h-full flex-col gap-10 p-6 sm:p-10">
-            <div>
-              <h2 className="text-title">If you coach</h2>
-              <Steps
-                items={[
-                  'Sign up and add your club, team and level.',
-                  'Verify your email, then post a tryout or the guest spot you need filled.',
-                  'Players message you. Or search by position and message them first.',
-                ]}
-              />
-            </div>
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-8">
-              <Link href="/auth/signup?role=coach" className="btn-bib text-lg">
-                Create a coach profile
-              </Link>
-              <figure className="card w-56 -rotate-3 text-socal-ink">
-                <div className="relative">
-                  <img src={sceneUrl('orange-county', saturday)!} alt="" loading="lazy" className="h-32 w-full object-cover object-bottom" />
-                  <span className="absolute left-3 top-3"><PostType type="GUEST_PLAYER" /></span>
-                </div>
-                <div className="p-4">
-                  <p className="font-display text-subheading font-extrabold">Left back for a weekend tournament</p>
-                  <p className="mt-1.5 text-socal-slate">Your club, Irvine</p>
-                </div>
-                <figcaption className="sr-only">Example of a guest player post</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="page grid gap-x-16 gap-y-8 pb-6 pt-20 sm:pt-28 lg:grid-cols-[1fr_1.8fr]">
-        <h2 className="text-title">Common questions</h2>
-        <div className="space-y-3">
-          {FAQ.map(({ q, a }, i) => (
-            <details key={q} open={i === 0} className="card group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-xl font-semibold leading-snug hover:text-socal-blue [&::-webkit-details-marker]:hidden">
-                {q}
-                <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-socal-blue transition-transform group-open:rotate-45" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                  <path d="M10 3v14M3 10h14" />
-                </svg>
-              </summary>
-              <p className="max-w-[65ch] px-5 pb-5 text-socal-slate">{a}</p>
-            </details>
           ))}
-        </div>
-      </section>
+        </section>
+
+        <section data-roll="section" className="page relative z-20 grid gap-x-16 gap-y-5 pb-14 pt-16 sm:pb-24 sm:pt-32 lg:grid-cols-[1fr_1.8fr]">
+          <h2 className="text-title">Common questions</h2>
+          <div className="divide-y divide-socal-line border-y border-socal-line bg-white">
+            {FAQ.map(({ q, a, more }) => (
+              <details key={q} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-lg font-semibold leading-snug hover:text-socal-blue [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M10 2v16M2 10h16" />
+                  </svg>
+                </summary>
+                <p className="max-w-[65ch] pb-5 text-socal-slate">
+                  {a}
+                  {more && (
+                    <>
+                      {' '}
+                      <Link href={more.href} className="link">
+                        {more.label}
+                      </Link>
+                    </>
+                  )}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <Shootout />
+      </BallField>
     </>
   );
 }

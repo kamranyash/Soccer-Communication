@@ -10,9 +10,11 @@ import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
 import { Breadcrumbs } from '@/components/list-parts';
 import { DateTile, PostType } from '@/components/cards';
-import { excerpt, formatDay, formatDayTime, fullName, isPast, joinParts, sceneUrl } from '@/lib/format';
+import { excerpt, formatDay, formatDayTime, fullName, isPast, joinParts } from '@/lib/format';
 import { openGraph } from '@/lib/metadata';
 import { postTypeLabel, regionByName } from '@/lib/options';
+import { regionPhoto } from '@/lib/photos';
+import { latestRecord } from '@/lib/record';
 import { getPost } from '@/lib/queries';
 import { getSession } from '@/lib/session';
 import { breadcrumbs, tryoutEvent } from '@/lib/structured-data';
@@ -52,6 +54,8 @@ export default async function PostPage({ params }: Props) {
     ...(region ? [{ name: region.name, href: `/tryouts/${region.slug}` }] : []),
   ];
 
+  const record = latestRecord(post.coach.record);
+
   return (
     <>
       <JsonLd
@@ -68,7 +72,7 @@ export default async function PostPage({ params }: Props) {
           ],
         }}
       />
-      <Banner scene={sceneUrl(region?.slug, post.date)} />
+      <Banner photo={regionPhoto(region?.slug) ?? 'corner'} />
       <div className="page relative -mt-24 grid gap-6 pb-12 sm:-mt-28 lg:grid-cols-[1fr_21rem]">
         <article className="min-w-0 rounded-2xl bg-white p-5 shadow-card sm:p-9">
           <Breadcrumbs items={crumbs} />
@@ -148,6 +152,7 @@ export default async function PostPage({ params }: Props) {
               <span className="block text-socal-slate">
                 {joinParts(post.coach.club, post.coach.teamName, post.coach.level).join(', ')}
               </span>
+              {record && <span className="block font-semibold">{record}</span>}
             </span>
           </Link>
           <div className="mt-5 space-y-3">

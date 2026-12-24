@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import Banner from '@/components/Banner';
 import Disc from '@/components/Disc';
 import MessageButton from '@/components/MessageButton';
-import { ContactDetails, Facts, Highlights } from '@/components/ProfileParts';
+import Footage from '@/components/Footage';
+import { ContactDetails, Facts } from '@/components/ProfileParts';
 import VerifyNotice from '@/components/VerifyNotice';
 import { PlayerShirt } from '@/components/cards';
 import { Breadcrumbs } from '@/components/list-parts';
@@ -35,7 +36,7 @@ export default async function PlayerPage({ params }: { params: { userId: string 
 
   return (
     <>
-      <Banner turf>
+      <Banner photo="grass">
         <div className="page relative h-full">
           <PlayerShirt player={player} className="absolute -bottom-3 right-8 hidden h-72 w-72 rotate-6 lg:block" />
         </div>
@@ -70,7 +71,7 @@ export default async function PlayerPage({ params }: { params: { userId: string 
               <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{player.bio}</p>
             </section>
           )}
-          <Highlights media={player.media} name={name} />
+          <Footage media={player.media} name={name} />
         </div>
         <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-sans text-lg font-semibold">Contact</h2>

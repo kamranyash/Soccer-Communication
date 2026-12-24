@@ -24,7 +24,7 @@ export default function Crest({ name, region, className }: { name: string; regio
         fontSize={letters.length > 2 ? 34 : 42}
         fontWeight="800"
         fill={kit?.number ?? '#fff'}
-        style={{ fontFamily: 'var(--font-display), sans-serif' }}
+        style={{ fontFamily: 'var(--font-franklin), sans-serif' }}
       >
         {letters}
       </text>
