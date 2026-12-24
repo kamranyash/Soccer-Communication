@@ -1,0 +1,343 @@
+import 'server-only';
+import { cache } from 'react';
+import type { Prisma } from '@prisma/client';
+import { prisma } from './db';
+import { PAST_AFTER_MS } from './format';
+import { findListings, nextSession, sessionDate, type Listing } from './listings';
+import { POSITION_ALIASES } from './options';
+
+export const PAGE_SIZE = 24;
+
+/**
+ * What anyone on the internet may see. Contact details and account emails are
+ * deliberately missing: they are only read in the signed-in queries below.
+ */
+const publicPlayer = {
+  userId: true,
+  firstName: true,
+  lastName: true,
+  position: true,
+  level: true,
+  ageGroup: true,
+  region: true,
+} satisfies Prisma.PlayerProfileSelect;
+
+/** Many players are minors, so photos and teams are for signed-in members. */
+const playerCard = {
+  ...publicPlayer,
+  photoUrl: true,
+  team: true,
+} satisfies Prisma.PlayerProfileSelect;
+
+const coachCard = {
+  userId: true,
+  firstName: true,
+  lastName: true,
+  photoUrl: true,
+  club: true,
+  teamName: true,
+  level: true,
+  region: true,
+} satisfies Prisma.CoachProfileSelect;
+
+const postCard = {
+  id: true,
+  type: true,
+  title: true,
+  description: true,
+  date: true,
+  location: true,
+  region: true,
+  needs: true,
+  status: true,
+  createdAt: true,
+  updatedAt: true,
+  coachUserId: true,
+  coach: { select: coachCard },
+} satisfies Prisma.PostSelect;
+
+export type PlayerCard = Prisma.PlayerProfileGetPayload<{ select: typeof publicPlayer }> & {
+  photoUrl?: string | null;
+  team?: string | null;
+};
+export type CoachCard = Prisma.CoachProfileGetPayload<{ select: typeof coachCard }>;
+export type PostCard = Prisma.PostGetPayload<{ select: typeof postCard }>;
+
+const listed = { isPublic: true, user: { emailVerified: { not: null } } };
+const like = (value: string) => ({ contains: value, mode: 'insensitive' as const });
+const upcoming = () => ({
+  OR: [{ date: null }, { date: { gte: new Date(Date.now() - PAST_AFTER_MS) } }],
+});
+
+export type Filters = {
+  search?: string;
+  level?: string;
+  region?: string;
+  ageGroup?: string;
+  position?: string;
+  type?: string;
+  sort?: string;
+  page?: number;
+};
+
+const paging = (page = 1) => ({ take: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE });
+
+export async function listPlayers(
+  f: Filters,
+  signedIn: boolean
+): Promise<{ items: PlayerCard[]; total: number }> {
+  const and: Prisma.PlayerProfileWhereInput[] = [];
+  if (f.search) {
+    and.push({
+      OR: [
+        { firstName: like(f.search) },
+        { position: like(f.search) },
+        // Matching on hidden fields would reveal them, so members only.
+        ...(signedIn ? [{ lastName: like(f.search) }, { team: like(f.search) }] : []),
+      ],
+    });
+  }
+  if (f.position) {
+    and.push({
+      OR: (POSITION_ALIASES[f.position] ?? [f.position]).map((alias) => ({
+        // Two- and three-letter codes must be the whole value, or "st" would match "best".
+        position: alias.length <= 3 ? { equals: alias, mode: 'insensitive' as const } : like(alias),
+      })),
+    });
+  }
+  const where: Prisma.PlayerProfileWhereInput = {
+    ...listed,
+    ...(f.level && { level: f.level }),
+    ...(f.region && { region: f.region }),
+    ...(f.ageGroup && { ageGroup: { equals: f.ageGroup, mode: 'insensitive' } }),
+    AND: and,
+  };
+  const [items, total] = await Promise.all([
+    prisma.playerProfile.findMany({
+      where,
+      select: signedIn ? playerCard : publicPlayer,
+      orderBy: f.sort === 'active' ? { updatedAt: 'desc' } : { createdAt: 'desc' },
+      ...paging(f.page),
+    }),
+    prisma.playerProfile.count({ where }),
+  ]);
+  return {
+    items: signedIn
+      ? items
+      : items.map((p) => ({ ...p, lastName: p.lastName?.trim() ? `${p.lastName.trim()[0].toUpperCase()}.` : null })),
+    total,
+  };
+}
+
+export async function listCoaches(f: Filters) {
+  const where: Prisma.CoachProfileWhereInput = {
+    ...listed,
+    ...(f.level && { level: f.level }),
+    ...(f.region && { region: f.region }),
+    ...(f.search && {
+      OR: [
+        { firstName: like(f.search) },
+        { lastName: like(f.search) },
+        { club: like(f.search) },
+        { teamName: like(f.search) },
+      ],
+    }),
+  };
+  const [items, total] = await Promise.all([
+    prisma.coachProfile.findMany({
+      where,
+      select: coachCard,
+      orderBy: f.sort === 'active' ? { updatedAt: 'desc' } : { createdAt: 'desc' },
+      ...paging(f.page),
+    }),
+    prisma.coachProfile.count({ where }),
+  ]);
+  return { items, total };
+}
+
+/** A coach's post, or a tryout found on a club's website. */
+export type Spot = ({ kind: 'post' } & PostCard) | ({ kind: 'listing' } & Listing);
+
+export async function listSpots(f: Filters, pageSize = PAGE_SIZE): Promise<{ items: Spot[]; total: number }> {
+  const and: Prisma.PostWhereInput[] = [upcoming()];
+  const mentions = (value: string) => [
+    { title: like(value) },
+    { description: like(value) },
+    { needs: like(value) },
+  ];
+  if (f.search) {
+    and.push({ OR: [...mentions(f.search), { location: like(f.search) }, { coach: { club: like(f.search) } }] });
+  }
+  // Posts have no age field, so look for the age in what the coach wrote.
+  if (f.ageGroup) {
+    and.push({ OR: [f.ageGroup, f.ageGroup.replace('U', 'U-'), `${f.ageGroup.slice(1)}U`].flatMap(mentions) });
+  }
+  const where: Prisma.PostWhereInput = {
+    status: 'active',
+    ...((f.type === 'TRYOUT' || f.type === 'GUEST_PLAYER') && { type: f.type }),
+    ...(f.region && { region: f.region }),
+    coach: { ...listed, ...(f.level && { level: f.level }) },
+    AND: and,
+  };
+  const end = (f.page ?? 1) * pageSize;
+  const [posts, postTotal] = await Promise.all([
+    prisma.post.findMany({
+      where,
+      select: postCard,
+      orderBy: [{ date: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
+      // Listings are merged in below, so a page can need any of the posts up to its end.
+      take: end,
+    }),
+    prisma.post.count({ where }),
+  ]);
+  const listings = findListings(f);
+  const when = (spot: Spot) =>
+    spot.kind === 'post' ? spot.date?.getTime() ?? Infinity : sessionDate(nextSession(spot)).getTime();
+  const items = [
+    ...posts.map((p): Spot => ({ kind: 'post', ...p })),
+    ...listings.map((l): Spot => ({ kind: 'listing', ...l })),
+  ]
+    .map((spot) => ({ spot, at: when(spot) }))
+    .sort((a, b) => (a.at === b.at ? 0 : a.at - b.at))
+    .slice(end - pageSize, end)
+    .map(({ spot }) => spot);
+  return { items, total: postTotal + listings.length };
+}
+
+/** A post anyone can open, plus the owner's own hidden posts. */
+export const getPost = cache(async (id: string, viewerId?: string) => {
+  const post = await prisma.post.findUnique({
+    where: { id },
+    select: {
+      ...postCard,
+      coach: { select: { ...coachCard, isPublic: true, user: { select: { emailVerified: true } } } },
+    },
+  });
+  if (!post) return null;
+  const visible = post.status === 'active' && post.coach.isPublic && !!post.coach.user.emailVerified;
+  if (!visible && post.coachUserId !== viewerId) return null;
+  return post;
+});
+
+export const listMyPosts = (coachUserId: string) =>
+  prisma.post.findMany({ where: { coachUserId }, select: postCard, orderBy: { createdAt: 'desc' } });
+
+/** Contact details are only included for a signed-in viewer. */
+export const getCoach = cache(async (userId: string, signedIn: boolean) =>
+  prisma.coachProfile.findFirst({
+    where: { userId, ...listed },
+    select: {
+      ...coachCard,
+      record: true,
+      bio: true,
+      contactEmail: signedIn,
+      contactPhone: signedIn,
+      posts: {
+        where: { status: 'active', ...upcoming() },
+        select: postCard,
+        orderBy: [{ date: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
+      },
+    },
+  })
+);
+
+/** Full player profile. Callers must check that the viewer is signed in. */
+export const getPlayerForMember = cache(async (userId: string) =>
+  prisma.playerProfile.findFirst({
+    where: { userId, ...listed },
+    select: {
+      ...playerCard,
+      bio: true,
+      contactEmail: true,
+      contactPhone: true,
+      media: { select: { id: true, type: true, url: true, caption: true }, orderBy: { createdAt: 'desc' } },
+    },
+  })
+);
+
+const ownFields = {
+  firstName: true,
+  lastName: true,
+  photoUrl: true,
+  level: true,
+  region: true,
+  bio: true,
+  contactEmail: true,
+  contactPhone: true,
+  isPublic: true,
+} as const;
+
+export const getOwnPlayer = (userId: string) =>
+  prisma.playerProfile.findUnique({
+    where: { userId },
+    select: {
+      ...ownFields,
+      team: true,
+      position: true,
+      ageGroup: true,
+      media: { select: { id: true, type: true, url: true, caption: true }, orderBy: { createdAt: 'desc' } },
+    },
+  });
+
+export const getOwnCoach = (userId: string) =>
+  prisma.coachProfile.findUnique({
+    where: { userId },
+    select: { ...ownFields, club: true, teamName: true, record: true },
+  });
+
+export type OwnPlayer = NonNullable<Awaited<ReturnType<typeof getOwnPlayer>>>;
+export type OwnCoach = NonNullable<Awaited<ReturnType<typeof getOwnCoach>>>;
+
+/** Everything a search engine should know about. Players are never included. */
+export async function listIndexable() {
+  const [posts, coaches] = await Promise.all([
+    prisma.post.findMany({
+      where: { status: 'active', coach: listed, ...upcoming() },
+      select: { id: true, updatedAt: true, region: true },
+      orderBy: { updatedAt: 'desc' },
+      take: 20000,
+    }),
+    prisma.coachProfile.findMany({
+      where: { ...listed, OR: [{ club: { not: null } }, { bio: { not: null } }] },
+      select: { userId: true, updatedAt: true, region: true },
+      orderBy: { updatedAt: 'desc' },
+      take: 20000,
+    }),
+  ]);
+  return { posts, coaches, listings: findListings({}) };
+}
+
+const memberSelect = {
+  id: true,
+  role: true,
+  playerProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
+  coachProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
+} satisfies Prisma.UserSelect;
+
+export const listConversations = (userId: string) =>
+  prisma.conversation.findMany({
+    where: { participants: { some: { userId, isBlocked: false } } },
+    select: {
+      id: true,
+      participants: { select: { userId: true, lastReadAt: true, user: { select: memberSelect } } },
+      messages: {
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+        select: { body: true, createdAt: true, senderUserId: true },
+      },
+    },
+    orderBy: { updatedAt: 'desc' },
+  });
+
+export const getConversation = (id: string, userId: string) =>
+  prisma.conversation.findFirst({
+    where: { id, participants: { some: { userId, isBlocked: false } } },
+    select: {
+      id: true,
+      participants: { select: { userId: true, user: { select: memberSelect } } },
+      messages: {
+        orderBy: { createdAt: 'asc' },
+        select: { id: true, body: true, createdAt: true, senderUserId: true },
+      },
+    },
+  });

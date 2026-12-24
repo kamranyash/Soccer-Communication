@@ -1,16 +1,27 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import AuthCard from '@/components/AuthCard';
 
-export default function VerifiedPage() {
-  return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
-      <div className="bg-white shadow-lg rounded-lg px-8 py-10 max-w-md w-full text-center">
-        <div className="text-green-600 text-5xl mb-4">✔️</div>
-        <h1 className="text-3xl font-bold mb-2 text-green-700">Account Verified!</h1>
-        <p className="mb-6 text-gray-700">You can now sign in.</p>
-        <Link href="/auth/signin">
-          <span className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded transition">Sign In</span>
+export const metadata: Metadata = { title: 'Email verification', robots: { index: false } };
+
+export default function VerifiedPage({ searchParams }: { searchParams: { status?: string } }) {
+  if (searchParams.status === 'expired') {
+    return (
+      <AuthCard
+        title="This link no longer works"
+        intro="It may have expired or already been used. Sign in: if your email still needs verifying, you can send a new link from your profile."
+      >
+        <Link href="/auth/signin?next=/profile" className="btn-primary w-full">
+          Sign in
         </Link>
-      </div>
-    </main>
+      </AuthCard>
+    );
+  }
+  return (
+    <AuthCard title="Email verified" intro="Your profile is in the directory. Fill in the rest so people can find you.">
+      <Link href="/auth/signin?next=/profile/edit" className="btn-primary w-full">
+        Finish your profile
+      </Link>
+    </AuthCard>
   );
 }

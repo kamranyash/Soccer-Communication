@@ -1,114 +1,75 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
+import Disc from '@/components/Disc';
+import PageHeader from '@/components/PageHeader';
+import VerifyNotice from '@/components/VerifyNotice';
+import { EmptyState } from '@/components/list-parts';
+import { formatDay, initials, memberName } from '@/lib/format';
+import { listConversations } from '@/lib/queries';
+import { requireUser } from '@/lib/session';
 
-export default function MessagesPage() {
-  const { data: session } = useSession();
-  const [conversations, setConversations] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export const metadata: Metadata = { title: 'Messages', robots: { index: false } };
 
-  useEffect(() => {
-    if (session) {
-      fetchConversations();
-    }
-  }, [session]);
-
-  const fetchConversations = async () => {
-    try {
-      const res = await fetch('/api/conversations');
-      if (res.ok) {
-        const data = await res.json();
-        setConversations(data);
-      }
-    } catch (error) {
-      console.error('Error fetching conversations:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getOtherParticipant = (conversation: any) => {
-    if (!conversation.participants) return null;
-    return conversation.participants.find(
-      (p: any) => p.user.id !== session?.user.id
-    );
-  };
-
-  const getUserName = (user: any) => {
-    if (user.playerProfile) {
-      return `${user.playerProfile.firstName} ${user.playerProfile.lastName}`;
-    }
-    if (user.coachProfile) {
-      return `${user.coachProfile.firstName} ${user.coachProfile.lastName}`;
-    }
-    return user.email;
-  };
-
-  if (!session) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Please sign in to view messages</div>
-        </main>
-      </>
-    );
-  }
+export default async function MessagesPage() {
+  const user = await requireUser('/messages');
+  const conversations = await listConversations(user.id);
+  const browse = user.role === 'COACH' ? { href: '/players', label: 'Find players' } : { href: '/coaches', label: 'Find coaches' };
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-6">Messages</h1>
-
-          {loading ? (
-            <div className="text-center py-12">Loading conversations...</div>
-          ) : conversations.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              No messages yet. Start a conversation from a player or coach profile.
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {conversations.map((conversation) => {
-                const otherParticipant = getOtherParticipant(conversation);
-                if (!otherParticipant) return null;
-
-                const lastMessage = conversation.messages?.[0];
-                return (
-                  <Link
-                    key={conversation.id}
-                    href={`/messages/${conversation.id}`}
-                    className="card hover:shadow-lg transition-shadow block"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="font-semibold text-lg">
-                          {getUserName(otherParticipant.user)}
-                        </h3>
-                        {lastMessage && (
-                          <p className="text-gray-600 line-clamp-1">
-                            {lastMessage.body}
-                          </p>
-                        )}
-                      </div>
-                      {lastMessage && (
-                        <span className="text-sm text-gray-500">
-                          {new Date(lastMessage.createdAt).toLocaleDateString()}
+      <PageHeader title="Messages" />
+      <div className="page relative z-10 -mt-16 max-w-3xl">
+      {!user.emailVerified && (
+        <div className="card mb-4 p-4">
+          <VerifyNotice>Verify your email to send messages.</VerifyNotice>
+        </div>
+      )}
+      {conversations.length === 0 ? (
+        <EmptyState
+          title="No messages yet"
+          action={<Link href={browse.href} className="btn-primary">{browse.label}</Link>}
+        >
+          Open a profile or a post and send the first message. Replies show up here.
+        </EmptyState>
+      ) : (
+        <ul className="card divide-y divide-socal-line">
+          {conversations.map((conversation) => {
+            const me = conversation.participants.find((p) => p.userId === user.id);
+            const other = conversation.participants.find((p) => p.userId !== user.id);
+            if (!other) return null;
+            const profile = other.user.coachProfile ?? other.user.playerProfile;
+            const last = conversation.messages[0];
+            const unread =
+              !!last && last.senderUserId !== user.id && (!me?.lastReadAt || last.createdAt > me.lastReadAt);
+            return (
+              <li key={conversation.id}>
+                <Link href={`/messages/${conversation.id}`} className="group flex items-center gap-4 px-5 py-4 hover:bg-socal-mist">
+                  <Disc photoUrl={profile?.photoUrl} initials={initials(profile)} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline justify-between gap-4">
+                      <span className="truncate text-lg font-semibold group-hover:text-socal-blue">
+                        {memberName(other.user)}
+                      </span>
+                      {last && <span className="shrink-0 text-sm text-socal-slate">{formatDay(last.createdAt)}</span>}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className={`truncate ${unread ? 'font-semibold' : 'text-socal-slate'}`}>
+                        {last ? `${last.senderUserId === user.id ? 'You: ' : ''}${last.body}` : 'No messages yet'}
+                      </span>
+                      {unread && (
+                        <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full bg-socal-red">
+                          <span className="sr-only">Unread</span>
                         </span>
                       )}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </main>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      </div>
     </>
   );
 }
-

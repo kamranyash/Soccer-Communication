@@ -2,133 +2,56 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
+import { parsePacific } from '@/lib/format';
+import { postSchema } from '@/lib/schemas';
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { postId: string } }
-) {
-  try {
-    const session = await getServerSession(authOptions);
-    const post = await prisma.post.findUnique({
-      where: { id: params.postId },
-      include: {
-        coach: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                email: true,
-                emailVerified: true,
-              },
-            },
-          },
-        },
-        media: true,
-      },
-    });
+type Context = { params: { postId: string } };
 
-    if (!post) {
-      return NextResponse.json({ error: 'Post not found' }, { status: 404 });
-    }
+const notYours = () =>
+  NextResponse.json({ error: 'This post no longer exists or belongs to another coach.' }, { status: 404 });
 
-    const isOwner = session?.user?.role === 'COACH' && post.coachUserId === session.user.id;
-    if (!isOwner && post.status !== 'active') {
-      return NextResponse.json({ error: 'Post not found' }, { status: 404 });
-    }
-
-    return NextResponse.json(post);
-  } catch (error) {
-    console.error('Error fetching post:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch post' },
-      { status: 500 }
-    );
-  }
+async function coachId() {
+  const session = await getServerSession(authOptions);
+  return session?.user?.role === 'COACH' ? session.user.id : null;
 }
 
-async function ensureCoachOwnsPost(postId: string, coachUserId: string) {
-  const post = await prisma.post.findUnique({
-    where: { id: postId },
-    select: { coachUserId: true },
-  });
-  if (!post || post.coachUserId !== coachUserId) {
-    return null;
-  }
-  return post;
-}
-
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: { postId: string } }
-) {
+export async function PUT(req: NextRequest, { params }: Context) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user || session.user.role !== 'COACH') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const coachUserId = await coachId();
+    if (!coachUserId) {
+      return NextResponse.json({ error: 'Sign in as a coach to edit posts.' }, { status: 401 });
     }
 
-    const owned = await ensureCoachOwnsPost(params.postId, session.user.id);
-    if (!owned) {
-      return NextResponse.json({ error: 'Post not found or access denied' }, { status: 404 });
+    const parsed = postSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
     }
 
-    const body = await req.json();
-    const { type, title, description, date, location, region, needs, status } = body;
-
-    const post = await prisma.post.update({
-      where: { id: params.postId },
-      data: {
-        ...(type !== undefined && { type }),
-        ...(title !== undefined && { title }),
-        ...(description !== undefined && { description }),
-        ...(date !== undefined && { date: date ? new Date(date) : null }),
-        ...(location !== undefined && { location }),
-        ...(region !== undefined && { region }),
-        ...(needs !== undefined && { needs }),
-        ...(status !== undefined && { status }),
-      },
-      include: {
-        coach: { select: { firstName: true, lastName: true, club: true, level: true } },
-        media: true,
-      },
+    const { date, ...fields } = parsed.data;
+    const { count } = await prisma.post.updateMany({
+      where: { id: params.postId, coachUserId },
+      data: { ...fields, date: parsePacific(date) },
     });
 
-    return NextResponse.json(post);
+    return count ? NextResponse.json({ ok: true }) : notYours();
   } catch (error) {
     console.error('Error updating post:', error);
-    return NextResponse.json(
-      { error: 'Failed to update post' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Your changes were not saved. Try again.' }, { status: 500 });
   }
 }
 
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { postId: string } }
-) {
+export async function DELETE(_req: NextRequest, { params }: Context) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user || session.user.role !== 'COACH') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const coachUserId = await coachId();
+    if (!coachUserId) {
+      return NextResponse.json({ error: 'Sign in as a coach to delete posts.' }, { status: 401 });
     }
 
-    const owned = await ensureCoachOwnsPost(params.postId, session.user.id);
-    if (!owned) {
-      return NextResponse.json({ error: 'Post not found or access denied' }, { status: 404 });
-    }
+    const { count } = await prisma.post.deleteMany({ where: { id: params.postId, coachUserId } });
 
-    await prisma.post.delete({
-      where: { id: params.postId },
-    });
-
-    return NextResponse.json({ success: true });
+    return count ? NextResponse.json({ ok: true }) : notYours();
   } catch (error) {
     console.error('Error deleting post:', error);
-    return NextResponse.json(
-      { error: 'Failed to delete post' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'The post was not deleted. Try again.' }, { status: 500 });
   }
 }
-

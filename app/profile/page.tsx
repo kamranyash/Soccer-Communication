@@ -1,290 +1,118 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { useSession, signOut } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
+import Banner from '@/components/Banner';
+import Crest from '@/components/Crest';
+import Disc from '@/components/Disc';
+import Notice from '@/components/Notice';
+import { ContactDetails, Facts, Highlights } from '@/components/ProfileParts';
+import VerifyNotice from '@/components/VerifyNotice';
+import { PlayerShirt } from '@/components/cards';
+import { fullName, sceneUrl } from '@/lib/format';
+import { regionByName } from '@/lib/options';
+import { getOwnCoach, getOwnPlayer } from '@/lib/queries';
+import { requireUser } from '@/lib/session';
+import DeleteAccount from './DeleteAccount';
 
-function DeleteAccountButton() {
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [confirmText, setConfirmText] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const router = useRouter();
+export const metadata: Metadata = { title: 'Your profile', robots: { index: false } };
 
-  const handleDelete = async () => {
-    if (confirmText !== 'DELETE') {
-      setError('Please type "DELETE" to confirm');
-      return;
-    }
+export default async function ProfilePage() {
+  const user = await requireUser('/profile');
+  const isCoach = user.role === 'COACH';
+  const [player, coach] = await Promise.all([
+    isCoach ? null : getOwnPlayer(user.id),
+    isCoach ? getOwnCoach(user.id) : null,
+  ]);
+  const profile = coach ?? player;
+  const name = fullName(profile, 'Add your name');
 
-    setLoading(true);
-    setError('');
-
-    try {
-      const res = await fetch('/api/profile/delete', {
-        method: 'DELETE',
-      });
-
-      if (res.ok) {
-        // Sign out and redirect
-        await signOut({ redirect: false });
-        router.push('/?deleted=true');
-      } else {
-        const data = await res.json();
-        setError(data.error || 'Failed to delete account');
-      }
-    } catch (err) {
-      setError('An error occurred. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (!showConfirm) {
-    return (
-      <button
-        onClick={() => setShowConfirm(true)}
-        className="btn-outline text-red-600 border-red-300 hover:bg-red-50"
-      >
-        Delete My Account
-      </button>
-    );
-  }
-
-  return (
-    <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-      <p className="text-sm font-semibold text-red-800 mb-2">
-        Are you absolutely sure?
-      </p>
-      <p className="text-sm text-red-700 mb-4">
-        This action cannot be undone. Type <strong>DELETE</strong> to confirm:
-      </p>
-      <input
-        type="text"
-        value={confirmText}
-        onChange={(e) => setConfirmText(e.target.value)}
-        placeholder="Type DELETE to confirm"
-        className="input-field mb-3"
-      />
-      {error && (
-        <div className="bg-red-100 border border-red-300 text-red-700 px-3 py-2 rounded mb-3 text-sm">
-          {error}
-        </div>
-      )}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <button
-          onClick={handleDelete}
-          disabled={loading || confirmText !== 'DELETE'}
-          className="btn-primary bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
-        >
-          {loading ? 'Deleting...' : 'Yes, Delete My Account'}
-        </button>
-        <button
-          onClick={() => {
-            setShowConfirm(false);
-            setConfirmText('');
-            setError('');
-          }}
-          disabled={loading}
-          className="btn-outline w-full sm:w-auto"
-        >
-          Cancel
-        </button>
-      </div>
-    </div>
-  );
-}
-
-export default function ProfilePage() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/auth/signin');
-      return;
-    }
-
-    if (session?.user) {
-      fetchProfile();
-    }
-  }, [session, status, router]);
-
-  const fetchProfile = async () => {
-    try {
-      const role = session?.user.role.toLowerCase();
-      const res = await fetch(`/api/profile/${role}`);
-      if (res.ok) {
-        const data = await res.json();
-        setProfile(data);
-      }
-    } catch (error) {
-      console.error('Error fetching profile:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (status === 'loading' || loading) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Loading...</div>
-        </main>
-      </>
-    );
-  }
-
-  if (!session) {
-    return null;
-  }
-
-  const isPlayer = session.user.role === 'PLAYER';
-  const isCoach = session.user.role === 'COACH';
+  const facts = coach
+    ? [
+        { label: 'Team', value: coach.teamName },
+        { label: 'Level', value: coach.level },
+        { label: 'Record', value: coach.record },
+        { label: 'Region', value: coach.region },
+      ]
+    : [
+        { label: 'Position', value: player?.position },
+        { label: 'Age group', value: player?.ageGroup },
+        { label: 'Level', value: player?.level },
+        { label: 'Region', value: player?.region },
+      ];
+  const missing = [
+    ...(profile?.firstName ? [] : ['name']),
+    ...(coach && !coach.club ? ['club'] : []),
+    ...facts.filter((f) => !f.value && f.label !== 'Record').map((f) => f.label.toLowerCase()),
+    ...(profile?.photoUrl ? [] : ['photo']),
+    ...(player && !player.media.length ? ['highlight video'] : []),
+  ];
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="card mb-6">
-            <h1 className="text-xl sm:text-2xl font-bold mb-2">My Profile</h1>
-            <p className="text-sm text-gray-600 mb-4">
-              {isPlayer ? 'Player Profile' : isCoach ? 'Coach Profile' : 'Visitor Profile'}
+      <Banner turf={!isCoach} scene={isCoach ? sceneUrl(regionByName(profile?.region)?.slug) : null} />
+      <div className="page relative -mt-24 max-w-5xl pb-12 sm:-mt-28">
+      <div className="space-y-9 rounded-2xl bg-white p-5 shadow-card sm:p-9">
+        {!user.emailVerified ? (
+          <VerifyNotice>Verify your email to appear in the directory and send messages.</VerifyNotice>
+        ) : profile && !profile.isPublic ? (
+          <Notice>Your profile is hidden. Edit it to appear in the directory again.</Notice>
+        ) : missing.length > 0 ? (
+          <Notice>Still missing: {missing.join(', ')}. Filled-in profiles are easier to find.</Notice>
+        ) : null}
+
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex min-w-0 items-center gap-5 sm:gap-7">
+          {profile?.photoUrl ? (
+            <Disc size="lg" photoUrl={profile.photoUrl} />
+          ) : coach ? (
+            <Crest name={coach.club || name} region={coach.region} className="-ml-2 h-32 w-32 shrink-0 sm:h-36 sm:w-36" />
+          ) : (
+            <span className="turf flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl sm:h-32 sm:w-32">
+              <PlayerShirt player={{ position: player?.position ?? null, region: player?.region ?? null }} className="h-24 w-24" />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h1 className="text-title [overflow-wrap:anywhere]">{name}</h1>
+            <p className="mt-2 text-xl text-socal-slate">
+              {(coach ? coach.club : player?.team) || (isCoach ? 'Coach' : 'Player')}
             </p>
-
-            {!session.user.emailVerified && (
-              <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded mb-4 text-sm">
-                Please verify your email to make your profile visible and unlock messaging.
-              </div>
-            )}
-
-            <div className="mb-4 flex flex-wrap gap-4">
-              <Link href={`/profile/edit`} className="btn-outline w-full sm:w-auto text-center">
-                Edit Profile
-              </Link>
-              {isCoach && (
-                <Link href="/posts/my-posts" className="btn-outline w-full sm:w-auto text-center">
-                  My Postings
-                </Link>
-              )}
-            </div>
-
-            {profile && (
-              <div className="space-y-4">
-                {isPlayer && (
-                  <>
-                    {profile.photoUrl && (
-                      <img
-                        src={profile.photoUrl}
-                        alt="Profile Photo"
-                        className="h-24 w-24 rounded-full object-cover mb-4"
-                      />
-                    )}
-                    <div>
-                      <h3 className="font-semibold">Name</h3>
-                      <p>
-                        {profile.firstName} {profile.lastName}
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Team</h3>
-                      <p>{profile.team || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Position</h3>
-                      <p>{profile.position || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Level</h3>
-                      <p>{profile.level || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Age Group</h3>
-                      <p>{profile.ageGroup || 'Not set'}</p>
-                    </div>
-                    {profile.bio && (
-                      <div>
-                        <h3 className="font-semibold">Bio</h3>
-                        <p>{profile.bio}</p>
-                      </div>
-                    )}
-                  </>
-                )}
-
-                {isCoach && (
-                  <>
-                    <div>
-                      <h3 className="font-semibold">Name</h3>
-                      <p>
-                        {profile.firstName} {profile.lastName}
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Club</h3>
-                      <p>{profile.club || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Team Name</h3>
-                      <p>{profile.teamName || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Level</h3>
-                      <p>{profile.level || 'Not set'}</p>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Record</h3>
-                      <p>{profile.record || 'Not set'}</p>
-                    </div>
-                    {profile.bio && (
-                      <div>
-                        <h3 className="font-semibold">Bio</h3>
-                        <p>{profile.bio}</p>
-                      </div>
-                    )}
-                  </>
-                )}
-
-                {profile.media && profile.media.length > 0 && (
-                  <div className="mt-6">
-                    <h3 className="font-semibold mb-3">Highlight Videos</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {profile.media
-                        .filter((m: any) => m.type === 'VIDEO')
-                        .map((m: any) => (
-                          <div key={m.id} className="border rounded-lg p-2 bg-black">
-                            <video
-                              src={m.url}
-                              controls
-                              className="w-full h-48 object-cover rounded"
-                            />
-                            {m.caption && (
-                              <p className="mt-1 text-xs text-gray-200">{m.caption}</p>
-                            )}
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Delete Account Section */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <p className="text-sm text-gray-600 mb-4">
-                Once you delete your account, there is no going back. All your data, including your profile, messages, and posts will be permanently deleted.
-              </p>
-              <DeleteAccountButton />
-            </div>
           </div>
         </div>
-      </main>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/profile/edit" className="btn-primary">
+            Edit profile
+          </Link>
+          {isCoach && (
+            <Link href="/posts/my-posts" className="btn-outline">
+              My posts
+            </Link>
+          )}
+          {user.emailVerified && profile?.isPublic && (
+            <Link href={`/${isCoach ? 'coaches' : 'players'}/${user.id}`} className="btn-outline">
+              See it as others do
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <Facts items={facts} />
+
+      {profile?.bio && (
+        <section className="max-w-[65ch]">
+          <h2 className="text-heading">About</h2>
+          <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{profile.bio}</p>
+        </section>
+      )}
+      {player && <Highlights media={player.media} name={name} />}
+      {(profile?.contactEmail || profile?.contactPhone) && (
+        <section>
+          <h2 className="mb-3 text-heading">Contact details members see</h2>
+          <ContactDetails email={profile.contactEmail} phone={profile.contactPhone} />
+        </section>
+      )}
+
+      <DeleteAccount />
+      </div>
+      </div>
     </>
   );
 }
-

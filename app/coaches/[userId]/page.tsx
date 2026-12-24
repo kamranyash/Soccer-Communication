@@ -1,181 +1,144 @@
-'use client';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Banner from '@/components/Banner';
+import Crest from '@/components/Crest';
+import Disc from '@/components/Disc';
+import JsonLd from '@/components/JsonLd';
+import MessageButton from '@/components/MessageButton';
+import { ContactDetails, Facts } from '@/components/ProfileParts';
+import { Breadcrumbs } from '@/components/list-parts';
+import { PostCard } from '@/components/cards';
+import { excerpt, fullName, joinParts } from '@/lib/format';
+import { openGraph } from '@/lib/metadata';
+import { regionByName } from '@/lib/options';
+import { getCoach } from '@/lib/queries';
+import { getSession, isMember } from '@/lib/session';
+import { SITE_URL } from '@/lib/site';
+import { breadcrumbs } from '@/lib/structured-data';
 
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { useSession } from 'next-auth/react';
-import Link from 'next/link';
-import Navbar from '@/components/Navbar';
-import { useRouter } from 'next/navigation';
+type Props = { params: { userId: string } };
 
-export default function CoachProfilePage() {
-  const params = useParams();
-  const { data: session, status } = useSession();
-  const userId = params.userId as string;
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
+async function load(userId: string) {
+  const member = isMember(await getSession());
+  const coach = await getCoach(userId, member);
+  if (!coach) notFound();
+  return { coach, member };
+}
 
-  useEffect(() => {
-    fetchProfile();
-  }, [userId]);
-
-  const fetchProfile = async () => {
-    try {
-      const res = await fetch(`/api/coaches/${userId}`);
-      if (res.ok) {
-        const data = await res.json();
-        setProfile(data);
-      }
-    } catch (error) {
-      console.error('Error fetching profile:', error);
-    } finally {
-      setLoading(false);
-    }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { coach } = await load(params.userId);
+  const name = fullName(coach, 'Coach');
+  const title = joinParts(name, coach.club && `${coach.club} Soccer Coach`.replace(/soccer soccer/i, 'Soccer')).join(', ');
+  const description = excerpt(
+    coach.bio ||
+      `${name} coaches ${joinParts(coach.teamName, coach.level, coach.club).join(', ') || 'club soccer'} in ${
+        regionByName(coach.region)?.inName ?? 'Southern California'
+      }. See open tryouts and guest player spots and send a message.`
+  );
+  return {
+    title,
+    description,
+    alternates: { canonical: `/coaches/${coach.userId}` },
+    openGraph: openGraph({ title, description, url: `/coaches/${coach.userId}` }),
+    // Profiles with nothing filled in yet have nothing to offer a searcher.
+    ...(!coach.club && !coach.bio && { robots: { index: false, follow: true } }),
   };
+}
 
-  const handleMessage = async () => {
-    if (status !== 'authenticated') {
-      alert('Please sign in first.');
-      return;
-    }
-
-    try {
-      const res = await fetch('/api/conversations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ otherUserId: userId }),
-      });
-
-      if (res.ok) {
-        const conversation = await res.json();
-        router.push(`/messages/${conversation.id}`);
-      } else {
-        const { error } = await res.json();
-        alert(error || 'Failed to start conversation');
-      }
-    } catch (err) {
-      alert('Network error');
-    }
-  };
-
-  if (status === 'unauthenticated') {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Please sign in to view this page.</div>
-        </main>
-      </>
-    );
-  }
-
-  if (loading) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Loading...</div>
-        </main>
-      </>
-    );
-  }
-
-  if (!profile) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Profile not found</div>
-        </main>
-      </>
-    );
-  }
+export default async function CoachPage({ params }: Props) {
+  const { coach, member } = await load(params.userId);
+  const name = fullName(coach, 'Coach');
+  const region = regionByName(coach.region);
+  const url = `${SITE_URL}/coaches/${coach.userId}`;
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="card mb-6">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex gap-4">
-                {profile.photoUrl && (
-                  <img
-                    src={profile.photoUrl}
-                    alt={`${profile.firstName} ${profile.lastName}`}
-                    className="h-20 w-20 rounded-full object-cover"
-                  />
-                )}
-                <div>
-                <h1 className="text-3xl font-bold mb-2">
-                  {profile.firstName} {profile.lastName}
-                </h1>
-                <p className="text-gray-600 text-lg">{profile.club}</p>
-                <p className="text-gray-500">
-                  {profile.teamName} • {profile.level}
-                </p>
-                {profile.record && (
-                  <p className="text-gray-500">Record: {profile.record}</p>
-                )}
-                </div>
-              </div>
-              {session && session.user.id !== userId && (
-                <button onClick={handleMessage} className="btn-primary">
-                  Message
-                </button>
-              )}
-            </div>
-
-            {profile.bio && (
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold mb-2">About</h2>
-                <p className="text-gray-700">{profile.bio}</p>
-              </div>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            breadcrumbs([
+              { name: 'Coaches', path: '/coaches' },
+              { name, path: `/coaches/${coach.userId}` },
+            ]),
+            {
+              '@type': 'ProfilePage',
+              url,
+              mainEntity: {
+                '@type': 'Person',
+                '@id': url,
+                name,
+                jobTitle: 'Soccer coach',
+                ...(coach.photoUrl && { image: coach.photoUrl }),
+                ...(coach.bio && { description: excerpt(coach.bio, 300) }),
+                ...(coach.club && { worksFor: { '@type': 'SportsOrganization', name: coach.club, sport: 'Soccer' } }),
+              },
+            },
+          ],
+        }}
+      />
+      <Banner scene={region && `/scenes/${region.slug}-dusk.svg`} />
+      <div className="page relative -mt-24 grid gap-6 pb-12 sm:-mt-28 lg:grid-cols-[1fr_21rem]">
+        <div className="min-w-0 space-y-9 rounded-2xl bg-white p-5 shadow-card sm:p-9">
+          <Breadcrumbs
+        items={[
+          { name: 'Coaches', href: '/coaches' },
+          ...(region ? [{ name: region.name, href: `/tryouts/${region.slug}` }] : []),
+        ]}
+      />
+          <div className="flex items-center gap-5 sm:gap-7">
+            {coach.photoUrl ? (
+              <Disc size="lg" photoUrl={coach.photoUrl} />
+            ) : (
+              <Crest name={coach.club || name} region={coach.region} className="-ml-2 h-32 w-32 shrink-0 sm:h-36 sm:w-36" />
             )}
-
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              {profile.contactEmail && (
-                <div>
-                  <h3 className="font-semibold text-gray-700">Contact Email</h3>
-                  <p className="text-gray-600">{profile.contactEmail}</p>
-                </div>
-              )}
-              {profile.contactPhone && (
-                <div>
-                  <h3 className="font-semibold text-gray-700">Contact Phone</h3>
-                  <p className="text-gray-600">{profile.contactPhone}</p>
-                </div>
-              )}
+            <div className="min-w-0">
+              <h1 className="text-title [overflow-wrap:anywhere]">{name}</h1>
+              {coach.club && <p className="mt-2 text-xl text-socal-slate">{coach.club}</p>}
             </div>
-
-            {profile.posts && profile.posts.length > 0 && (
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold mb-4">Posts</h2>
-                <div className="space-y-4">
-                  {profile.posts.map((post: any) => (
-                    <Link
-                      key={post.id}
-                      href={`/posts/${post.id}`}
-                      className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-                    >
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2 py-1 bg-socal-blue text-white text-xs rounded">
-                          {post.type === 'TRYOUT' ? 'Tryout' : 'Guest Player'}
-                        </span>
-                        <h3 className="font-semibold">{post.title}</h3>
-                      </div>
-                      <p className="text-gray-600 text-sm line-clamp-2">
-                        {post.description}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
+          <Facts
+            items={[
+              { label: 'Team', value: coach.teamName },
+              { label: 'Level', value: coach.level },
+              { label: 'Record', value: coach.record },
+              { label: 'Region', value: coach.region },
+            ]}
+          />
+          {coach.bio && (
+            <section className="max-w-[65ch]">
+              <h2 className="text-heading">About</h2>
+              <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{coach.bio}</p>
+            </section>
+          )}
+          <section>
+            <h2 className="text-heading">Open spots</h2>
+            {coach.posts.length > 0 ? (
+              <ul className="mt-5 grid gap-6 sm:grid-cols-2">
+                {coach.posts.map((post) => (
+                  <li key={post.id}>
+                    <PostCard post={post} as="h3" />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-socal-slate">
+                Nothing posted right now. You can still message to ask about upcoming tryouts.
+              </p>
+            )}
+          </section>
         </div>
-      </main>
+
+        <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
+          <h2 className="font-sans text-lg font-semibold">Contact</h2>
+          <MessageButton userId={coach.userId} label="Send a message" />
+          {member ? (
+            <ContactDetails email={coach.contactEmail} phone={coach.contactPhone} />
+          ) : (
+            <p className="text-socal-slate">Email and phone are shown to signed-in members.</p>
+          )}
+        </aside>
+      </div>
     </>
   );
 }
-

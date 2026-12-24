@@ -3,71 +3,6 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 
-export async function GET(req: NextRequest) {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    if (!session.user.emailVerified) {
-      return NextResponse.json(
-        { error: 'Email must be verified' },
-        { status: 403 }
-      );
-    }
-
-    const conversations = await prisma.conversation.findMany({
-      where: {
-        participants: {
-          some: {
-            userId: session.user.id,
-            isBlocked: false,
-          },
-        },
-      },
-      include: {
-        participants: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                email: true,
-                role: true,
-                playerProfile: {
-                  select: {
-                    firstName: true,
-                    lastName: true,
-                  },
-                },
-                coachProfile: {
-                  select: {
-                    firstName: true,
-                    lastName: true,
-                  },
-                },
-              },
-            },
-          },
-        },
-        messages: {
-          orderBy: { createdAt: 'desc' },
-          take: 1,
-        },
-      },
-      orderBy: { updatedAt: 'desc' },
-    });
-
-    return NextResponse.json(conversations);
-  } catch (error) {
-    console.error('Error fetching conversations:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch conversations' },
-      { status: 500 }
-    );
-  }
-}
-
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
@@ -77,12 +12,15 @@ export async function POST(req: NextRequest) {
 
     if (!session.user.emailVerified) {
       return NextResponse.json(
-        { error: 'Email must be verified' },
+        { error: 'Verify your email to send messages. Check your inbox for the link.' },
         { status: 403 }
       );
     }
 
     const { otherUserId } = await req.json();
+    if (typeof otherUserId !== 'string' || otherUserId === session.user.id) {
+      return NextResponse.json({ error: 'Choose someone to message.' }, { status: 400 });
+    }
 
     // Check if conversation already exists between these two users
     const existing = await prisma.conversation.findFirst({
@@ -114,6 +52,20 @@ export async function POST(req: NextRequest) {
       if (existing.participants.length === 2) {
         return NextResponse.json(existing);
       }
+    }
+
+    // Someone who hid their profile can only be reached in threads they already have.
+    const listed = { isPublic: true };
+    const other = await prisma.user.findFirst({
+      where: {
+        id: otherUserId,
+        emailVerified: { not: null },
+        OR: [{ playerProfile: listed }, { coachProfile: listed }],
+      },
+      select: { id: true },
+    });
+    if (!other) {
+      return NextResponse.json({ error: 'This person can’t be messaged right now.' }, { status: 404 });
     }
 
     // Create new conversation

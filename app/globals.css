@@ -2,32 +2,153 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --socal-red: #D21F3C;
-  --socal-blue: #1A56DB;
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-socal-mist font-sans text-[1.0625rem] leading-relaxed text-socal-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.socal.blue');
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
 }
 
-body {
-  @apply bg-white text-gray-900;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.875rem] items-center justify-center rounded-xl px-5 py-2.5 text-center font-semibold leading-tight transition disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .btn-primary {
+    @apply btn bg-socal-blue text-white hover:bg-socal-navy;
+  }
+
+  .btn-outline {
+    @apply btn border border-socal-line bg-white text-socal-ink hover:border-socal-blue hover:text-socal-blue;
+  }
+
+  .btn-danger {
+    @apply btn bg-socal-red text-white hover:bg-[#ad162e];
+  }
+
+  .btn-bib {
+    @apply btn bg-socal-bib text-socal-ink hover:bg-[#FFE06B];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/45 bg-socal-night/30 text-white hover:border-white hover:bg-socal-night/60;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-2xl bg-white shadow-card;
+  }
+
+  a.card,
+  .card-link {
+    @apply transition duration-200 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .chip {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold leading-tight;
+  }
+
+  /* Evening sky, from overhead down to the ridgeline. */
+  .sky {
+    background: linear-gradient(#0b1636, #15307a 36%, #4a559c 60%, #c07d92 82%, #ffb98a);
+  }
+
+  .turf {
+    background: repeating-linear-gradient(90deg, #1f9150 0 2.75rem, #1b8449 2.75rem 5.5rem);
+  }
+
+  .link {
+    @apply font-medium text-socal-blue underline decoration-socal-blue/35 underline-offset-[3px] hover:decoration-socal-blue;
+  }
+
+  .field {
+    @apply block w-full min-w-0 rounded-lg border border-[#8D9BB8] bg-white px-3.5 py-2.5 text-base leading-normal text-socal-ink placeholder:text-[#66738F] focus:border-socal-blue focus:outline-none focus:ring-2 focus:ring-socal-blue/30;
+  }
+
+  select.field {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%234A5878' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+    background-size: 0.75rem;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[0.9375rem] font-semibold leading-snug text-socal-ink;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-sm leading-snug text-socal-slate;
+  }
+
+  .panel {
+    @apply rounded-2xl bg-white p-5 shadow-card sm:p-8;
+  }
 }
 
-.btn-primary {
-  @apply bg-socal-blue text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors;
+/* Homepage: the floodlights come on, the lineup drops in, the open spot is lit. */
+@keyframes lamp-on {
+  0%, 18%, 30% { opacity: 0; }
+  12%, 24%, 46%, 100% { opacity: 1; }
 }
 
-.btn-secondary {
-  @apply bg-socal-red text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors;
+@keyframes shirt-in {
+  from { transform: translateY(-3.5rem); opacity: 0; }
+  60% { transform: translateY(0.25rem); opacity: 1; }
 }
 
-.btn-outline {
-  @apply border-2 border-socal-blue text-socal-blue px-4 py-2 rounded-lg hover:bg-socal-blue hover:text-white transition-colors;
+@keyframes spot-pulse {
+  50% { opacity: 0.7; }
 }
 
-.input-field {
-  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-socal-blue focus:border-transparent;
+.lamp {
+  animation: lamp-on 700ms linear backwards;
+  animation-delay: var(--delay, 0ms);
 }
 
-.card {
-  @apply bg-white rounded-lg shadow-md p-6;
+.shirt-in {
+  animation: shirt-in 520ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms + 250ms);
 }
 
+.beam {
+  transition: left 550ms cubic-bezier(0.6, 0, 0.2, 1), top 550ms cubic-bezier(0.6, 0, 0.2, 1),
+    width 550ms cubic-bezier(0.6, 0, 0.2, 1);
+  animation: lamp-on 600ms linear 900ms backwards;
+}
+
+.open-shirt {
+  animation: spot-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

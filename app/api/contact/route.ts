@@ -1,16 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { z } from 'zod';
+import { SUPPORT_EMAIL } from '@/lib/site';
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(200),
+  subject: z.string().trim().min(1).max(150),
+  message: z.string().trim().min(1).max(5000),
+});
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, subject, message } = await req.json();
-
-    if (!name || !email || !subject || !message) {
+    const parsed = contactSchema.safeParse(await req.json());
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'All fields are required' },
+        { error: 'Fill in every field and check your email address.' },
         { status: 400 }
       );
     }
+    const { name, email, subject, message } = parsed.data;
 
     if (!process.env.RESEND_API_KEY) {
       console.error('[contact] Missing RESEND_API_KEY');
@@ -30,21 +42,20 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    // Send email to support@socal-or.org
-    const result = await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
-      to: 'support@socal-or.org',
-      replyTo: email,
+      to: SUPPORT_EMAIL,
+      reply_to: email,
       subject: `Contact Form: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
           <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
           <p><strong>Message:</strong></p>
-          <p style="white-space: pre-wrap; background: #f5f5f5; padding: 15px; border-radius: 5px;">${message}</p>
+          <p style="white-space: pre-wrap; background: #f5f5f5; padding: 15px; border-radius: 5px;">${escapeHtml(message)}</p>
         </div>
       `,
       text: `
@@ -59,7 +70,8 @@ ${message}
       `,
     });
 
-    console.log('[contact] Resend response', result);
+    // Resend reports a rejected email here instead of throwing.
+    if (sendError) throw sendError;
 
     return NextResponse.json({ message: 'Message sent successfully' });
   } catch (error: any) {

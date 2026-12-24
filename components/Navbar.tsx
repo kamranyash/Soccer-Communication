@@ -1,185 +1,133 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSession, signOut } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
+import { signOut, useSession } from 'next-auth/react';
 import useUnread from '@/hooks/useUnread';
+import Logo from './Logo';
 
-export default function Navbar() {
-  const { data: session, status } = useSession();
-  const unread = useUnread();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const PUBLIC_LINKS = [
+  { href: '/posts', label: 'Tryouts' },
+  { href: '/players', label: 'Players' },
+  { href: '/coaches', label: 'Coaches' },
+  { href: '/contact', label: 'Contact' },
+];
 
+function UnreadBadge({ count }: { count: number }) {
+  if (count < 1) return null;
   return (
-    <nav className="bg-white shadow-md border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center">
-            <span className="text-xl sm:text-2xl font-bold text-socal-blue">
-              SoCal <span className="text-socal-red">Open Roster</span>
-            </span>
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Link href="/players" className="text-gray-700 hover:text-socal-blue">
-              Players
-            </Link>
-            <Link href="/coaches" className="text-gray-700 hover:text-socal-blue">
-              Coaches
-            </Link>
-            <Link href="/posts" className="text-gray-700 hover:text-socal-blue">
-              Tryouts & Needs
-            </Link>
-            <Link href="/contact" className="text-gray-700 hover:text-socal-blue">
-              Contact
-            </Link>
-
-            {status === 'loading' ? (
-              <div className="animate-pulse">...</div>
-            ) : session ? (
-              <>
-                <Link href="/messages" className="relative text-gray-700 hover:text-socal-blue">
-                  Messages
-                  {unread > 0 && (
-                    <span className="absolute -top-1 -right-4 flex items-center justify-center rounded-full bg-red-500 text-white text-[10px] leading-none" style={{ minWidth: '16px', height: '16px', padding: '0 4px' }}>
-                      {unread > 99 ? '99+' : unread}
-                    </span>
-                  )}
-                </Link>
-                <Link href="/profile" className="text-gray-700 hover:text-socal-blue">
-                  Profile
-                </Link>
-                <button
-                  onClick={() => signOut()}
-                  className="text-gray-700 hover:text-socal-red"
-                >
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <>
-                <Link href="/auth/signin" className="btn-outline">
-                  Sign In
-                </Link>
-                <Link href="/auth/signup" className="btn-primary">
-                  Sign Up
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-md text-gray-700 hover:text-socal-blue hover:bg-gray-100"
-            aria-label="Toggle menu"
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {mobileMenuOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 py-4 space-y-2">
-            <Link
-              href="/players"
-              className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Players
-            </Link>
-            <Link
-              href="/coaches"
-              className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Coaches
-            </Link>
-            <Link
-              href="/posts"
-              className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Tryouts & Needs
-            </Link>
-            <Link
-              href="/contact"
-              className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
-
-            {status === 'loading' ? (
-              <div className="px-2 py-2 animate-pulse">...</div>
-            ) : session ? (
-              <>
-                <Link
-                  href="/messages"
-                  className="relative block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Messages
-                  {unread > 0 && (
-                    <span className="ml-2 inline-flex items-center justify-center rounded-full bg-red-500 text-white text-xs px-2 py-0.5">
-                      {unread > 99 ? '99+' : unread}
-                    </span>
-                  )}
-                </Link>
-                <Link
-                  href="/profile"
-                  className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Profile
-                </Link>
-                <button
-                  onClick={() => {
-                    signOut();
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left px-2 py-2 text-gray-700 hover:text-socal-red hover:bg-gray-50 rounded"
-                >
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/auth/signin"
-                  className="block px-2 py-2 text-gray-700 hover:text-socal-blue hover:bg-gray-50 rounded"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/auth/signup"
-                  className="block px-2 py-2 text-socal-blue hover:bg-gray-50 rounded font-semibold"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Sign Up
-                </Link>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-    </nav>
+    <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-socal-red px-1.5 text-xs font-semibold text-white">
+      {count > 99 ? '99+' : count}
+      <span className="sr-only"> unread</span>
+    </span>
   );
 }
 
+export default function Navbar() {
+  const { data: session, status } = useSession();
+  const unread = useUnread(status === 'authenticated');
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const links = [
+    ...PUBLIC_LINKS,
+    ...(session
+      ? [
+          { href: '/messages', label: 'Messages' },
+          { href: '/profile', label: 'Profile' },
+        ]
+      : []),
+  ];
+
+  const isCurrent = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) || (href === '/posts' && pathname.startsWith('/tryouts/'));
+
+  const renderLink = (link: { href: string; label: string }, className: string) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      aria-current={isCurrent(link.href) ? 'page' : undefined}
+      className={className}
+    >
+      {link.label}
+      {link.href === '/messages' && <UnreadBadge count={unread} />}
+    </Link>
+  );
+
+  return (
+    <header className="on-dark sticky top-0 z-30 bg-socal-night text-white">
+      <nav aria-label="Main" className="page">
+        <div className="flex h-16 items-center justify-between gap-6">
+          <Link href="/" className="shrink-0">
+            <Logo />
+          </Link>
+
+          <div className="hidden items-center gap-1 lg:flex">
+            {links.map((link) =>
+              renderLink(
+                link,
+                'inline-flex items-center rounded-md px-3 py-2 font-medium text-white/85 hover:text-white aria-[current=page]:text-socal-bib'
+              )
+            )}
+            {/* Holds its width while the session loads so the links don't jump. */}
+            <div className={`ml-3 flex items-center gap-2 ${status === 'loading' ? 'invisible' : ''}`}>
+              {session ? (
+                <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="btn-ghost">
+                  Sign out
+                </button>
+              ) : (
+                <>
+                  <Link href="/auth/signin" className="btn-ghost">
+                    Sign in
+                  </Link>
+                  <Link href="/auth/signup" className="btn-bib">
+                    Sign up free
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="relative -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
+          >
+            <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={open ? 'M6 18 18 6M6 6l12 12' : 'M4 7h16M4 12h16M4 17h16'} />
+            </svg>
+            {!open && unread > 0 && (
+              <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-socal-night bg-socal-red" />
+            )}
+          </button>
+        </div>
+
+        <div id="mobile-menu" hidden={!open} className="border-t border-white/15 pb-5 pt-2 lg:hidden">
+          {links.map((link) =>
+            renderLink(link, 'flex items-center py-3 text-lg font-medium aria-[current=page]:text-socal-bib')
+          )}
+          {session ? (
+            <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="btn-ghost mt-3 w-full">
+              Sign out
+            </button>
+          ) : (
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <Link href="/auth/signin" className="btn-ghost">
+                Sign in
+              </Link>
+              <Link href="/auth/signup" className="btn-bib">
+                Sign up free
+              </Link>
+            </div>
+          )}
+        </div>
+      </nav>
+    </header>
+  );
+}

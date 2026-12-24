@@ -6,7 +6,6 @@ import { prisma } from '@/lib/db';
 export async function GET(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    console.log('[messages GET] session =', JSON.stringify(session));
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -41,7 +40,6 @@ export async function GET(req: NextRequest) {
         sender: {
           select: {
             id: true,
-            email: true,
             playerProfile: {
               select: {
                 firstName: true,
@@ -84,7 +82,6 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    console.log('[messages POST] session =', JSON.stringify(session));
     if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -96,7 +93,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { conversationId, body, mediaUrl } = await req.json();
+    const { conversationId, body: rawBody, mediaUrl } = await req.json();
+    const body = typeof rawBody === 'string' ? rawBody.trim().slice(0, 5000) : '';
+    if (!conversationId || !body) {
+      return NextResponse.json({ error: 'Write a message first.' }, { status: 400 });
+    }
 
     // Verify user is participant and not blocked
     const participant = await prisma.conversationParticipant.findUnique({
@@ -123,7 +124,6 @@ export async function POST(req: NextRequest) {
         sender: {
           select: {
             id: true,
-            email: true,
             playerProfile: {
               select: {
                 firstName: true,

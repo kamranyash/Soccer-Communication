@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { randomBytes } from 'crypto';
 import { sendPasswordResetEmail } from '@/lib/email';
+import { appUrl } from '@/lib/site';
 
 export async function POST(req: NextRequest) {
   try {
@@ -49,8 +50,7 @@ export async function POST(req: NextRequest) {
     });
 
     // Send reset email
-    const baseUrl = process.env.NEXTAUTH_URL || 'https://socal-or.org';
-    const resetUrl = `${baseUrl}/auth/reset-password?token=${resetToken}`;
+    const resetUrl = `${appUrl()}/auth/reset-password?token=${resetToken}`;
     await sendPasswordResetEmail(email, resetUrl);
 
     return NextResponse.json({

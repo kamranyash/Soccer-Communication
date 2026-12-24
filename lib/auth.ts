@@ -4,6 +4,8 @@ import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './db';
 import bcrypt from 'bcryptjs';
 
+const secureCookies = process.env.NODE_ENV === 'production';
+
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
   providers: [
@@ -49,12 +51,13 @@ export const authOptions: NextAuthOptions = {
   },
   cookies: {
     sessionToken: {
-      name: '__Secure-next-auth.session-token',
+      // Browsers reject the __Secure- prefix on plain http, so local dev can't use it.
+      name: `${secureCookies ? '__Secure-' : ''}next-auth.session-token`,
       options: {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        secure: secureCookies,
       },
     },
   },
@@ -81,14 +84,21 @@ export const authOptions: NextAuthOptions = {
         (token as any).id = user.id;
         (token as any).emailVerified = (user as any).emailVerified;
         (token as any).role = (user as any).role;
+      } else if ((token as any).id && !(token as any).emailVerified) {
+        // Pick up a verification that happened after this session started, so
+        // people don't have to sign out and back in to unlock messaging.
+        const fresh = await prisma.user.findUnique({
+          where: { id: (token as any).id },
+          select: { emailVerified: true },
+        });
+        (token as any).emailVerified = fresh?.emailVerified ?? null;
       }
       return token;
     },
   },
   pages: {
     signIn: '/auth/signin',
-    signOut: '/auth/signout',
-    error: '/auth/error',
+    error: '/auth/signin',
   },
   secret: process.env.NEXTAUTH_SECRET,
 };

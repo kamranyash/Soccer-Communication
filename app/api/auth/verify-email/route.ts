@@ -1,11 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/email';
-import { z } from 'zod';
-
-const verifySchema = z.object({
-  token: z.string(),
-});
 
 export async function GET(req: NextRequest) {
   try {
@@ -22,10 +17,7 @@ export async function GET(req: NextRequest) {
     const user = await verifyToken(token);
 
     if (!user) {
-      return NextResponse.json(
-        { error: 'Invalid or expired token' },
-        { status: 400 }
-      );
+      return NextResponse.redirect(new URL('/auth/verified?status=expired', req.url));
     }
 
     return NextResponse.redirect(new URL('/auth/verified', req.url));

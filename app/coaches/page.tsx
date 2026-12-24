@@ -1,162 +1,69 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
+import FilterBar from '@/components/FilterBar';
+import PageHeader from '@/components/PageHeader';
+import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
+import { CoachCard, POST_GRID } from '@/components/cards';
+import { listMetadata, readFilters, type SearchParams } from '@/lib/list-params';
+import { LEVELS, REGION_NAMES } from '@/lib/options';
+import { listCoaches } from '@/lib/queries';
 
-export default function CoachesPage() {
-  const [coaches, setCoaches] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({
-    level: '',
-    region: '',
-    search: '',
+type Props = { searchParams: SearchParams };
+const read = (params: SearchParams) => readFilters(params, ['search', 'level', 'region', 'sort']);
+
+export const generateMetadata = ({ searchParams }: Props): Metadata =>
+  listMetadata('/coaches', read(searchParams), {
+    title: 'SoCal Club Soccer Coaches',
+    description:
+      'Find club soccer coaches in Los Angeles, Orange County, the Inland Empire, San Diego and Ventura by club, level and region, then message them directly.',
   });
-  const [sort, setSort] = useState('newest');
 
-  useEffect(() => {
-    fetchCoaches();
-  }, [filters, sort]);
-
-  const fetchCoaches = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (filters.level) params.append('level', filters.level);
-      if (filters.region) params.append('region', filters.region);
-      if (filters.search) params.append('search', filters.search);
-      params.append('sort', sort);
-
-      const res = await fetch(`/api/coaches?${params}`);
-      if (res.ok) {
-        const data = await res.json();
-        setCoaches(data);
-      }
-    } catch (error) {
-      console.error('Error fetching coaches:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+export default async function CoachesPage({ searchParams }: Props) {
+  const { filters, page } = read(searchParams);
+  const { items, total } = await listCoaches({ ...filters, page });
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-6">Coach Directory</h1>
-
-          {/* Filters */}
-          <div className="card mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Search
-                </label>
-                <input
-                  type="text"
-                  className="input-field"
-                  placeholder="Name, club, or team..."
-                  value={filters.search}
-                  onChange={(e) =>
-                    setFilters({ ...filters, search: e.target.value })
-                  }
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Level
-                </label>
-                <select
-                  className="input-field"
-                  value={filters.level}
-                  onChange={(e) =>
-                    setFilters({ ...filters, level: e.target.value })
-                  }
-                >
-                  <option value="">All</option>
-                  <option value="ECNL">ECNL</option>
-                  <option value="MLS Next">MLS Next</option>
-                  <option value="E64">E64</option>
-                  <option value="NPL">NPL</option>
-                  <option value="AYSO">AYSO</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Region
-                </label>
-                <select
-                  className="input-field"
-                  value={filters.region}
-                  onChange={(e) =>
-                    setFilters({ ...filters, region: e.target.value })
-                  }
-                >
-                  <option value="">All</option>
-                  <option value="Los Angeles Area">Los Angeles Area</option>
-                  <option value="Orange County">Orange County</option>
-                  <option value="Inland Empire">Inland Empire</option>
-                  <option value="San Diego County">San Diego County</option>
-                  <option value="Central Coast / Ventura">Central Coast / Ventura</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Sort
-                </label>
-                <select
-                  className="input-field"
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value)}
-                >
-                  <option value="newest">Newest</option>
-                  <option value="active">Most Active</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* Coaches Grid */}
-          {loading ? (
-            <div className="text-center py-12">Loading coaches...</div>
-          ) : coaches.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              No coaches found matching your criteria.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {coaches.map((coach) => (
-                <Link
-                  key={coach.id}
-                  href={`/coaches/${coach.userId}`}
-                  className="card hover:shadow-lg transition-shadow"
-                >
-                  <div className="flex items-center gap-4">
-                    {(coach.photoUrl || (coach.media && coach.media[0])) && (
-                      <img
-                        src={coach.photoUrl || coach.media[0].url}
-                        alt={coach.firstName}
-                        className="w-16 h-16 rounded-full object-cover"
-                      />
-                    )}
-                    <div>
-                      <h3 className="font-semibold text-lg">
-                        {coach.firstName} {coach.lastName}
-                      </h3>
-                      <p className="text-gray-600">{coach.club}</p>
-                      <p className="text-sm text-gray-500">
-                        {coach.teamName} • {coach.level}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
+      <PageHeader title="Club soccer coaches in Southern California">
+        <p>See who coaches where, what level they run and which spots they have open.</p>
+      </PageHeader>
+      <FilterBar
+        path="/coaches"
+        values={filters}
+        fields={[
+          { name: 'search', label: 'Search', placeholder: 'Coach, club or team' },
+          { name: 'level', label: 'Level', options: LEVELS, any: 'Any level' },
+          { name: 'region', label: 'Region', options: REGION_NAMES, any: 'All of SoCal' },
+          { name: 'sort', label: 'Order', options: [{ value: 'active', label: 'Recently updated' }], any: 'Newest first' },
+        ]}
+      />
+      <div className="page pb-16">
+        {total > 0 ? (
+          <>
+            <ResultCount total={total} one="coach" many="coaches" />
+            <ul className={POST_GRID}>
+              {items.map((coach) => (
+                <li key={coach.userId}>
+                  <CoachCard coach={coach} />
+                </li>
               ))}
-            </div>
-          )}
-        </div>
-      </main>
+            </ul>
+            <Pagination path="/coaches" filters={filters} page={page} total={total} />
+          </>
+        ) : (
+          <EmptyState
+            title="No coaches match"
+            action={
+              <>
+                <Link href="/coaches" className="btn-outline">Show every coach</Link>
+                <Link href="/auth/signup?role=coach" className="btn-primary">Add your team</Link>
+              </>
+            }
+          >
+            Try a wider region or any level. If you coach here, add your team so players can find you.
+          </EmptyState>
+        )}
+      </div>
     </>
   );
 }
-

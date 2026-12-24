@@ -3,18 +3,27 @@ import { prisma } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 import { generateVerificationToken, sendVerificationEmail } from '@/lib/email';
 import { z } from 'zod';
+import { POSITION_NAMES, REGION_NAMES } from '@/lib/options';
 
 const signupSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   role: z.enum(['PLAYER', 'COACH']),
-  region: z.string().optional(),
+  region: z.enum(REGION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
+  position: z.enum(POSITION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
 });
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { email, password, role, region } = signupSchema.parse(body);
+    const parsed = signupSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Enter a valid email and a password of at least 8 characters.' },
+        { status: 400 }
+      );
+    }
+    const { email, password, role, region, position } = parsed.data;
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
@@ -23,7 +32,7 @@ export async function POST(req: NextRequest) {
 
     if (existingUser) {
       return NextResponse.json(
-        { error: 'User already exists' },
+        { error: 'An account with this email already exists. Sign in instead.' },
         { status: 400 }
       );
     }
@@ -43,7 +52,7 @@ export async function POST(req: NextRequest) {
     // Create profile based on role
     if (role === 'PLAYER') {
       await prisma.playerProfile.create({
-        data: { userId: user.id, region: region || null },
+        data: { userId: user.id, region: region || null, position: position || null },
       });
     } else if (role === 'COACH') {
       await prisma.coachProfile.create({
@@ -53,7 +62,14 @@ export async function POST(req: NextRequest) {
 
     // Generate verification token
     const token = await generateVerificationToken(user.id);
-    await sendVerificationEmail(email, token);
+    try {
+      await sendVerificationEmail(email, token);
+    } catch (error) {
+      // Without the email the account can never be verified, and the address
+      // would be stuck as "already exists". Undo it so they can try again.
+      await prisma.user.delete({ where: { id: user.id } });
+      throw error;
+    }
 
     return NextResponse.json({
       message: 'User created. Please check your email to verify your account.',
@@ -62,7 +78,7 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error('Signup error:', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to create user' },
+      { error: 'We could not create your account. Try again in a few minutes.' },
       { status: 500 }
     );
   }

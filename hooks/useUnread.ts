@@ -7,8 +7,8 @@ const fetcher = (url: string) => fetch(url).then(r => {
   return r.json();
 });
 
-export default function useUnread() {
-  const { data } = useSWR('/api/unread-messages', fetcher, {
+export default function useUnread(enabled: boolean) {
+  const { data } = useSWR(enabled ? '/api/unread-messages' : null, fetcher, {
     refreshInterval: 30000,
   });
   return data?.count ?? 0;

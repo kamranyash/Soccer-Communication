@@ -1,184 +1,95 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useSession } from 'next-auth/react';
-import Navbar from '@/components/Navbar';
+import FilterBar from '@/components/FilterBar';
+import PageHeader from '@/components/PageHeader';
+import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
+import { SpotCard, POST_GRID } from '@/components/cards';
+import { listMetadata, readFilters, type SearchParams } from '@/lib/list-params';
+import { LEVELS, POST_TYPES, REGION_NAMES, TRYOUT_AGES } from '@/lib/options';
+import { listSpots } from '@/lib/queries';
+import { getSession } from '@/lib/session';
 
-export default function PostsPage() {
-  const { data: session } = useSession();
-  const [posts, setPosts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({
-    type: '',
-    level: '',
-    region: '',
-    search: '',
+type Props = { searchParams: SearchParams };
+const read = (params: SearchParams) => readFilters(params, ['search', 'type', 'ageGroup', 'level', 'region']);
+
+export const generateMetadata = ({ searchParams }: Props): Metadata =>
+  listMetadata('/posts', read(searchParams), {
+    title: 'SoCal Club Soccer Tryouts and Guest Player Spots',
+    description:
+      'Upcoming club soccer tryouts and guest player openings in Los Angeles, Orange County, the Inland Empire, San Diego and Ventura. Filter by age group, level and region.',
   });
 
-  useEffect(() => {
-    fetchPosts();
-  }, [filters]);
-
-  const fetchPosts = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (filters.type) params.append('type', filters.type);
-      if (filters.level) params.append('level', filters.level);
-      if (filters.region) params.append('region', filters.region);
-      if (filters.search) params.append('search', filters.search);
-
-      const res = await fetch(`/api/posts?${params}`);
-      if (res.ok) {
-        const data = await res.json();
-        setPosts(data);
-      }
-    } catch (error) {
-      console.error('Error fetching posts:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+export default async function PostsPage({ searchParams }: Props) {
+  const { filters, page } = read(searchParams);
+  const [{ items, total }, session] = await Promise.all([listSpots({ ...filters, page }), getSession()]);
+  const isCoach = session?.user?.role === 'COACH';
+  const filtered = Object.keys(filters).length > 0;
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-            <h1 className="text-2xl sm:text-3xl font-bold">Tryouts & Guest Player Needs</h1>
-            <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-              {session?.user?.role === 'COACH' && (
-                <Link href="/posts/my-posts" className="btn-outline flex-1 sm:flex-initial text-center">
-                  My Postings
-                </Link>
-              )}
-              {session?.user?.role === 'COACH' && (
-                <Link href="/posts/create" className="btn-outline flex-1 sm:flex-initial text-center">
-                  Create Post
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Filters */}
-          <div className="card mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Type
-                </label>
-                <select
-                  className="input-field"
-                  value={filters.type}
-                  onChange={(e) =>
-                    setFilters({ ...filters, type: e.target.value })
-                  }
-                >
-                  <option value="">All</option>
-                  <option value="TRYOUT">Tryouts</option>
-                  <option value="GUEST_PLAYER">Guest Player Needs</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Level
-                </label>
-                <select
-                  className="input-field"
-                  value={filters.level}
-                  onChange={(e) =>
-                    setFilters({ ...filters, level: e.target.value })
-                  }
-                >
-                  <option value="">All</option>
-                  <option value="ECNL">ECNL</option>
-                  <option value="MLS Next">MLS Next</option>
-                  <option value="E64">E64</option>
-                  <option value="NPL">NPL</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Region
-                </label>
-                <select
-                  className="input-field"
-                  value={filters.region}
-                  onChange={(e) =>
-                    setFilters({ ...filters, region: e.target.value })
-                  }
-                >
-                  <option value="">All</option>
-                  <option value="Los Angeles Area">Los Angeles Area</option>
-                  <option value="Orange County">Orange County</option>
-                  <option value="Inland Empire">Inland Empire</option>
-                  <option value="San Diego County">San Diego County</option>
-                  <option value="Central Coast / Ventura">Central Coast / Ventura</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Search
-                </label>
-                <input
-                  type="text"
-                  className="input-field"
-                  placeholder="Search posts..."
-                  value={filters.search}
-                  onChange={(e) =>
-                    setFilters({ ...filters, search: e.target.value })
-                  }
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Posts List */}
-          {loading ? (
-            <div className="text-center py-12">Loading posts...</div>
-          ) : posts.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              No posts found matching your criteria.
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {posts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/posts/${post.id}`}
-                  className="card hover:shadow-lg transition-shadow block"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2 py-1 bg-socal-blue text-white text-xs rounded">
-                          {post.type === 'TRYOUT' ? 'Tryout' : 'Guest Player'}
-                        </span>
-                        <span className="text-sm text-gray-500">
-                          {post.coach.club} • {post.coach.level}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
-                      <p className="text-gray-600 mb-2 line-clamp-2">
-                        {post.description}
-                      </p>
-                      <div className="flex gap-4 text-sm text-gray-500">
-                        {post.date && (
-                          <span>📅 {new Date(post.date).toLocaleDateString()}</span>
-                        )}
-                        {post.location && <span>📍 {post.location}</span>}
-                      </div>
-                    </div>
-                  </div>
-                </Link>
+      <PageHeader
+        title="Tryouts and guest player spots"
+        actions={
+          <>
+            {isCoach && (
+              <Link href="/posts/my-posts" className="btn-ghost">
+                My posts
+              </Link>
+            )}
+            <Link href="/posts/create" className="btn-bib">
+              Post an open spot
+            </Link>
+          </>
+        }
+      >
+        <p>Posted by coaches here or found on club websites across Southern California, soonest first.</p>
+      </PageHeader>
+      <FilterBar
+        path="/posts"
+        values={filters}
+        fields={[
+          { name: 'search', label: 'Search', placeholder: 'Club, city or position' },
+          { name: 'type', label: 'Type', options: POST_TYPES, any: 'Any type' },
+          { name: 'ageGroup', label: 'Age group', options: TRYOUT_AGES, any: 'Any age' },
+          { name: 'level', label: 'Level', options: LEVELS, any: 'Any level' },
+          { name: 'region', label: 'Region', options: REGION_NAMES, any: 'All of SoCal' },
+        ]}
+      />
+      <div className="page pb-16">
+        {total > 0 ? (
+          <>
+            <ResultCount total={total} one="tryout or guest spot" many="tryouts and guest spots" />
+            <ul className={POST_GRID}>
+              {items.map((spot) => (
+                <li key={spot.id}>
+                  <SpotCard spot={spot} />
+                </li>
               ))}
-            </div>
-          )}
-        </div>
-      </main>
+            </ul>
+            <Pagination path="/posts" filters={filters} page={page} total={total} />
+          </>
+        ) : filtered ? (
+          <EmptyState
+            title="No open spots match"
+            action={<Link href="/posts" className="btn-outline">Show everything</Link>}
+          >
+            Try a wider region, another age group or any level. New ones are added every day.
+          </EmptyState>
+        ) : (
+          <EmptyState
+            title="No open spots posted right now"
+            action={
+              <>
+                <Link href="/posts/create" className="btn-primary">Post an open spot</Link>
+                <Link href="/auth/signup" className="btn-outline">Create a player profile</Link>
+              </>
+            }
+          >
+            Coaches, yours would be the first one players see. Players, put your profile up now so coaches can find
+            you by position before they post.
+          </EmptyState>
+        )}
+      </div>
     </>
   );
 }
-

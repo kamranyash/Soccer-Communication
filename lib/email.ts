@@ -1,6 +1,7 @@
 import { prisma } from './db';
 import crypto from 'crypto';
 import { Resend } from 'resend';
+import { appUrl } from './site';
 
 export async function generateVerificationToken(userId: string) {
   const token = crypto.randomBytes(32).toString('hex');
@@ -23,15 +24,7 @@ export async function generateVerificationToken(userId: string) {
 }
 
 export async function sendVerificationEmail(email: string, token: string) {
-  const verificationUrl = `https://soccer-communication-o5vf.vercel.app/api/auth/verify-email?token=${token}`;
-
-  console.log('[verify] sendVerificationEmail called', {
-    email,
-    hasApi: !!process.env.RESEND_API_KEY,
-    from: process.env.EMAIL_FROM,
-    nextauthUrl: process.env.NEXTAUTH_URL,
-    url: verificationUrl
-  });
+  const verificationUrl = `${appUrl()}/api/auth/verify-email?token=${token}`;
 
   if (!process.env.RESEND_API_KEY) {
     console.error('[verify] Missing RESEND_API_KEY');
@@ -48,11 +41,11 @@ export async function sendVerificationEmail(email: string, token: string) {
     const result = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
       to: email,
-      subject: 'Verify your email - SoCal OpenRoster',
+      subject: 'Verify your email - SoCal Open Roster',
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2>Verify your email</h2>
-          <p>Thanks for signing up for SoCal OpenRoster. Click the button below to verify your email address.</p>
+          <p>Thanks for signing up for SoCal Open Roster. Click the button below to verify your email address.</p>
           <p>
             <a href="${verificationUrl}" style="display:inline-block;background:#1A56DB;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;">
               Verify Email
@@ -64,7 +57,7 @@ export async function sendVerificationEmail(email: string, token: string) {
       `,
     });
 
-    console.log('[verify] Resend response', result);
+    if (result.error) throw result.error;
     return result;
   } catch (error: any) {
     console.error('[verify] Error sending verification email', {
@@ -124,11 +117,11 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
     const result = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
       to: email,
-      subject: 'Reset your password - SoCal OpenRoster',
+      subject: 'Reset your password - SoCal Open Roster',
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2>Reset your password</h2>
-          <p>You requested to reset your password for SoCal OpenRoster. Click the button below to set a new password.</p>
+          <p>You requested to reset your password for SoCal Open Roster. Click the button below to set a new password.</p>
           <p>
             <a href="${resetUrl}" style="display:inline-block;background:#1A56DB;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;">
               Reset Password
@@ -141,7 +134,7 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
       `,
     });
 
-    console.log('[reset] Resend response', result);
+    if (result.error) throw result.error;
     return result;
   } catch (error: any) {
     console.error('[reset] Error sending password reset email', {

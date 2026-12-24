@@ -1,0 +1,719 @@
+[
+  {
+    "id": "fcgs-force-u6-u9-january-2027",
+    "club": "FCGS Force Soccer",
+    "ages": [
+      "U6",
+      "U7",
+      "U8",
+      "U9"
+    ],
+    "gender": null,
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-05",
+        "place": "Almansor Park, 800 S Almansor St, Alhambra"
+      },
+      {
+        "date": "2027-01-07",
+        "place": "Almansor Park, 800 S Almansor St, Alhambra"
+      },
+      {
+        "date": "2027-01-12",
+        "place": "Almansor Park, 800 S Almansor St, Alhambra"
+      },
+      {
+        "date": "2027-01-14",
+        "place": "Almansor Park, 800 S Almansor St, Alhambra"
+      }
+    ],
+    "note": "For the 2027/28 season. Beginners and experienced players are both welcome.",
+    "url": "https://fcgsforce.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "juventus-academy-la-u8-january-2027",
+    "club": "Juventus Academy Los Angeles",
+    "ages": [
+      "U7",
+      "U8"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "Coast Soccer"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-11",
+        "start": "18:00",
+        "place": "Tommy's Field, 1350 S Sepulveda Blvd, Los Angeles"
+      },
+      {
+        "date": "2027-01-13",
+        "start": "18:15",
+        "place": "Emerson Middle School, 1650 Selby Ave, Los Angeles"
+      }
+    ],
+    "note": "For players born in August 2019 or later. The club is forming new competitive teams.",
+    "url": "https://www.juveacademyla.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "cda-slammers-u10-u15-march-2027",
+    "club": "CDA Slammers FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": null,
+    "levels": [
+      "SOCAL"
+    ],
+    "region": "Orange County",
+    "starts": "from",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "Dates are staggered by team. Register with the club and it sends the details.",
+    "url": "https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "cfa-orange-county-u10-u15-march-2027",
+    "club": "CFA Orange County",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Orange County",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "Free. The club emails times and fields to registered players before the tryout week.",
+    "url": "https://www.cfaorangecounty.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-southwest-u10-u15-march-2027",
+    "club": "City SC Southwest",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      },
+      {
+        "date": "2027-03-02"
+      },
+      {
+        "date": "2027-03-03"
+      },
+      {
+        "date": "2027-03-04"
+      }
+    ],
+    "note": "Temecula Valley club. It has not named the field yet.",
+    "url": "https://cityscsouthwest.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-torrance-u10-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U10"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "16:30",
+        "end": "17:45",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "16:30",
+        "end": "17:45",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      }
+    ],
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-torrance-u11-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U11"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "18:00",
+        "end": "19:15",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "18:00",
+        "end": "19:15",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      }
+    ],
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-torrance-u12-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U12"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "LAGSC, 555 Maple Ave, Torrance"
+      }
+    ],
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "lafc-so-cal-youth-u10-u14-march-2027",
+    "club": "LAFC So Cal Youth",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "ECNL",
+      "ECRL",
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
+    "url": "https://www.realsocal.org/try-out-information",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "legends-fc-van-nuys-u10-u14-march-2027",
+    "club": "Legends FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "place": "Grant High School, 13000 Oxnard St, Van Nuys"
+      }
+    ],
+    "note": "San Fernando Valley teams. Enter the field from Ethel Ave.",
+    "url": "https://www.legendsfc.net/tryouts-2027-season-sfv",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "nomads-sc-u10-u15-march-2027",
+    "club": "Nomads Soccer Club",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Escondido High School, Escondido"
+      },
+      {
+        "date": "2027-03-02",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Kinsell Memorial Field"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Escondido High School, Escondido"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Kinsell Memorial Field"
+      }
+    ],
+    "note": "The same tryout runs at two campuses, so pick the one closer to you. No club experience needed.",
+    "url": "https://nomadssoccer.org/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "sdsc-surf-u10-u14-march-2027",
+    "club": "SDSC Surf",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "The club has not posted exact days or fields yet.",
+    "url": "https://www.sdscsurf.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-carson-girls-u13-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U13"
+    ],
+    "gender": "Girls",
+    "levels": [
+      "Girls Academy"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "18:15",
+        "end": "19:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "18:15",
+        "end": "19:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      }
+    ],
+    "note": "For the Girls Academy and Aspire teams.",
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-carson-girls-u14-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U14"
+    ],
+    "gender": "Girls",
+    "levels": [
+      "Girls Academy"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "19:15",
+        "end": "20:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "19:15",
+        "end": "20:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      }
+    ],
+    "note": "For the Girls Academy and Aspire teams.",
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-carson-girls-u15-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U15"
+    ],
+    "gender": "Girls",
+    "levels": [
+      "Girls Academy"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "20:15",
+        "end": "21:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "20:15",
+        "end": "21:15",
+        "place": "Dignity Field, 18400 Avalon Blvd, Carson"
+      }
+    ],
+    "note": "For the Girls Academy and Aspire teams.",
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-torrance-boys-u13-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U13"
+    ],
+    "gender": "Boys",
+    "levels": [
+      "Elite Academy",
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "South High School, Torrance"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "South High School, Torrance"
+      }
+    ],
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "fram-torrance-boys-u14-u15-march-2027",
+    "club": "FRAM Soccer Club",
+    "ages": [
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys",
+    "levels": [
+      "Elite Academy",
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "18:30",
+        "end": "19:45",
+        "place": "South High School, Torrance"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "18:30",
+        "end": "19:45",
+        "place": "South High School, Torrance"
+      }
+    ],
+    "url": "https://www.framsoccer.com/tryoutregistration",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "cda-slammers-u16-u19-april-2027",
+    "club": "CDA Slammers FC",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": null,
+    "levels": [
+      "SOCAL"
+    ],
+    "region": "Orange County",
+    "starts": "from",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "Dates are staggered by team. Register with the club and it sends the details.",
+    "url": "https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "cfa-orange-county-u16-u19-april-2027",
+    "club": "CFA Orange County",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Orange County",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "Free. The club emails times and fields to registered players before the tryout week.",
+    "url": "https://www.cfaorangecounty.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-southwest-u16-u19-april-2027",
+    "club": "City SC Southwest",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      },
+      {
+        "date": "2027-04-27"
+      },
+      {
+        "date": "2027-04-28"
+      },
+      {
+        "date": "2027-04-29"
+      }
+    ],
+    "note": "Temecula Valley club. It has not named the field yet.",
+    "url": "https://cityscsouthwest.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "lafc-so-cal-youth-u14-u19-april-2027",
+    "club": "LAFC So Cal Youth",
+    "ages": [
+      "U14",
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "ECNL",
+      "ECRL",
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
+    "url": "https://www.realsocal.org/try-out-information",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "legends-fc-van-nuys-u15-u19-april-2027",
+    "club": "Legends FC",
+    "ages": [
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26",
+        "place": "Grant High School, 13000 Oxnard St, Van Nuys"
+      }
+    ],
+    "note": "San Fernando Valley teams. Enter the field from Ethel Ave.",
+    "url": "https://www.legendsfc.net/tryouts-2027-season-sfv",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "nomads-sc-u16-u19-april-2027",
+    "club": "Nomads Soccer Club",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Escondido High School, Escondido"
+      },
+      {
+        "date": "2027-04-27",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Kinsell Memorial Field"
+      },
+      {
+        "date": "2027-04-28",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Escondido High School, Escondido"
+      },
+      {
+        "date": "2027-04-29",
+        "start": "18:00",
+        "end": "19:30",
+        "place": "Kinsell Memorial Field"
+      }
+    ],
+    "note": "The same tryout runs at two campuses, so pick the one closer to you. No club experience needed.",
+    "url": "https://nomadssoccer.org/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "sdsc-surf-u15-u19-april-2027",
+    "club": "SDSC Surf",
+    "ages": [
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "The club has not posted exact days or fields yet.",
+    "url": "https://www.sdscsurf.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  }
+]

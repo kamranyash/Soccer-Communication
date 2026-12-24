@@ -1,187 +1,83 @@
-'use client';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Banner from '@/components/Banner';
+import Disc from '@/components/Disc';
+import MessageButton from '@/components/MessageButton';
+import { ContactDetails, Facts, Highlights } from '@/components/ProfileParts';
+import VerifyNotice from '@/components/VerifyNotice';
+import { PlayerShirt } from '@/components/cards';
+import { Breadcrumbs } from '@/components/list-parts';
+import { fullName } from '@/lib/format';
+import { getPlayerForMember } from '@/lib/queries';
+import { isMember, getSession, requireUser } from '@/lib/session';
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { useSession } from 'next-auth/react';
-import Navbar from '@/components/Navbar';
+// Most players are minors. Their profiles stay out of search engines, and the
+// title never carries their name.
+export const metadata: Metadata = {
+  title: 'Player profile',
+  robots: { index: false, follow: false, noarchive: true, noimageindex: true },
+};
 
-export default function PlayerProfilePage() {
-  const params = useParams();
-  const { data: session, status } = useSession();
-  const userId = params.userId as string;
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
-
-  useEffect(() => {
-    fetchProfile();
-  }, [userId]);
-
-  const fetchProfile = async () => {
-    try {
-      const res = await fetch(`/api/players/${userId}`);
-      if (res.ok) {
-        const data = await res.json();
-        setProfile(data);
-      }
-    } catch (error) {
-      console.error('Error fetching profile:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleMessage = async () => {
-    if (status !== 'authenticated') {
-      alert('Please sign in first.');
-      return;
-    }
-
-    try {
-      const res = await fetch('/api/conversations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ otherUserId: userId }),
-      });
-
-      if (res.ok) {
-        const conversation = await res.json();
-        router.push(`/messages/${conversation.id}`);
-      } else {
-        const { error } = await res.json();
-        alert(error || 'Failed to start conversation');
-      }
-    } catch (err) {
-      alert('Network error');
-    }
-  };
-
-  if (status === 'unauthenticated') {
+export default async function PlayerPage({ params }: { params: { userId: string } }) {
+  await requireUser(`/players/${params.userId}`);
+  if (!isMember(await getSession())) {
     return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Please sign in to view this page.</div>
-        </main>
-      </>
+      <div className="page max-w-2xl py-16">
+        <h1 className="mb-6 text-title">Verify your email first</h1>
+        <VerifyNotice>Player profiles are only open to members with a verified email.</VerifyNotice>
+      </div>
     );
   }
 
-  if (loading) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Loading...</div>
-        </main>
-      </>
-    );
-  }
-
-  if (!profile) {
-    return (
-      <>
-        <Navbar />
-        <main className="min-h-screen flex items-center justify-center">
-          <div>Profile not found</div>
-        </main>
-      </>
-    );
-  }
+  const player = await getPlayerForMember(params.userId);
+  if (!player) notFound();
+  const name = fullName(player, 'Player');
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="card mb-6">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex gap-4">
-                {profile.photoUrl && (
-                  <img
-                    src={profile.photoUrl}
-                    alt={`${profile.firstName} ${profile.lastName}`}
-                    className="h-20 w-20 rounded-full object-cover"
-                  />
-                )}
-                <div>
-                  <h1 className="text-3xl font-bold mb-2">
-                    {profile.firstName} {profile.lastName}
-                  </h1>
-                  <p className="text-gray-600 text-lg">{profile.team}</p>
-                  <p className="text-gray-500">
-                    {profile.position} • {profile.ageGroup} • {profile.level}
-                  </p>
-                </div>
-              </div>
-              {session && session.user.id !== userId && (
-                <button onClick={handleMessage} className="btn-primary">
-                  Message
-                </button>
-              )}
-            </div>
-
-            {profile.bio && (
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold mb-2">About</h2>
-                <p className="text-gray-700">{profile.bio}</p>
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              {profile.contactEmail && (
-                <div>
-                  <h3 className="font-semibold text-gray-700">Contact Email</h3>
-                  <p className="text-gray-600">{profile.contactEmail}</p>
-                </div>
-              )}
-              {profile.contactPhone && (
-                <div>
-                  <h3 className="font-semibold text-gray-700">Contact Phone</h3>
-                  <p className="text-gray-600">{profile.contactPhone}</p>
-                </div>
-              )}
-            </div>
-
-            {profile.media && profile.media.length > 0 && (
-              <div>
-                <h2 className="text-xl font-semibold mb-4">Media</h2>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {profile.media.map((media: any) => (
-                    <div key={media.id}>
-                      {media.type === 'IMAGE' && (
-                        <img
-                          src={media.url}
-                          alt={media.caption || 'Media'}
-                          className="w-full h-48 object-cover rounded-lg"
-                        />
-                      )}
-                      {media.type === 'VIDEO' && (
-                        <video
-                          src={media.url}
-                          controls
-                          className="w-full h-48 object-cover rounded-lg bg-black"
-                        />
-                      )}
-                      {media.type === 'LINK' && (
-                        <a
-                          href={media.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block text-socal-blue hover:underline"
-                        >
-                          {media.caption || 'View Link'}
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+      <Banner turf>
+        <div className="page relative h-full">
+          <PlayerShirt player={player} className="absolute -bottom-3 right-8 hidden h-72 w-72 rotate-6 lg:block" />
         </div>
-      </main>
+      </Banner>
+      <div className="page relative -mt-24 grid gap-6 pb-12 sm:-mt-28 lg:grid-cols-[1fr_21rem]">
+        <div className="min-w-0 space-y-9 rounded-2xl bg-white p-5 shadow-card sm:p-9">
+          <Breadcrumbs items={[{ name: 'Players', href: '/players' }]} />
+          <div className="flex items-center gap-5 sm:gap-7">
+            {player.photoUrl ? (
+              <Disc size="lg" photoUrl={player.photoUrl} />
+            ) : (
+              <span className="turf flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl sm:h-32 sm:w-32">
+                <PlayerShirt player={player} className="h-24 w-24" />
+              </span>
+            )}
+            <div className="min-w-0">
+              <h1 className="text-title [overflow-wrap:anywhere]">{name}</h1>
+              {player.team && <p className="mt-2 text-xl text-socal-slate">{player.team}</p>}
+            </div>
+          </div>
+          <Facts
+            items={[
+              { label: 'Position', value: player.position },
+              { label: 'Age group', value: player.ageGroup },
+              { label: 'Level', value: player.level },
+              { label: 'Region', value: player.region },
+            ]}
+          />
+          {player.bio && (
+            <section className="max-w-[65ch]">
+              <h2 className="text-heading">About</h2>
+              <p className="mt-3 whitespace-pre-line text-lg [overflow-wrap:anywhere]">{player.bio}</p>
+            </section>
+          )}
+          <Highlights media={player.media} name={name} />
+        </div>
+        <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
+          <h2 className="font-sans text-lg font-semibold">Contact</h2>
+          <MessageButton userId={player.userId} label="Send a message" />
+          <ContactDetails email={player.contactEmail} phone={player.contactPhone} />
+        </aside>
+      </div>
     </>
   );
 }
-

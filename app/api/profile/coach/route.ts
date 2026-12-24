@@ -2,72 +2,35 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
-
-export async function GET(req: NextRequest) {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const profile = await prisma.coachProfile.findUnique({
-      where: { userId: session.user.id },
-      include: { media: true, posts: true, user: true },
-    });
-
-    if (!profile) {
-      return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
-    }
-
-    return NextResponse.json(profile);
-  } catch (error) {
-    console.error('Error fetching coach profile:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch profile' },
-      { status: 500 }
-    );
-  }
-}
+import { coachSchema } from '@/lib/schemas';
 
 export async function PUT(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user || session.user.role !== 'COACH') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Sign in to edit your profile.' }, { status: 401 });
     }
 
     if (!session.user.emailVerified) {
       return NextResponse.json(
-        { error: 'Email must be verified' },
+        { error: 'Verify your email before editing your profile. Check your inbox for the link.' },
         { status: 403 }
       );
     }
 
-    const body = await req.json();
-    const { firstName, lastName, club, teamName, level, record, contactEmail, contactPhone, bio } = body;
+    const parsed = coachSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'One of the fields is too long.' }, { status: 400 });
+    }
 
-    const profile = await prisma.coachProfile.update({
+    await prisma.coachProfile.update({
       where: { userId: session.user.id },
-      data: {
-        firstName,
-        lastName,
-        club,
-        teamName,
-        level,
-        record,
-        contactEmail,
-        contactPhone,
-        bio,
-      },
+      data: parsed.data,
     });
 
-    return NextResponse.json(profile);
+    return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('Error updating coach profile:', error);
-    return NextResponse.json(
-      { error: 'Failed to update profile' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Your changes were not saved. Try again.' }, { status: 500 });
   }
 }
-
