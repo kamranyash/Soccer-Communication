@@ -25,6 +25,7 @@ export default async function PlayersPage({ searchParams }: Props) {
   const { filters, page } = read(searchParams);
   const session = await getSession();
   const member = isMember(session);
+  const filtered = Object.keys(filters).length > 0;
   const { items, total } = await listPlayers({ ...filters, page }, member);
   const position = POSITION_NAMES.includes(filters.position ?? '') ? filters.position!.toLowerCase() : null;
 
@@ -70,18 +71,21 @@ export default async function PlayersPage({ searchParams }: Props) {
           </>
         ) : (
           <EmptyState
-            title={position ? `No ${position} listed yet` : 'No players match'}
+            title={position ? `No ${position} listed yet` : filtered ? 'No players match' : 'Be the first player here'}
             action={
               <>
-                <Link href="/posts/create" className="btn-primary">Post the open spot</Link>
-                {Object.keys(filters).length > 0 && (
-                  <Link href="/players" className="btn-outline">Show every player</Link>
+                {!filtered && !session && (
+                  <Link href="/auth/signup" className="btn-primary">Create your profile</Link>
                 )}
+                <Link href="/posts/create" className={filtered || session ? 'btn-primary' : 'btn-outline'}>
+                  Post an open spot
+                </Link>
+                {filtered && <Link href="/players" className="btn-outline">Show every player</Link>}
               </>
             }
           >
-            Post the spot you need to fill and let players come to you. If you play, a profile puts you at the top of
-            this list.
+            If you play, a free profile puts you at the top of this list. Coaches can post the spot they need to fill
+            and let players come to them.
           </EmptyState>
         )}
       </div>
