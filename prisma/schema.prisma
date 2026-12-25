@@ -53,6 +53,15 @@ model User {
   photo              ProfilePhoto?
   tournaments        Tournament[]
   tournamentEntries  TournamentEntry[]
+  admin              Admin?
+}
+
+/// Whoever may open /admin. Only lib/admin.ts adds anyone.
+model Admin {
+  userId    String   @id
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Account {

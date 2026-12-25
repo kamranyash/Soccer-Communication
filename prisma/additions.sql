@@ -107,3 +107,10 @@ CREATE TABLE IF NOT EXISTS "Tally" (
     "count" INTEGER NOT NULL DEFAULT 0,
     CONSTRAINT "Tally_pkey" PRIMARY KEY ("day","kind","name")
 );
+
+CREATE TABLE IF NOT EXISTS "Admin" (
+    "userId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Admin_pkey" PRIMARY KEY ("userId"),
+    CONSTRAINT "Admin_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);

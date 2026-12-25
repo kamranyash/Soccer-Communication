@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /** Keep this true: change it in the same commit as anything that changes what we collect or show. */
-const UPDATED = 'December 24, 2026';
+const UPDATED = 'December 25, 2026';
 
 const VISIBLE = [
   {
@@ -116,8 +116,13 @@ export default function PrivacyPage() {
             </tbody>
           </table>
           <p>
-            The email address you sign in with isn’t shown to anyone. Only the two people in a conversation can open its
+            The email address you sign in with isn’t shown to other members. Only the two people in a conversation can open its
             messages on the site. Search engines can show anything in the first column.
+          </p>
+          <p>
+            The person who runs the site can see every account: its email address, when and how it was made, what’s on the
+            profile, and how many posts, games and messages it has. They use it to help members and keep the site safe. That page
+            doesn’t show what messages say.
           </p>
           <p>
             To hide your profile, edit it and turn off “Show my profile in the directory”.

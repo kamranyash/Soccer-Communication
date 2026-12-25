@@ -14,7 +14,9 @@ export default async function WelcomePage({ searchParams }: Props) {
   const next = safePath(typeof searchParams.next === 'string' ? searchParams.next : null, '/profile');
   const session = await getSession();
   if (!session?.user) redirect('/auth/signin');
-  if (session.user.role !== 'VISITOR') redirect(next);
+  // The owner can look after the site without being a player or a coach on it.
+  const isOwnersPage = /^\/(admin|numbers)(\/|$)/.test(next);
+  if (session.user.role !== 'VISITOR' || isOwnersPage) redirect(next);
 
   const [firstName = '', ...rest] = session.user.name?.trim().split(/\s+/) ?? [];
   return (

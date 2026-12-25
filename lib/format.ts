@@ -81,6 +81,9 @@ export const formatDayTime = (d: Date | string) =>
   fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(
     new Date(d)
   );
+/** "Dec 24, 2026, 6:30 PM" */
+export const formatStamp = (d: Date | string) =>
+  fmt({ month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(d));
 export const formatFullDay = (d: Date | string) =>
   fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(d));
 export const formatTime = (d: Date | string) =>

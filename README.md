@@ -93,7 +93,7 @@ A web platform that connects Southern California club players and coaches. Playe
    ```
 
    `npm run build` also runs `prisma/additions.sql`, which adds the pickup, scrimmage, tournament,
-   profile photo and visitor counter tables to a live database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
+   profile photo, visitor counter and admin tables to a live database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
 
 5. **Run the development server**
    ```bash
@@ -139,6 +139,7 @@ The application uses Prisma with PostgreSQL. Key models:
 - `PickupGame` & `PickupPlayer`: Pickup games and who's in
 - `Scrimmage` & `ScrimmageAsk`: Scrimmages between coaches, hidden from everyone else
 - `Tournament` & `TournamentEntry`: Tournaments coaches post, and who's going to any tournament
+- `Admin`: Who may open `/admin`
 - `Tally`: Daily totals for the visitor counter
 - `Favorite`: Saved profiles/posts
 - `Report`: User reporting system
@@ -146,6 +147,17 @@ The application uses Prisma with PostgreSQL. Key models:
 
 Tournaments found on hosts' own websites live in `data/tournaments.json`. After editing it, run
 `node scripts/check-tournaments.mjs`.
+
+## Admin
+
+`/admin` shows how many people signed up and what each of them gave us, with visitor numbers on a second tab. Signed-out
+people are sent to sign in, and anyone else gets "page not found". Every admin page has to start with `requireAdmin`.
+
+Only the owner's account can unlock it, by opening the private `/numbers/<key>` link while signed in with the owner's
+verified email address. `OWNER` in `lib/admin.ts` is the HMAC-SHA256 of that address in lower case, made with the link's
+key. For a new key or a new owner, replace it, and delete old rows from the `Admin` table.
+
+`/privacy` tells members what this page shows. Change both together.
 
 ## Visitor Counter
 
