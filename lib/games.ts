@@ -12,7 +12,7 @@ const DAY = 24 * 60 * 60 * 1000;
 
 /**
  * What anyone on the internet may see. Kids play in these, so the field, the
- * note, the host and who is going are only read for signed-in members.
+ * note, the host and who is going are only read for members `seesPlayers` lets through.
  */
 const publicGame = {
   id: true,
@@ -96,7 +96,7 @@ export type GamePerson = Prisma.UserGetPayload<{ select: typeof person }>;
 
 export const getGame = cache((id: string) => prisma.pickupGame.findUnique({ where: { id }, select: publicGame }));
 
-/** The rest of a game. Callers must check that the viewer is a member. */
+/** The rest of a game. Callers must check `seesPlayers` first. */
 export const getGameForMember = (id: string) =>
   prisma.pickupGame.findUnique({
     where: { id },

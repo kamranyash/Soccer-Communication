@@ -33,7 +33,7 @@ export default function AdminSwitch({ id, email, isAdmin, isVerified }: Props) {
         {isAdmin
           ? `${email} can open these pages. Removing that keeps their account.`
           : isVerified
-            ? `Lets ${email} open these pages, see everyone’s contact details, delete accounts and add other admins.`
+            ? `Lets ${email} open these pages, see everyone’s contact details, approve coaches, delete accounts and add other admins. If they coach, they can see and message players too.`
             : 'They have to verify their email before you can make them an admin.'}
       </p>
       {error && (

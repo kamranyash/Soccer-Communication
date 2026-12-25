@@ -7,6 +7,7 @@ import {
   PICKUP_LEVELS,
   POSITION_NAMES,
   REGION_NAMES,
+  REPORT_REASONS,
   SIDES,
   TEAM_GENDERS,
   TOURNAMENT_GENDERS,
@@ -157,4 +158,17 @@ export const tournamentSchema = z
 
 export const askSchema = z.object({
   message: z.string().trim().min(1, 'Write a message first.').max(2000, 'Keep the message under 2,000 characters.'),
+});
+
+export const messageSchema = z.object({
+  conversationId: z.string({ message: 'Choose a conversation.' }).min(1, 'Choose a conversation.'),
+  // Cut off rather than refused, like the box it's typed in.
+  body: z.string({ message: 'Write a message first.' }).trim().min(1, 'Write a message first.').transform((v) => v.slice(0, 5000)),
+});
+
+export const reportSchema = z.object({
+  userId: z.string({ message: 'Choose who this is about.' }).min(1, 'Choose who this is about.'),
+  conversationId: optionalText(60),
+  why: oneOf(REPORT_REASONS, 'Choose what’s wrong.'),
+  details: optionalText(2000),
 });

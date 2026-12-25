@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
+import { checkAge } from '@/lib/age';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 import { newChild } from '@/lib/family';
@@ -24,6 +25,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: child.error.issues[0].message }, { status: 400 });
     }
     const { accountId: userId, emailVerified } = session.user;
+    const refused = role === 'PLAYER' && session.user.role === 'VISITOR' && checkAge(body.birthDate);
+    if (refused) {
+      // Google just gave us a child's email address, so let go of it. Nothing hangs on this account yet.
+      if (refused.status === 403) await prisma.user.deleteMany({ where: { id: userId, role: 'VISITOR', admin: null } });
+      return refused;
+    }
 
     const done = await prisma.$transaction(async (tx) => {
       const { count } = await tx.user.updateMany({ where: { id: userId, role: 'VISITOR' }, data: { role } });

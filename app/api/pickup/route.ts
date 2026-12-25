@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { Refusal, readBody, requireMember, respond } from '@/lib/api';
+import { Refusal, readBody, requireApproved, respond } from '@/lib/api';
 import { prisma } from '@/lib/db';
 import { pickupTimes } from '@/lib/pickup-times';
 import { pickupSchema } from '@/lib/schemas';
@@ -8,7 +8,7 @@ const MAX_AT_ONCE = 5;
 
 export const POST = (req: NextRequest) =>
   respond(async () => {
-    const user = await requireMember();
+    const user = await requireApproved();
     const { when, startsAt, minutes, ...fields } = await readBody(req, pickupSchema);
     const times = pickupTimes({ when, startsAt, minutes });
     const open = await prisma.pickupGame.count({

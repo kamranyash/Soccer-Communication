@@ -2,17 +2,11 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import type { z } from 'zod';
+import { WAIT_FIRST } from './approval';
 import { authOptions } from './auth';
+import { Refusal } from './refusal';
 
-/** Thrown anywhere in a route to answer with a message worth showing. */
-export class Refusal extends Error {
-  constructor(
-    public status: number,
-    message: string
-  ) {
-    super(message);
-  }
-}
+export { Refusal };
 
 export const VERIFY_FIRST = 'Verify your email first. Check your inbox for the link.';
 export const CHILD_GONE = 'That child’s profile was removed. Reload this page.';
@@ -25,6 +19,13 @@ export async function requireMember(coachOnly = false) {
   if (user.role === 'PARENT') throw new Refusal(403, user.children?.length ? CHILD_GONE : 'Add your child first.');
   if (coachOnly && user.role !== 'COACH') throw new Refusal(403, 'Only coaches can do this.');
   if (!user.emailVerified) throw new Refusal(403, VERIFY_FIRST);
+  return user;
+}
+
+/** A member who may deal with players, so not a coach who's waiting for approval. */
+export async function requireApproved() {
+  const user = await requireMember();
+  if (!user.approved) throw new Refusal(403, WAIT_FIRST);
   return user;
 }
 

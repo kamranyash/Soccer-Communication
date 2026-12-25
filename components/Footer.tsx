@@ -3,6 +3,7 @@ import { BEAR_INK, BEAR_YELLOW } from '@/lib/bear';
 import { GUIDES } from '@/lib/guides';
 import { REGIONS } from '@/lib/options';
 import { INSTAGRAM_URL, SITE_NAME, SUPPORT_EMAIL } from '@/lib/site';
+import FrontPageLink from './FrontPageLink';
 import Logo, { LogoMark } from './Logo';
 
 const COLUMNS = [
@@ -38,6 +39,8 @@ const SMALL_PRINT = [
 
 const boxClass =
   'inline-flex h-11 items-center gap-2.5 rounded-xl border border-white/20 bg-white/[0.06] px-3.5 font-semibold transition-colors hover:border-socal-bib hover:text-socal-bib';
+
+const linkClass = 'inline-block py-[0.3125rem] leading-snug text-white/75 transition-colors hover:text-socal-bib';
 
 export default function Footer() {
   return (
@@ -75,11 +78,12 @@ export default function Footer() {
               <ul className={`mt-3 ${title === 'Guides' ? 'grid grid-cols-2 gap-x-6 lg:block' : ''}`}>
                 {links.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className="inline-block py-[0.3125rem] leading-snug text-white/75 transition-colors hover:text-socal-bib">
+                    <Link href={href} className={linkClass}>
                       {label}
                     </Link>
                   </li>
                 ))}
+                {title === 'Explore' && <FrontPageLink className={linkClass} />}
               </ul>
             </nav>
           ))}

@@ -5,8 +5,13 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './db';
+import { APPROVAL, isApproved } from './approval';
 import { openChild } from './family';
+import { callerPlace, giveBack, startOver, tooMany } from './rate-limit';
 import bcrypt from 'bcryptjs';
+
+/** What the sign-in form gets back instead of "wrong password". */
+const TOO_MANY_TRIES = 'TooManyTries';
 
 const secureCookies = process.env.NODE_ENV === 'production';
 
@@ -103,6 +108,11 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        // Counted before the password is checked, so guessing many at once doesn't help.
+        const place = callerPlace();
+        const over = await Promise.all([tooMany('signInEmail', credentials.email), tooMany('signInPlace', place)]);
+        if (over.includes(true)) throw new Error(TOO_MANY_TRIES);
+
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
         });
@@ -120,6 +130,8 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        // Only wrong passwords count.
+        await Promise.all([startOver('signInEmail', credentials.email), giveBack('signInPlace', place)]);
         return {
           id: user.id,
           email: credentials.email,
@@ -163,6 +175,7 @@ export const authOptions: NextAuthOptions = {
         session.user.id = session.user.accountId = (token as any).id;
         session.user.emailVerified = token.emailVerified;
         session.user.role = token.role;
+        session.user.approved = !!token.approved;
         if (token.role === 'PARENT') await openChild(session.user);
       }
 
@@ -176,17 +189,19 @@ export const authOptions: NextAuthOptions = {
         return token;
       }
       // A sign-in lasts for weeks, so ask every time. The account may be gone, which has to end it on every
-      // device, or its email verified or role chosen since, without signing out and back in.
+      // device, or its email verified, role chosen or coach approved since, without signing out and back in.
       const id = (token as any).id;
       if (!id) return {} as typeof token;
       const fresh = await prisma.user
-        .findUnique({ where: { id }, select: { emailVerified: true, role: true } })
+        .findUnique({ where: { id }, select: { emailVerified: true, ...APPROVAL } })
         .catch((error) => {
           // A database hiccup shouldn't sign anyone out.
           console.error('Could not check a sign-in:', error);
           return undefined;
         });
       if (fresh === null) return {} as typeof token;
+      // The one thing that doesn't go by last time. If we can't tell, nobody gets to see players.
+      token.approved = !!fresh && isApproved(fresh);
       if (fresh) {
         (token as any).emailVerified = fresh.emailVerified;
         (token as any).role = fresh.role;

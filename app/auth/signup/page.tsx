@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { PARENT_SIGNS_UP, parentHasTo } from '@/lib/age';
 import { openGraph } from '@/lib/metadata';
 import { POSITION_NAMES } from '@/lib/options';
 import { getSession } from '@/lib/session';
@@ -22,10 +23,12 @@ type Props = { searchParams: { role?: string; position?: string } };
 export default async function SignUpPage({ searchParams }: Props) {
   if (await getSession()) redirect('/home');
   const position = POSITION_NAMES.find((p) => p === searchParams.position) ?? '';
+  const needsParent = parentHasTo();
   return (
     <SignUpForm
-      initialRole={roleFrom(searchParams.role)}
+      initialRole={needsParent ? 'PARENT' : roleFrom(searchParams.role)}
       initialPosition={position}
+      needsParent={needsParent ? PARENT_SIGNS_UP : undefined}
     />
   );
 }

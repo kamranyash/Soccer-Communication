@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { signOut } from 'next-auth/react';
 import AgreeNote from '@/components/AgreeNote';
 import AuthCard from '@/components/AuthCard';
 import { TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
 import RolePicker, { useAnswers } from '@/components/RolePicker';
+import SubmitButton from '@/components/SubmitButton';
 import type { Role } from '@/lib/roles';
-import { formValues, sendJson } from '@/lib/submit';
+import { formValues, SendError, sendJson } from '@/lib/submit';
 
 export default function WelcomeForm({
   next,
@@ -35,6 +37,11 @@ export default function WelcomeForm({
       // A full load, so the menu picks up the new role.
       window.location.assign(next);
     } catch (err) {
+      if (err instanceof SendError && err.answer.needsParent) {
+        // That Google account was the child's. Sign-up opens for the parent and says why.
+        await signOut({ callbackUrl: '/auth/signup?role=parent' });
+        return;
+      }
       setError((err as Error).message);
       setBusy(false);
     }
@@ -42,7 +49,7 @@ export default function WelcomeForm({
 
   return (
     <AuthCard title="One more step" {...card} intro="Are you a player, a parent or a coach? You can’t switch later.">
-      <form onSubmit={submit} className="space-y-5">
+      <form method="post" onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         <RolePicker value={answers} onChange={setAnswers} />
         {/* Google gave us the parent's name, and a parent's profile is their child's. */}
@@ -53,9 +60,7 @@ export default function WelcomeForm({
           </div>
         )}
         <AgreeNote role={answers.role} />
-        <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Creating the profile' : 'Create profile'}
-        </button>
+        <SubmitButton busy={busy} busyLabel="Creating the profile">Create profile</SubmitButton>
       </form>
     </AuthCard>
   );

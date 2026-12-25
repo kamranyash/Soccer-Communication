@@ -14,11 +14,16 @@ export default function Thread({
   userId,
   otherName,
   initialMessages,
+  stopped,
+  hint,
 }: {
   conversationId: string;
   userId: string;
   otherName: string;
   initialMessages: Message[];
+  /** Why nobody can write here right now. */
+  stopped: string | null;
+  hint?: string;
 }) {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
@@ -115,35 +120,40 @@ export default function Thread({
           <Notice tone="error">{error}</Notice>
         </div>
       )}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          send();
-        }}
-        className="flex items-end gap-3 border-t border-socal-line pt-4"
-      >
-        <label htmlFor="message" className="sr-only">
-          Message {otherName}
-        </label>
-        <textarea
-          id="message"
-          rows={2}
-          maxLength={5000}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              send();
-            }
+      {hint && !stopped && <p className="border-t border-socal-line py-3 leading-snug text-socal-slate">{hint}</p>}
+      {stopped ? (
+        <p className="border-t border-socal-line pt-4">{stopped}</p>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            send();
           }}
-          placeholder="Write a message"
-          className="field resize-none"
-        />
-        <button type="submit" disabled={sending || !draft.trim()} className="btn-primary">
-          {sending ? 'Sending' : 'Send'}
-        </button>
-      </form>
+          className="flex items-end gap-3 border-t border-socal-line pt-4"
+        >
+          <label htmlFor="message" className="sr-only">
+            Message {otherName}
+          </label>
+          <textarea
+            id="message"
+            rows={2}
+            maxLength={5000}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                send();
+              }
+            }}
+            placeholder="Write a message"
+            className="field resize-none"
+          />
+          <button type="submit" disabled={sending || !draft.trim()} className="btn-primary">
+            {sending ? 'Sending' : 'Send'}
+          </button>
+        </form>
+      )}
     </>
   );
 }

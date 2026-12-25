@@ -7,11 +7,14 @@ import MessageButton from '@/components/MessageButton';
 import Footage from '@/components/Footage';
 import { ContactDetails, Facts } from '@/components/ProfileParts';
 import VerifyNotice from '@/components/VerifyNotice';
+import WaitingNotice from '@/components/WaitingNotice';
+import Safety from '@/components/Safety';
 import { PlayerShirt } from '@/components/cards';
 import { Breadcrumbs } from '@/components/list-parts';
 import { fullName } from '@/lib/format';
 import { getPlayerForMember } from '@/lib/queries';
-import { isMember, getSession, requireUser } from '@/lib/session';
+import { blocksBetween, UNREACHABLE } from '@/lib/conversations';
+import { isMember, getSession, requireUser, seesPlayers } from '@/lib/session';
 
 // Most players are minors. Their profiles stay out of search engines, and the
 // title never carries their name.
@@ -31,8 +34,19 @@ export default async function PlayerPage({ params }: { params: { userId: string 
     );
   }
 
+  if (!seesPlayers(await getSession())) {
+    return (
+      <div className="page max-w-2xl py-16">
+        <h1 className="mb-6 text-title">Player profiles open up soon</h1>
+        <WaitingNotice />
+      </div>
+    );
+  }
+
   const player = await getPlayerForMember(params.userId);
   if (!player) notFound();
+  const isOwn = player.accountId === user.accountId;
+  const { byMe, byThem } = await blocksBetween(user.accountId, player.accountId);
   const name = fullName(player, 'Player');
 
   return (
@@ -77,13 +91,20 @@ export default async function PlayerPage({ params }: { params: { userId: string 
         <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-sans text-lg font-semibold">Contact</h2>
           {player.byParent && <p className="!mt-2 leading-snug text-socal-slate">{player.firstName?.trim() || 'This player'}’s parent runs this profile and answers messages.</p>}
-          {!user.children?.some((c) => c.id === player.userId) && (
+          {byMe || byThem ? (
+            <p>{byMe ? `You blocked ${name}, so neither of you can message the other.` : UNREACHABLE}</p>
+          ) : (
             <>
-              <ForChild kids={user.children} current={user.id} />
-              <MessageButton userId={player.userId} label="Send a message" />
+              {!user.children?.some((c) => c.id === player.userId) && (
+                <>
+                  <ForChild kids={user.children} current={user.id} />
+                  <MessageButton userId={player.userId} label="Send a message" />
+                </>
+              )}
+              <ContactDetails email={player.contactEmail} phone={player.contactPhone} />
             </>
           )}
-          <ContactDetails email={player.contactEmail} phone={player.contactPhone} />
+          {!isOwn && <Safety userId={player.userId} name={name} blocked={byMe} className="border-t border-socal-line pt-4" />}
         </aside>
       </div>
     </>

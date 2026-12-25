@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import bcrypt from 'bcryptjs';
+import { startOver } from '@/lib/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
@@ -46,6 +47,9 @@ export async function POST(req: NextRequest) {
     await prisma.verificationToken.delete({
       where: { token },
     });
+
+    // They proved it's their email, so wrong guesses from before don't keep them out.
+    if (verificationToken.user.email) await startOver('signInEmail', verificationToken.user.email);
 
     return NextResponse.json({ message: 'Password reset successfully' });
   } catch (error) {

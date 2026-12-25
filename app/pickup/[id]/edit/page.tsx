@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: 'Edit pickup game', robots: { index: 
 export default async function EditPickupPage({ params }: { params: { id: string } }) {
   const user = await requireUser(`/pickup/${params.id}/edit`);
   const game = await getGame(params.id);
-  if (!game || game.hostId !== user.id || !user.emailVerified || game.cancelledAt || game.endsAt <= new Date()) notFound();
+  if (!game || game.hostId !== user.id || !user.emailVerified || !user.approved || game.cancelledAt || game.endsAt <= new Date()) notFound();
   const more = (await getGameForMember(game.id))!;
   const minutes = String(Math.round((game.endsAt.getTime() - game.startsAt.getTime()) / 60_000));
 

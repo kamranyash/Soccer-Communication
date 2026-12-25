@@ -3,13 +3,14 @@ import Link from 'next/link';
 import FilterBar from '@/components/FilterBar';
 import PageHeader from '@/components/PageHeader';
 import VerifyNotice from '@/components/VerifyNotice';
+import WaitingNotice from '@/components/WaitingNotice';
 import { POST_LIST } from '@/components/cards';
 import { GameRow, isOn } from '@/components/game-cards';
 import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
 import { listGames } from '@/lib/games';
 import { listMetadata, type ListProps, type readFilters } from '@/lib/list-params';
 import { PICKUP_AGES, PICKUP_LEVELS, REGION_NAMES } from '@/lib/options';
-import { isMember } from '@/lib/session';
+import { isMember, seesPlayers } from '@/lib/session';
 
 
 export const pickupMetadata = (at: ReturnType<typeof readFilters>, empty = false): Metadata =>
@@ -26,7 +27,9 @@ export const pickupMetadata = (at: ReturnType<typeof readFilters>, empty = false
 
 export default async function PickupList({ filters, page, session }: ListProps) {
   const member = isMember(session);
-  const { items, total } = await listGames({ ...filters, page }, member ? session!.user : null);
+  // Kids play in these, so a coach who's waiting for approval gets no more than visitors do.
+  const sees = seesPlayers(session);
+  const { items, total } = await listGames({ ...filters, page }, sees ? session!.user : null);
   const filtered = Object.keys(filters).length > 0;
   const now = items.filter(isOn);
   const later = items.filter((game) => !isOn(game));
@@ -48,7 +51,7 @@ export default async function PickupList({ filters, page, session }: ListProps) 
         path="/pickup"
         values={filters}
         fields={[
-          { name: 'search', label: 'Search', placeholder: member ? 'City or field' : 'City' },
+          { name: 'search', label: 'Search', placeholder: sees ? 'City or field' : 'City' },
           { name: 'ageGroup', label: 'Ages', options: PICKUP_AGES.slice(1), any: 'Any age' },
           { name: 'level', label: 'Level', options: PICKUP_LEVELS.slice(1), any: 'Any level' },
           { name: 'region', label: 'Region', options: REGION_NAMES, any: 'All of SoCal' },
@@ -66,6 +69,11 @@ export default async function PickupList({ filters, page, session }: ListProps) 
             {session && !member && (
               <div className="mt-6">
                 <VerifyNotice>Verify your email to see which field and join games.</VerifyNotice>
+              </div>
+            )}
+            {member && !sees && (
+              <div className="mt-6">
+                <WaitingNotice>That includes which field, and joining or posting pickup games.</WaitingNotice>
               </div>
             )}
             <ResultCount total={total} one="game" many="games" />

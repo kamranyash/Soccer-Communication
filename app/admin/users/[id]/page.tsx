@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ActionButton from '@/components/ActionButton';
 import AdminPage from '@/components/admin/AdminPage';
 import AdminSwitch from '@/components/admin/AdminSwitch';
 import DeleteUser from '@/components/admin/DeleteUser';
-import { daysAgo, lastHere, Panel, PostedRows, reach, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
+import { daysAgo, isWaiting, lastHere, Panel, PostedRows, reach, ReportRows, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
-import { getMember, KINDS, postCount } from '@/lib/admin-data';
+import { getMember, KINDS, listReports, postCount } from '@/lib/admin-data';
 import { wantedText } from '@/lib/alert-email';
 import { formatStamp, fullName } from '@/lib/format';
 import { siteName } from '@/lib/links';
@@ -23,6 +24,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
   const member = await getMember(params.id);
   if (!member) notFound();
   const { user, posted, joined } = member;
+  const reports = await listReports({ about: user.id });
   const isMe = user.id === (await getSession())?.user?.accountId;
   const { coachProfile: coach, playerProfile: player } = user;
   const profile = coach ?? player;
@@ -104,6 +106,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
             ) : (
               <span className="chip bg-[#FCE4E8] text-[#A3142D]">Email not verified</span>
             )}
+            {isWaiting(user) && <span className="chip bg-[#FFF3C4] text-[#6B4C00]">Waiting for approval</span>}
             {profile && !profile.isPublic && <span className="chip bg-[#E3E7F0] text-socal-ink">Profile hidden</span>}
           </p>
         </div>
@@ -129,6 +132,31 @@ export default async function UserPage({ params }: { params: { id: string } }) {
             </div>
           ))}
         </dl>
+
+        {coach && !user.admin && (
+          <Panel title="Seeing and messaging players">
+            <p className="mt-2 max-w-[60ch] text-socal-slate">
+              {coach.approvedAt
+                ? `Approved ${formatStamp(coach.approvedAt)}. This coach can see players’ last names, photos and contact details, and write to them.`
+                : 'Waiting for you. Until you approve this coach, players’ last names, photos, contact details and messages stay hidden from them. Check with the club first if you don’t know them.'}
+            </p>
+            <div className="mt-4">
+              <ActionButton
+                url={`/api/admin/users/${user.id}/approval`}
+                method={coach.approvedAt ? 'DELETE' : 'POST'}
+                label={coach.approvedAt ? 'Take approval away' : 'Approve this coach'}
+                busyLabel="Saving"
+                className={coach.approvedAt ? 'btn-outline' : 'btn-primary'}
+              />
+            </div>
+          </Panel>
+        )}
+
+        {reports.length > 0 && (
+          <Panel title="Reports about them" flush>
+            <ReportRows reports={reports} />
+          </Panel>
+        )}
 
         <Panel title="Details">
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">

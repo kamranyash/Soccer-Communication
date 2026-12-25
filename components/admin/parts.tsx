@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import ActionButton from '@/components/ActionButton';
 import Face from '@/components/Face';
-import { postCount, type Posted, type UserRow } from '@/lib/admin-data';
+import { postCount, type Posted, type Reported, type UserRow } from '@/lib/admin-data';
 import { formatDay, formatStamp, formatTime, fullName, joinParts } from '@/lib/format';
 import { readPositions } from '@/lib/options';
 import { dayOf } from '@/lib/tournament-dates';
@@ -33,6 +34,7 @@ const ICONS = {
   player: 'M8.5 4 4 6.5 5.5 11 8 10v10h8V10l2.5 1L20 6.5 15.5 4a3.5 3.5 0 0 1-7 0Z',
   coach: 'M12 3.2 5 5.6v5.2c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V5.6ZM9.2 12l2 2 3.6-3.8',
   mail: 'M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5',
+  reports: 'M6 21V4M6 4.5h11l-2 4 2 4H6',
   unfinished: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM12 7.5V12l3 2',
 };
 
@@ -85,6 +87,9 @@ const ROLES = {
 };
 
 export const RoleChip = ({ role }: { role: UserRow['role'] }) => <span className={`chip ${ROLES[role].look}`}>{ROLES[role].label}</span>;
+
+/** A coach who can't see or message players yet. */
+export const isWaiting = (u: Pick<UserRow, 'role' | 'admin' | 'coachProfile'>) => u.role === 'COACH' && !u.admin && !u.coachProfile?.approvedAt;
 
 export function UserFace({ user, className }: { user: Pick<UserRow, 'role' | 'playerProfile' | 'coachProfile'>; className: string }) {
   const { coachProfile: coach, playerProfile: player } = user;
@@ -150,6 +155,7 @@ export function UserRows({ users, short = false }: { users: UserRow[]; short?: b
                     <span className="block font-bold [overflow-wrap:anywhere] lg:truncate">{userName(user)}</span>
                     <span className="block text-sm text-socal-slate [overflow-wrap:anywhere] lg:truncate lg:text-[0.9375rem]">{user.parent && 'Parent: '}{reach(user)}</span>
                     {!user.emailVerified && <span className="block text-sm font-semibold text-socal-red">Email not verified</span>}
+                    {isWaiting(user) && <span className="block text-sm font-semibold text-[#7A5700]">Waiting for approval</span>}
                   </span>
                 </span>
                 <span className="text-right lg:text-left">
@@ -224,6 +230,46 @@ export function PostedRows({ items, kinds, withPoster = true }: { items: Posted[
     </>
   );
 }
+
+/** One report each: who it's about, what they said, and who sent it. */
+export const ReportRows = ({ reports }: { reports: Reported[] }) => (
+  <ul className={LIST}>
+    {reports.map((r) => (
+      <li key={r.id} className="gap-x-8 px-5 py-4 leading-snug sm:flex sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="font-bold">{r.why}</p>
+          <p className="[overflow-wrap:anywhere]">
+            About{' '}
+            {r.target ? (
+              <Link href={`/admin/users/${r.target.id}`} prefetch={false} className="link">
+                {userName(r.target)}
+              </Link>
+            ) : (
+              `a ${r.targetType} whose account is deleted`
+            )}
+          </p>
+          {r.details && <p className="mt-2 max-w-[65ch] whitespace-pre-line [overflow-wrap:anywhere]">{r.details}</p>}
+          <p className="mt-2 text-[0.9375rem] text-socal-slate [overflow-wrap:anywhere]">
+            Sent by{' '}
+            <Link href={`/admin/users/${r.reporter.id}`} prefetch={false} className="link">
+              {userName(r.reporter)}
+            </Link>{' '}
+            {r.conversationId ? 'from their conversation' : 'from a profile'}, {inSentence(daysAgo(r.createdAt))}
+          </p>
+        </div>
+        <div className="mt-3 shrink-0 sm:mt-0">
+          <ActionButton
+            url={`/api/admin/reports/${r.id}`}
+            method={r.status === 'handled' ? 'DELETE' : 'POST'}
+            label={r.status === 'handled' ? 'Open again' : 'Mark as handled'}
+            busyLabel="Saving"
+            className="btn-outline"
+          />
+        </div>
+      </li>
+    ))}
+  </ul>
+);
 
 export const Pages = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) =>
   pages > 1 ? (

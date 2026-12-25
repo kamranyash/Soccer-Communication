@@ -1,12 +1,12 @@
 import { NextRequest } from 'next/server';
-import { Refusal, requireMember, respond } from '@/lib/api';
+import { Refusal, requireApproved, requireMember, respond } from '@/lib/api';
 import { prisma } from '@/lib/db';
 
 type Context = { params: { id: string } };
 
 export const POST = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
-    const user = await requireMember();
+    const user = await requireApproved();
     await prisma.$transaction(async (tx) => {
       // Holds the game while counting, so two people can't both take the last spot.
       await tx.$queryRaw`SELECT 1 FROM "PickupGame" WHERE "id" = ${params.id} FOR UPDATE`;

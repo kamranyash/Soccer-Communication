@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AuthCard from '@/components/AuthCard';
 import { TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
+import SubmitButton from '@/components/SubmitButton';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function ForgotPasswordForm() {
@@ -28,7 +29,7 @@ export default function ForgotPasswordForm() {
 
   return (
     <AuthCard title="Reset your password" intro="Enter your email and we’ll send a link to choose a new one.">
-      <form onSubmit={submit} className="space-y-5">
+      <form method="post" onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         {sent && (
           <Notice tone="success">
@@ -36,9 +37,7 @@ export default function ForgotPasswordForm() {
           </Notice>
         )}
         <TextField label="Email" name="email" type="email" autoComplete="email" required />
-        <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Sending' : 'Send reset link'}
-        </button>
+        <SubmitButton busy={busy} busyLabel="Sending">Send reset link</SubmitButton>
         <p className="text-center">
           <Link href="/auth/signin" className="link">
             Back to sign in

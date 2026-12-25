@@ -71,3 +71,13 @@ export function embedUrl(link: string): string | null {
   }
   return null;
 }
+
+/** The address of a clip uploaded to our own Cloudinary account, tidied up. Null for anything else. */
+export function ourClip(value: unknown, cloudName: string | undefined): string | null {
+  if (typeof value !== 'string' || value.length > 600 || !cloudName || !URL.canParse(value)) return null;
+  const url = new URL(value);
+  const [, account, kind, how] = url.pathname.split('/');
+  // Cloudinary can also pass on videos from other sites, under /fetch/ instead of /upload/.
+  const ours = url.origin === 'https://res.cloudinary.com' && !url.username && !url.password && account === cloudName && kind === 'video' && how === 'upload';
+  return ours ? url.href : null;
+}

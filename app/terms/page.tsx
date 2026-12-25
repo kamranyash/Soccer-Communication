@@ -35,6 +35,7 @@ export default function TermsPage() {
             <li>If you’re under 18, a parent or guardian has to agree to these terms for you.</li>
             <li>If a player is under 13, a parent or guardian has to sign up and run the profile for them.</li>
             <li>Parents, only add your own children, or children you’re the guardian of. You’re responsible for their profiles.</li>
+            <li>Give a player’s real birth date when you sign up.</li>
             <li>Use your real name and true details. Coaches, only list a club or team you work with.</li>
             <li>Keep your password to yourself. You’re responsible for what happens on your account.</li>
           </ul>
@@ -45,8 +46,9 @@ export default function TermsPage() {
             you find here, and the coaches don’t work for us.
           </p>
           <p>
-            <strong>We don’t check who members are.</strong> We don’t run background checks or confirm a coach’s license, club
-            or record. A verified email only means that person can open that inbox.
+            <strong>We can’t promise that members are who they say they are.</strong> We look at each new coach’s profile
+            before they can see or message players, but we don’t run background checks or confirm a coach’s license, club or record.
+            A verified email only means that person can open that inbox.
           </p>
           <p>
             Some tryouts come from clubs’ own websites. Dates, fields and fees change, so check with the club before you go.
@@ -59,7 +61,8 @@ export default function TermsPage() {
             <li>Before you join a team, check the coach with the club or league.</li>
             <li>Don’t send money to someone you’ve only met here.</li>
             <li>
-              If someone makes you uncomfortable, stop replying and write to {email}. If anyone is in danger, call 911 first.
+              If someone makes you uncomfortable, block and report them from their profile or your conversation, or write to{' '}
+              {email}. If anyone is in danger, call 911 first.
             </li>
           </ul>
 

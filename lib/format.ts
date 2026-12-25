@@ -13,11 +13,12 @@ export function initials(p: Named) {
     .join('');
 }
 
+/** "Rivera" as "R.", which is as much of a player's last name as visitors get. */
+export const initialOnly = (lastName?: string | null) => (lastName?.trim() ? `${lastName.trim()[0].toUpperCase()}.` : null);
+
 /** "Sam R.", for lists that can include kids. */
-export function shortName(p: Named, fallback = 'Player') {
-  const last = p?.lastName?.trim()[0]?.toUpperCase();
-  return fullName({ firstName: p?.firstName, lastName: last && `${last}.` }, fallback);
-}
+export const shortName = (p: Named, fallback = 'Player') =>
+  fullName({ firstName: p?.firstName, lastName: initialOnly(p?.lastName) }, fallback);
 
 /** Name to show for the other person in a conversation. Never their email. */
 export function memberName(user: {

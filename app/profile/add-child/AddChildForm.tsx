@@ -6,6 +6,7 @@ import AuthCard from '@/components/AuthCard';
 import ChildFields, { type ChildAnswers } from '@/components/ChildFields';
 import Face from '@/components/Face';
 import Notice from '@/components/Notice';
+import SubmitButton from '@/components/SubmitButton';
 import VerifyNotice from '@/components/VerifyNotice';
 import { formValues, sendJson } from '@/lib/submit';
 
@@ -39,9 +40,9 @@ export default function AddChildForm({ next, verified, region, first }: { next: 
         <form method="post" onSubmit={submit} className="space-y-5">
           {error && <Notice tone="error">{error}</Notice>}
           <ChildFields value={answers} onChange={(changes) => setAnswers({ ...answers, ...changes })} />
-          <button type="submit" disabled={busy} className="btn-primary w-full">
-            {busy ? 'Adding' : answers.child.trim() ? `Add ${answers.child.trim()}` : 'Add child'}
-          </button>
+          <SubmitButton busy={busy} busyLabel="Adding">
+            {answers.child.trim() ? `Add ${answers.child.trim()}` : 'Add child'}
+          </SubmitButton>
           <p className="text-center">
             <Link href={first ? '/' : '/profile'} className="link">
               Not now

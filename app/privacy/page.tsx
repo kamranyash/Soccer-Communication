@@ -21,7 +21,7 @@ const VISIBLE = [
   {
     what: 'Players',
     anyone: 'First name, last initial, position, level, age group and region',
-    members: 'Last name, photo, team, about, contact details and game footage',
+    members: 'Last name, photo, team, about, contact details and game footage. New coaches wait until we approve them.',
   },
   {
     what: 'Coaches',
@@ -32,12 +32,12 @@ const VISIBLE = [
   {
     what: 'Pickup games',
     anyone: 'City, region, time, ages, level and how many are in',
-    members: 'The field, the note, the host and who’s in',
+    members: 'The field, the note, the host and who’s in. New coaches wait until we approve them.',
   },
   {
     what: 'Tournaments',
     anyone: 'The whole post and how many are going',
-    members: 'Which teams are going. Coaches also see players who can guest.',
+    members: 'Which teams are going. Approved coaches also see players who can guest.',
   },
   {
     what: 'Scrimmages',
@@ -80,6 +80,17 @@ export default function PrivacyPage() {
             <li>
               <strong>What you send us.</strong> Your name, email address and message when you use the contact form.
             </li>
+            <li>
+              <strong>Blocks and reports.</strong> Who you blocked, and who you reported and why. We don’t tell the other person.
+            </li>
+            <li>
+              <strong>A player’s birth date, for a moment.</strong> We ask for it at sign-up to check they’re 13 or older. We don’t save it.
+            </li>
+            <li>
+              <strong>Counts that stop spam and password guessing.</strong> How often someone tried to sign in, sign up or send
+              something lately. Each count is filed under a scrambled code made from your account, email address or IP address,
+              and stops counting within a day. We clear out old ones as we go.
+            </li>
           </ul>
           <p>
             We use it to run your account, show your profile and posts, pass on messages, send the tryout emails you ask
@@ -87,7 +98,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             We also count how many times each page is opened, which site or app visitors came from, and how many were on a
-            phone. We keep daily totals only. They hold no IP address, no ID and nothing else about you, so we can’t tell who
+            phone. We keep daily totals only. Those totals hold no IP address, no ID and nothing else about you, so we can’t tell who
             visited or follow anyone from page to page.
           </p>
 
@@ -104,7 +115,11 @@ export default function PrivacyPage() {
           </p>
 
           <h2>Who can see what</h2>
-          <p>Members are people who have signed in and verified their email address.</p>
+          <p>
+            Members are people who have signed in and verified their email address. We also look at every new coach
+            before they can see players’ details or message them. Coaches who joined before we started that, in December 2026,
+            were let in without it.
+          </p>
           <table>
             <thead>
               <tr>
@@ -130,7 +145,7 @@ export default function PrivacyPage() {
           <p>
             The people who run the site can see every account: its email address, the children on it, when and how it was made, when it was last
             used, what’s on the profile, what its tryout emails are about, what it posted and joined, and how many messages it sent. They use it to help members
-            and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to.
+            and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to. If someone reports you, we see who it was, what they wrote and whether it came from a conversation, but still not the conversation.
           </p>
           <p>
             To hide your profile, edit it and turn off “Show my profile in the directory”.
@@ -143,7 +158,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             If a player is under 13, a parent or guardian has to sign them up, by choosing “Parent” on the{' '}
-            <Link href="/auth/signup?role=parent">sign-up page</Link>. Only the parent signs in. They fill in the child’s profile,
+            <Link href="/auth/signup?role=parent">sign-up page</Link>. We ask players for their birth date, and if they’re
+            under 13 we keep nothing they typed and ask for a parent instead. Only the parent signs in. They fill in the child’s profile,
             read and answer the child’s messages, and say which games the child is in. Members see that a parent runs the profile,
             but not who the parent is unless they add their contact details.
           </p>
@@ -169,7 +185,8 @@ export default function PrivacyPage() {
           <p>
             We use cookies to keep you signed in and to protect the sign-in form. Your browser also remembers
             whether you’re a player or a coach, and your photo and initials, so the right menu shows at once. If you’re a parent,
-            a cookie remembers which of your children you had open. Counting visits uses no cookies. We don’t use
+            a cookie remembers which of your children you had open. If someone under 13 tries to sign up, a cookie remembers
+            for a day that a parent has to do it. Counting visits uses no cookies. We don’t use
             advertising or tracking cookies.
           </p>
 

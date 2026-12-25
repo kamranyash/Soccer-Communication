@@ -4,6 +4,16 @@ export const childShown = (): Record<string, string> => {
   return id ? { 'x-child': id } : {};
 };
 
+/** What went wrong, in words worth showing, with whatever else the server sent along. */
+export class SendError extends Error {
+  constructor(
+    message: string,
+    public answer: Record<string, unknown> = {}
+  ) {
+    super(message);
+  }
+}
+
 /** Sends JSON and turns any failure into a message worth showing. */
 export async function sendJson<T = Record<string, unknown>>(url: string, method: string, body?: unknown): Promise<T> {
   let res: Response;
@@ -17,7 +27,7 @@ export async function sendJson<T = Record<string, unknown>>(url: string, method:
     throw new Error('No connection. Check your internet and try again.');
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'That didn’t work. Try again in a few minutes.');
+  if (!res.ok) throw new SendError(data.error || 'That didn’t work. Try again in a few minutes.', data);
   return data;
 }
 

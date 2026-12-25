@@ -2,14 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { randomBytes } from 'crypto';
 import { sendPasswordResetEmail } from '@/lib/email';
+import { callerPlace, tooMany } from '@/lib/rate-limit';
 import { appUrl } from '@/lib/site';
 
 export async function POST(req: NextRequest) {
   try {
     const { email } = await req.json();
 
-    if (!email) {
+    if (typeof email !== 'string' || !email) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+    }
+
+    // Counted whether or not there's such an account, so this doesn't give it away.
+    const over = await Promise.all([tooMany('resetEmail', email), tooMany('resetPlace', callerPlace())]);
+    if (over.includes(true)) {
+      return NextResponse.json({ error: 'You’ve asked for a few links already. Check your spam folder, or try again in an hour.' }, { status: 429 });
     }
 
     const user = await prisma.user.findUnique({

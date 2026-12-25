@@ -119,7 +119,7 @@ export async function getTournament(id: string, viewerId?: string): Promise<Tour
   return post && fromPost(post);
 }
 
-/** Who's going. Callers decide who may see it: players are only for coaches. */
+/** Who's going. Callers decide who may see it: players are only for approved coaches. */
 export async function whoIsGoing(tournamentId: string) {
   const entries = await prisma.tournamentEntry.findMany({
     where: { tournamentId },

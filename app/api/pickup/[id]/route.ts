@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { Refusal, readBody, requireMember, respond } from '@/lib/api';
+import { WAIT_FIRST } from '@/lib/approval';
 import { sendDirect } from '@/lib/conversations';
 import { prisma } from '@/lib/db';
 import { formatDayTime } from '@/lib/format';
@@ -21,12 +22,13 @@ async function ownGame(id: string) {
 
 /** Players may already be on their way, so tell them. One that can't be reached doesn't stop the rest. */
 async function tell(from: string, going: { userId: string }[], body: string) {
-  await Promise.allSettled(going.map((g) => sendDirect(from, g.userId, body)));
+  await Promise.allSettled(going.map((g) => sendDirect(from, g.userId, body, true)));
 }
 
 export const PUT = (req: NextRequest, { params }: Context) =>
   respond(async () => {
     const { user, game } = await ownGame(params.id);
+    if (!user.approved) throw new Refusal(403, WAIT_FIRST);
     const { when, startsAt, minutes, ...fields } = await readBody(req, pickupSchema);
     const times = pickupTimes({ when, startsAt, minutes }, game.startsAt);
     await prisma.pickupGame.update({ where: { id: game.id }, data: { ...fields, ...times } });

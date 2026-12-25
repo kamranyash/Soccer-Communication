@@ -64,6 +64,8 @@ model User {
   tournamentEntries  TournamentEntry[]
   tryoutAlert        TryoutAlert?
   admin              Admin?
+  blocked            Block[]                   @relation("Blocker")
+  blockedBy          Block[]                   @relation("Blocked")
 
   @@index([parentId])
 }
@@ -137,8 +139,8 @@ model PlayerProfile {
 }
 
 model CoachProfile {
-  id           String   @id @default(cuid())
-  userId       String   @unique
+  id           String    @id @default(cuid())
+  userId       String    @unique
   photoUrl     String? // Profile photo URL
   firstName    String?
   lastName     String?
@@ -149,10 +151,12 @@ model CoachProfile {
   region       String? // Los Angeles Area, Orange County, Inland Empire, San Diego County, Central Coast / Ventura
   contactEmail String?
   contactPhone String?
-  bio          String?  @db.Text
-  isPublic     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  bio          String?   @db.Text
+  isPublic     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  /// When the owner let them see and message players. Empty while they wait.
+  approvedAt   DateTime?
 
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   media          MediaAsset[]
@@ -384,13 +388,16 @@ model Favorite {
   @@unique([userId, targetType, targetId])
 }
 
+/// One member telling the owner about another. Shown on /admin/reports.
 model Report {
   id             String   @id @default(cuid())
   reporterUserId String
-  targetType     String // "player", "coach", "post", "message"
-  targetId       String
-  reason         String   @db.Text
-  status         String   @default("pending")
+  targetType     String // "player" or "coach"
+  targetId       String // Their user id. Not a relation, so the report outlives the account.
+  reason         String   @db.Text // One of REPORT_REASONS, then their own words on the next line
+  status         String   @default("pending") // "pending" or "handled"
+  /// Set when they reported from a conversation. Nobody but the two in it can read that.
+  conversationId String?
   createdAt      DateTime @default(now())
 
   reporter User @relation(fields: [reporterUserId], references: [id], onDelete: Cascade)
@@ -416,4 +423,27 @@ model Tally {
   count Int    @default(0)
 
   @@id([day, kind, name])
+}
+
+/// Two accounts that can't write to each other. For a parent it covers every child, on both sides.
+model Block {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+/// How often something was tried lately, to stop password guessing and spam. The key is scrambled,
+/// so it doesn't say whose email or IP address it is. Rows go once their time is up.
+model RateLimit {
+  key      String   @id
+  count    Int
+  resetsAt DateTime
+
+  @@index([resetsAt])
 }

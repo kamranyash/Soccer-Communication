@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { z } from 'zod';
+import { callerPlace, tooMany } from '@/lib/rate-limit';
 import { SUPPORT_EMAIL } from '@/lib/site';
 
 const contactSchema = z.object({
@@ -23,6 +24,10 @@ export async function POST(req: NextRequest) {
       );
     }
     const { name, email, subject, message } = parsed.data;
+
+    if (await tooMany('contact', callerPlace())) {
+      return NextResponse.json({ error: 'You’ve sent a few messages already. Try again in an hour.' }, { status: 429 });
+    }
 
     if (!process.env.RESEND_API_KEY) {
       console.error('[contact] Missing RESEND_API_KEY');

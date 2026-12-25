@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import BirthDate from './BirthDate';
 import ChildFields, { type ChildAnswers } from './ChildFields';
 import { ChoiceField, SelectField, TextField } from './Field';
 import Face from './Face';
@@ -32,6 +33,7 @@ export default function RolePicker({ value, onChange }: { value: Answers; onChan
         <ChildFields value={value} onChange={set} />
       ) : (
         <>
+          {role === 'PLAYER' && <BirthDate />}
           {role === 'PLAYER' ? (
             <SelectField
               label="Position"

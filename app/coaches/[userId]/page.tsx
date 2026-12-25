@@ -6,6 +6,7 @@ import Disc from '@/components/Disc';
 import JsonLd from '@/components/JsonLd';
 import ForChild from '@/components/ForChild';
 import MessageButton from '@/components/MessageButton';
+import Safety from '@/components/Safety';
 import { ContactDetails, Facts, Seasons, TeamLinks } from '@/components/ProfileParts';
 import { Breadcrumbs } from '@/components/list-parts';
 import { POST_LIST, PostCard } from '@/components/cards';
@@ -13,6 +14,7 @@ import { excerpt, fullName, joinParts } from '@/lib/format';
 import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
+import { blocksBetween, UNREACHABLE } from '@/lib/conversations';
 import { getCoach } from '@/lib/queries';
 import { latestRecord } from '@/lib/record';
 import { getSession, isMember } from '@/lib/session';
@@ -61,6 +63,7 @@ export default async function CoachPage({ params }: Props) {
   const name = fullName(coach, 'Coach');
   const region = regionByName(coach.region);
   const url = `${SITE_URL}/coaches/${coach.userId}`;
+  const { byMe, byThem } = user ? await blocksBetween(user.accountId, coach.userId) : { byMe: false, byThem: false };
 
   return (
     <>
@@ -144,12 +147,21 @@ export default async function CoachPage({ params }: Props) {
 
         <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-sans text-lg font-semibold">Contact</h2>
-          <ForChild kids={user?.children} current={user?.id} />
-          <MessageButton userId={coach.userId} label="Send a message" />
-          {member ? (
-            <ContactDetails email={coach.contactEmail} phone={coach.contactPhone} />
+          {byMe || byThem ? (
+            <p>{byMe ? `You blocked ${name}, so neither of you can message the other.` : UNREACHABLE}</p>
           ) : (
-            <p className="text-socal-slate">Email and phone are shown to signed-in members.</p>
+            <>
+              <ForChild kids={user?.children} current={user?.id} />
+              <MessageButton userId={coach.userId} label="Send a message" />
+              {member ? (
+                <ContactDetails email={coach.contactEmail} phone={coach.contactPhone} />
+              ) : (
+                <p className="text-socal-slate">Email and phone are shown to signed-in members.</p>
+              )}
+            </>
+          )}
+          {member && user?.accountId !== coach.userId && (
+            <Safety userId={coach.userId} name={name} blocked={byMe} className="border-t border-socal-line pt-4" />
           )}
         </aside>
       </div>
