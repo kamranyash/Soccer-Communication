@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { GUIDES } from '@/lib/guides';
 import { REGIONS } from '@/lib/options';
-import { SUPPORT_EMAIL } from '@/lib/site';
+import { INSTAGRAM_URL, SUPPORT_EMAIL } from '@/lib/site';
 import Logo from './Logo';
 
 const linkClass = 'inline-block py-1 text-white/85 hover:text-white hover:underline underline-offset-4';
@@ -17,6 +17,20 @@ export default function Footer() {
             <p className="mt-3 text-white/85">
               Tryouts, guest spots, players and coaches in Southern California club soccer.
             </p>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="@socal_or on Instagram"
+              className="mt-3 inline-flex items-center gap-2.5 py-1 font-semibold underline-offset-4 hover:underline"
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4.1" />
+                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              @socal_or
+            </a>
           </div>
           <nav aria-label="Site">
             <h2 className={headClass}>Browse</h2>
@@ -59,6 +73,7 @@ export default function Footer() {
               <li><Link className={linkClass} href="/contact">Send a message</Link></li>
               <li><a className={linkClass} href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></li>
               <li><Link className={linkClass} href="/privacy">Privacy policy</Link></li>
+              <li><Link className={linkClass} href="/terms">Terms and conditions</Link></li>
               <li><Link className={linkClass} href="/photo-credits">Photo credits</Link></li>
             </ul>
           </div>

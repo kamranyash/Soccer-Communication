@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import AgreeNote from '@/components/AgreeNote';
 import AuthCard from '@/components/AuthCard';
 import { TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
@@ -47,14 +47,10 @@ export default function WelcomeForm({
           <TextField label="First name" name="firstName" autoComplete="given-name" maxLength={60} defaultValue={firstName} />
           <TextField label="Last name" name="lastName" autoComplete="family-name" maxLength={60} defaultValue={lastName} />
         </div>
+        <AgreeNote />
         <button type="submit" disabled={busy} className="btn-primary w-full">
           {busy ? 'Creating your profile' : 'Create profile'}
         </button>
-        <p className="text-center text-socal-slate">
-          <Link href="/privacy" className="link">
-            What we collect and who can see it
-          </Link>
-        </p>
       </form>
     </AuthCard>
   );

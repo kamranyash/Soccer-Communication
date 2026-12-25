@@ -10,7 +10,7 @@ import { REGIONS } from '@/lib/options';
 import { openGraph } from '@/lib/metadata';
 import { PHOTOS, photoSrc, type PhotoId } from '@/lib/photos';
 import { listSpots } from '@/lib/queries';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
+import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
 
 export const revalidate = 300;
 
@@ -121,6 +121,7 @@ export default async function Home() {
               logo: `${SITE_URL}/icon-512.png`,
               description: SITE_DESCRIPTION,
               email: SUPPORT_EMAIL,
+              sameAs: [INSTAGRAM_URL],
               areaServed: { '@type': 'Place', name: 'Southern California' },
             },
             {

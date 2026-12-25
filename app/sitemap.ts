@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.checked) })),
     { url: `${SITE_URL}/contact` },
     { url: `${SITE_URL}/privacy` },
+    { url: `${SITE_URL}/terms` },
     { url: `${SITE_URL}/auth/signup` },
     // Same rule as the region pages themselves: only list the ones with something on them.
     ...REGIONS.flatMap((region) => {

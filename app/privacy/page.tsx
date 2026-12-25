@@ -153,7 +153,8 @@ export default function PrivacyPage() {
           <h2>Changes and questions</h2>
           <p>
             If we change this page, we’ll change the date at the top. We’ll ask you before using your Google information in a
-            new way. For anything else, write to {email}.
+            new way. The rules for using the site are in our <Link href="/terms">terms and conditions</Link>. For anything else,
+            write to {email}.
           </p>
         </article>
       </div>

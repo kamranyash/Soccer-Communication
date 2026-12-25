@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import AgreeNote from '@/components/AgreeNote';
 import AuthCard from '@/components/AuthCard';
 import { PasswordField, TextField } from '@/components/Field';
 import GoogleButton from '@/components/GoogleButton';
@@ -56,14 +57,10 @@ export default function SignUpForm({
           required
           hint="At least 8 characters"
         />
+        <AgreeNote />
         <button type="submit" disabled={busy} className="btn-primary w-full">
           {busy ? 'Creating your profile' : 'Create profile'}
         </button>
-        <p className="text-center text-socal-slate">
-          <Link href="/privacy" className="link">
-            What we collect and who can see it
-          </Link>
-        </p>
         <p className="text-center text-socal-slate">
           Already have an account?{' '}
           <Link href="/auth/signin" className="link">
