@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     const { error: sendError } = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
       to: SUPPORT_EMAIL,
-      reply_to: email,
+      replyTo: email,
       subject: `Contact Form: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
