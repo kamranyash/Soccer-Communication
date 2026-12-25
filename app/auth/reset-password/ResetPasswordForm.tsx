@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AuthCard from '@/components/AuthCard';
 import { PasswordField } from '@/components/Field';
 import Notice from '@/components/Notice';
+import SubmitButton from '@/components/SubmitButton';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function ResetPasswordForm({ token }: { token: string }) {
@@ -37,7 +38,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <AuthCard title="Choose a new password">
-      <form onSubmit={submit} className="space-y-5">
+      <form method="post" onSubmit={submit} className="space-y-5">
         {error && (
           <Notice tone="error">
             {error}{' '}
@@ -54,9 +55,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
           required
           hint="At least 8 characters"
         />
-        <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Saving' : 'Save password'}
-        </button>
+        <SubmitButton busy={busy} busyLabel="Saving">Save password</SubmitButton>
       </form>
     </AuthCard>
   );

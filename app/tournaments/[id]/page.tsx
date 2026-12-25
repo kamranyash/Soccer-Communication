@@ -18,7 +18,7 @@ import { siteName } from '@/lib/links';
 import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
 import { positionText, regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
-import { getSession, isMember } from '@/lib/session';
+import { getSession, isMember, seesPlayers } from '@/lib/session';
 import { breadcrumbs, tournamentEvent } from '@/lib/structured-data';
 import { dayOf, daysLabel, today, whoFor } from '@/lib/tournament-dates';
 import { getTournament, listTournaments, whoIsGoing } from '@/lib/tournaments';
@@ -78,6 +78,7 @@ export default async function TournamentPage({ params }: Props) {
     .sort((a, b) => a.starts.localeCompare(b.starts));
   const member = isMember(session);
   const isCoach = session?.user.role === 'COACH';
+  const sees = seesPlayers(session);
   const kids = session?.user.children;
   const child = kids?.find((c) => c.id === session?.user.id)?.name;
   const isOwner = !!t.coachId && t.coachId === session?.user.id;
@@ -186,7 +187,7 @@ export default async function TournamentPage({ params }: Props) {
                 {players.length > 0 && (
                   <div>
                     <h3 className="font-sans text-base font-bold">Players who can guest</h3>
-                    {isCoach ? (
+                    {isCoach && sees ? (
                       <ul className="mt-1 divide-y divide-socal-line border-y border-socal-line">
                         {players.map((p) => (
                           <Person
@@ -199,7 +200,7 @@ export default async function TournamentPage({ params }: Props) {
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-2 text-socal-slate">{players.length} so far. Only coaches see who.</p>
+                      <p className="mt-2 text-socal-slate">{players.length} so far. {isCoach ? 'You’ll see who once you’re approved.' : 'Only coaches see who.'}</p>
                     )}
                   </div>
                 )}

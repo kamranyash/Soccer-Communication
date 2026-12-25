@@ -1,14 +1,14 @@
+import { BIB, BLUE, emailPage, escapeHtml, INK, LINE, SLATE, type EmailPhoto } from './email-design';
 import { formatDate, formatDay, formatMonth, formatTime, formatWeekday, joinParts } from './format';
 import { listingPath, listingTitle, nextSession, sessionDate, timeOf, WHEN } from './listings';
+import { REGIONS } from './options';
 import type { Spot } from './queries';
-import { appUrl, SITE_NAME } from './site';
+import { appUrl, SITE_NAME, SITE_URL } from './site';
 
 /** What someone asked for, and the new tryouts that fit it. */
 export type Found = { ageGroup: string; gender: string; region: string; spots: Spot[] };
 
 const SHOWN = 10;
-
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** "U13 girls in Orange County" */
 export const wantedText = ({ ageGroup, gender, region }: Omit<Found, 'spots'>) => `${ageGroup} ${gender.toLowerCase()} in ${region}`;
@@ -38,27 +38,30 @@ function read(spot: Spot) {
   };
 }
 
-const INK = '#0B1636';
-const SLATE = '#4A5878';
-const BLUE = '#1A56DB';
-
-function rowHtml(spot: Spot) {
+function rowHtml(spot: Spot, i: number) {
   const { title, club, href, date, when, place } = read(spot);
+  const line = i ? `border-top:1px solid ${LINE};` : '';
   const day = date
-    ? `<span style="font-size:13px;">${formatWeekday(date)}</span><br><strong style="font-size:24px;line-height:26px;">${formatDate(date)}</strong><br><span style="font-size:13px;">${formatMonth(date)}</span>`
-    : '<strong style="font-size:24px;">?</strong>';
+    ? `<span style="font-size:13px;">${formatWeekday(date)}</span><br><strong style="font-size:26px;line-height:28px;font-weight:800;">${formatDate(date)}</strong><br><span style="font-size:13px;">${formatMonth(date)}</span>`
+    : '<strong style="font-size:26px;">?</strong>';
   return `
     <tr>
-      <td width="64" valign="top" style="padding:14px 0;border-top:1px solid #DCE4F1;">
-        <div style="width:60px;padding:7px 0;border-radius:10px;background:#FFD43B;color:${INK};text-align:center;line-height:17px;">${day}</div>
+      <td class="rule" width="66" valign="top" style="padding:18px 0;${line}">
+        <div style="width:64px;padding:8px 0;border-radius:6px;background:${BIB};color:${INK};text-align:center;line-height:17px;">${day}</div>
       </td>
-      <td valign="top" style="padding:14px 0 14px 16px;border-top:1px solid #DCE4F1;line-height:22px;">
-        <a href="${escapeHtml(href)}" style="color:${BLUE};font-size:18px;font-weight:bold;">${escapeHtml(title)}</a><br>
+      <td class="rule" valign="top" style="padding:18px 0 18px 16px;${line}font-size:16px;line-height:23px;">
+        <a href="${escapeHtml(href)}" style="color:${BLUE};font-size:19px;line-height:24px;font-weight:800;text-decoration:none;">${escapeHtml(title)}</a><br>
         ${club ? `<strong>${escapeHtml(club)}</strong><br>` : ''}
         ${escapeHtml(when)}<br>
-        <span style="color:${SLATE};">${escapeHtml(place)}</span>
+        <span class="quiet" style="color:${SLATE};">${escapeHtml(place)}</span>
       </td>
     </tr>`;
+}
+
+/** The region they asked about, from the same photos the site shares. */
+function photoOf(name: string): EmailPhoto | undefined {
+  const region = REGIONS.find((r) => r.name === name);
+  return region && { src: `${SITE_URL}/photos/share-${region.slug}.jpg`, alt: region.name, height: 315 };
 }
 
 const allUrl = ({ ageGroup, region }: Found) => `${appUrl()}/posts?${new URLSearchParams({ type: 'TRYOUT', ageGroup, region })}`;
@@ -77,24 +80,25 @@ export function alertEmail(found: Found[], stopUrl: string) {
   const about = found.map(wantedText).join(' and ');
   const more = (f: Found) => f.spots.length - SHOWN;
 
-  const html = `
-<div style="max-width:560px;margin:0 auto;padding:8px 4px;font-family:Arial,sans-serif;font-size:16px;line-height:24px;color:${INK};">
-  ${found
-    .map(
-      (f) => `
-  <h2 style="margin:20px 0 14px;font-size:22px;line-height:27px;">New for ${escapeHtml(wantedText(f))}</h2>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;color:${INK};font-size:16px;">${f.spots.slice(0, SHOWN).map(rowHtml).join('')}
+  const html = emailPage({
+    preview: escapeHtml(one ? joinParts(one.when, one.place).join(', ') : 'Dates, places and who to ask are inside.'),
+    photo: photoOf(first.region),
+    title: found.length === 1 ? `${count} for&nbsp;${escapeHtml(wantedText(first))}` : `${count} for your&nbsp;players`,
+    sheet: `${found
+      .map(
+        (f, i) => `
+  ${found.length > 1 ? `<h2 style="margin:${i ? 44 : 22}px 0 4px;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-0.5px;">${escapeHtml(wantedText(f))}</h2>` : ''}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${f.spots.slice(0, SHOWN).map(rowHtml).join('')}
   </table>
-  <p style="margin:4px 0 0;padding-top:14px;border-top:1px solid #DCE4F1;"><a href="${escapeHtml(allUrl(f))}" style="color:${BLUE};">${more(f) > 0 ? `See the other ${more(f)}` : `See all ${escapeHtml(f.ageGroup)} tryouts in ${escapeHtml(f.region)}`}</a></p>`
-    )
-    .join('')}
-  <p style="margin:22px 0 0;">Dates change. Check with the club before you drive out.</p>
-  <p style="margin:22px 0 0;color:${SLATE};font-size:13px;line-height:19px;">
-    You asked ${SITE_NAME} for tryouts for ${escapeHtml(about)}.
-    <a href="${appUrl()}/home" style="color:${SLATE};">Change what you get</a> or
-    <a href="${escapeHtml(stopUrl)}" style="color:${SLATE};">stop these emails</a>.
-  </p>
-</div>`;
+  <p class="rule" style="margin:0;padding-top:18px;border-top:1px solid ${LINE};"><a href="${escapeHtml(allUrl(f))}" style="color:${BLUE};font-weight:800;">${more(f) > 0 ? `See the other ${more(f)}` : `See all ${escapeHtml(f.ageGroup)} tryouts in ${escapeHtml(f.region)}`}</a></p>`
+      )
+      .join('')}
+  <p class="quiet" style="margin:18px 0 0;font-size:16px;line-height:23px;color:${SLATE};">Dates change. Check with the club before you drive out.</p>`,
+    foot: `You asked ${SITE_NAME} for tryouts for ${escapeHtml(about)}.
+    <a href="${appUrl()}/home" style="color:inherit;">Change what you get</a> or
+    <a href="${escapeHtml(stopUrl)}" style="color:inherit;">stop these emails</a>.
+    <a href="${appUrl()}/photo-credits" style="color:inherit;">Photo credits</a>`,
+  });
 
   const text = [
     ...found.flatMap((f) => [

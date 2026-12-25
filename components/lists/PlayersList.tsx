@@ -3,12 +3,13 @@ import Link from 'next/link';
 import FilterBar from '@/components/FilterBar';
 import PageHeader from '@/components/PageHeader';
 import VerifyNotice from '@/components/VerifyNotice';
+import WaitingNotice from '@/components/WaitingNotice';
 import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
 import { PlayerCard, PLAYER_GRID } from '@/components/cards';
 import { listMetadata, type ListProps, type readFilters } from '@/lib/list-params';
 import { AGE_GROUPS, LEVELS, POSITION_NAMES, REGION_NAMES } from '@/lib/options';
 import { listPlayers } from '@/lib/queries';
-import { isMember } from '@/lib/session';
+import { isMember, seesPlayers } from '@/lib/session';
 
 
 export const playersMetadata = (at: ReturnType<typeof readFilters>, empty = false): Metadata =>
@@ -25,8 +26,9 @@ export const playersMetadata = (at: ReturnType<typeof readFilters>, empty = fals
 
 export default async function PlayersList({ filters, page, session }: ListProps) {
   const member = isMember(session);
+  const sees = seesPlayers(session);
   const filtered = Object.keys(filters).length > 0;
-  const { items, total } = await listPlayers({ ...filters, page }, member);
+  const { items, total } = await listPlayers({ ...filters, page }, sees);
   const position = POSITION_NAMES.includes(filters.position ?? '') ? filters.position!.toLowerCase() : null;
 
   return (
@@ -38,7 +40,7 @@ export default async function PlayersList({ filters, page, session }: ListProps)
         path="/players"
         values={filters}
         fields={[
-          { name: 'search', label: 'Search', placeholder: member ? 'Name or team' : 'First name' },
+          { name: 'search', label: 'Search', placeholder: sees ? 'Name or team' : 'First name' },
           { name: 'position', label: 'Position', options: POSITION_NAMES, any: 'Any position' },
           { name: 'ageGroup', label: 'Age group', options: AGE_GROUPS, any: 'Any age' },
           { name: 'level', label: 'Level', options: LEVELS, any: 'Any level' },
@@ -59,11 +61,16 @@ export default async function PlayersList({ filters, page, session }: ListProps)
                 <VerifyNotice>Verify your email to open player profiles and send messages.</VerifyNotice>
               </div>
             )}
+            {member && !sees && (
+              <div className="mt-6">
+                <WaitingNotice />
+              </div>
+            )}
             <ResultCount total={total} one="player" many="players" />
             <ul className={PLAYER_GRID}>
               {items.map((player) => (
                 <li key={player.userId}>
-                  <PlayerCard player={player} linked={member} />
+                  <PlayerCard player={player} linked={sees} />
                 </li>
               ))}
             </ul>

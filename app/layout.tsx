@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Libre_Franklin } from 'next/font/google';
 import { Suspense } from 'react';
 import Counter from '@/components/Counter';
 import Footer from '@/components/Footer';
@@ -7,11 +6,9 @@ import Navbar from '@/components/Navbar';
 import QuickLinks from '@/components/QuickLinks';
 import { openGraph } from '@/lib/metadata';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+import { franklin } from './font';
 import { Providers } from './providers';
 import './globals.css';
-
-// Franklin Gothic set the sports pages of American newspapers for most of a century. This is its open version.
-const franklin = Libre_Franklin({ subsets: ['latin'], variable: '--font-franklin' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,8 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="flex-1">
             {children}
           </main>
+          <Footer />
         </Providers>
-        <Footer />
         <Counter />
       </body>
     </html>

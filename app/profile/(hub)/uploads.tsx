@@ -63,6 +63,8 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
         const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/video/upload`, { method: 'POST', body: form });
         const { secure_url } = await readJson(res, failed);
         await sendJson('/api/upload/profile-video', 'POST', { url: secure_url });
+      } else if (config.status < 500) {
+        await readJson(config, failed); // Not allowed, so don't send the file at all.
       } else {
         const form = new FormData();
         form.append('file', file);

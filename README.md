@@ -155,18 +155,21 @@ Tournaments found on hosts' own websites live in `data/tournaments.json`. After 
 
 - `/admin`: totals, who came back, what's on the site, charts for the last 30 days, newest sign-ups and posts
 - `/admin/users`: everyone with an account, with search, filters and sorting. Each opens a page with all they gave us,
-  posted and joined, where the owner can also delete the account.
+  posted and joined, where an admin can also delete the account or make it an admin.
 - `/admin/posts`: everything members posted
 - `/admin/visitors`: visitor numbers
 
-The owner has an Admin link in the menu once signed in. Everyone else, signed in or not, gets "page not found". Every
+Admins have an Admin link in the menu once signed in. Everyone else, signed in or not, gets "page not found". Every
 admin page has to start with `requireAdmin`. The queries are in `lib/admin-data.ts`, which must never return what a message says or who it went to.
 
 `User.lastSeenAt` is when a member last opened a page while signed in. `/api/me` saves it, at most every ten minutes.
 
-Only the owner's account can unlock it, by opening the private `/numbers/<key>` link while signed in with the owner's
+The owner's account unlocks it by opening the private `/numbers/<key>` link while signed in with the owner's
 verified email address. `OWNER` in `lib/admin.ts` is the HMAC-SHA256 of that address in lower case, made with the link's
 key. For a new key or a new owner, replace it, and delete old rows from the `Admin` table.
+
+To add another admin, have them sign up and verify their email, then open them in `/admin/users` and choose Make admin.
+The same place removes them. Never put an admin's address in the code, which is public.
 
 `/privacy` tells members what this page shows. Change both together.
 

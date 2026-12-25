@@ -189,6 +189,15 @@ export const TEAM_GENDERS = ['Boys', 'Girls', 'Coed'];
 /** The teams a player looks for. */
 export const SIDES = ['Boys', 'Girls'] as const;
 export type Side = (typeof SIDES)[number];
+/** What someone can say is wrong when they report a member. */
+export const REPORT_REASONS = [
+  'Asked for something private or inappropriate',
+  'Threats or bullying',
+  'Pretending to be someone else',
+  'Spam or a scam',
+  'Something else',
+];
+
 export const SIDE_CHOICES = SIDES.map((side) => ({ value: side, label: `${side} teams` }));
 export const TOURNAMENT_GENDERS = ['Boys and girls', 'Boys', 'Girls'];
 export const FIELD_CHOICES = [

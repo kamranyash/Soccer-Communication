@@ -9,6 +9,7 @@ import MessageButton from '@/components/MessageButton';
 import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
 import VerifyNotice from '@/components/VerifyNotice';
+import WaitingNotice from '@/components/WaitingNotice';
 import { DateTile } from '@/components/cards';
 import { headcount, isOn } from '@/components/game-cards';
 import { Breadcrumbs } from '@/components/list-parts';
@@ -17,7 +18,7 @@ import { getGame, getGameForMember, type GamePerson } from '@/lib/games';
 import { openGraph } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
-import { getSession, isMember } from '@/lib/session';
+import { getSession, isMember, seesPlayers } from '@/lib/session';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -55,9 +56,10 @@ const value = 'mt-0.5 text-lg font-semibold leading-snug [overflow-wrap:anywhere
 export default async function PickupGamePage({ params }: Props) {
   const session = await getSession();
   const member = isMember(session);
+  const sees = seesPlayers(session);
   const game = await getGame((await params).id);
   if (!game) notFound();
-  const more = member ? await getGameForMember(game.id) : null;
+  const more = sees ? await getGameForMember(game.id) : null;
   const viewerId = session?.user.id;
   const region = regionByName(game.region);
   const url = `/api/pickup/${game.id}`;
@@ -70,6 +72,16 @@ export default async function PickupGamePage({ params }: Props) {
   const closed = over || !!game.cancelledAt;
   const full = !!game.needed && game._count.going >= game.needed;
   const on = isOn(game) && !over;
+  const cancel = (
+    <ActionButton
+      url={url}
+      method="DELETE"
+      label="Cancel game"
+      busyLabel="Cancelling"
+      ask="Cancel this game? It will show as cancelled, and we’ll message players who are in."
+      className="btn w-full border border-socal-line text-socal-red hover:border-socal-red"
+    />
+  );
   const hostListed = !!(more?.host.coachProfile ?? more?.host.playerProfile)?.isPublic;
 
   return (
@@ -162,7 +174,7 @@ export default async function PickupGamePage({ params }: Props) {
         </article>
 
         <aside className="space-y-4 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
-          {member && !closed && <ForChild kids={kids} current={viewerId} />}
+          {sees && !closed && <ForChild kids={kids} current={viewerId} />}
           {!session ? (
             <>
               <p className="pb-1 text-lg font-semibold leading-snug">Sign in to see the field and say you’re in.</p>
@@ -175,6 +187,11 @@ export default async function PickupGamePage({ params }: Props) {
             </>
           ) : !member ? (
             <VerifyNotice>Verify your email to see the field and join.</VerifyNotice>
+          ) : !sees ? (
+            <>
+              <WaitingNotice>That includes which field this is on, and joining it.</WaitingNotice>
+              {isHost && !closed && cancel}
+            </>
           ) : isHost ? (
             closed ? (
               <Link href="/pickup/create" className="btn-primary w-full">
@@ -186,14 +203,7 @@ export default async function PickupGamePage({ params }: Props) {
                 <Link href={`/pickup/${game.id}/edit`} className="btn-primary w-full">
                   Edit game
                 </Link>
-                <ActionButton
-                  url={url}
-                  method="DELETE"
-                  label="Cancel game"
-                  busyLabel="Cancelling"
-                  ask="Cancel this game? It will show as cancelled, and we’ll message players who are in."
-                  className="btn w-full border border-socal-line text-socal-red hover:border-socal-red"
-                />
+                {cancel}
               </>
             )
           ) : (

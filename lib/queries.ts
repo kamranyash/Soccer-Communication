@@ -2,7 +2,8 @@ import 'server-only';
 import { cache } from 'react';
 import type { Prisma } from '@prisma/client';
 import { prisma } from './db';
-import { PAST_AFTER_MS } from './format';
+import { APPROVAL } from './approval';
+import { initialOnly, PAST_AFTER_MS } from './format';
 import { findListings, nextSession, sessionDate, type Listing } from './listings';
 import { POSITION_ALIASES, type Side } from './options';
 
@@ -22,7 +23,7 @@ const publicPlayer = {
   region: true,
 } satisfies Prisma.PlayerProfileSelect;
 
-/** Many players are minors, so photos and teams are for signed-in members. */
+/** Many players are minors, so photos and teams are for members `seesPlayers` lets through. */
 const playerCard = {
   ...publicPlayer,
   photoUrl: true,
@@ -95,7 +96,7 @@ export const paging = (page = 1) => ({ take: PAGE_SIZE, skip: (page - 1) * PAGE_
 
 export async function listPlayers(
   f: Filters,
-  signedIn: boolean
+  sees: boolean
 ): Promise<{ items: PlayerCard[]; total: number }> {
   const and: Prisma.PlayerProfileWhereInput[] = [];
   if (f.search) {
@@ -103,8 +104,8 @@ export async function listPlayers(
       OR: [
         { firstName: like(f.search) },
         { position: like(f.search) },
-        // Matching on hidden fields would reveal them, so members only.
-        ...(signedIn ? [{ lastName: like(f.search) }, { team: like(f.search) }] : []),
+        // Matching on hidden fields would reveal them.
+        ...(sees ? [{ lastName: like(f.search) }, { team: like(f.search) }] : []),
       ],
     });
   }
@@ -126,16 +127,14 @@ export async function listPlayers(
   const [items, total] = await Promise.all([
     prisma.playerProfile.findMany({
       where,
-      select: signedIn ? playerCard : publicPlayer,
+      select: sees ? playerCard : publicPlayer,
       orderBy: f.sort === 'active' ? { updatedAt: 'desc' } : { createdAt: 'desc' },
       ...paging(f.page),
     }),
     prisma.playerProfile.count({ where }),
   ]);
   return {
-    items: signedIn
-      ? items
-      : items.map((p) => ({ ...p, lastName: p.lastName?.trim() ? `${p.lastName.trim()[0].toUpperCase()}.` : null })),
+    items: sees ? items : items.map((p) => ({ ...p, lastName: initialOnly(p.lastName) })),
     total,
   };
 }
@@ -169,7 +168,8 @@ export async function listCoaches(f: Filters) {
 /** A coach's post, or a tryout found on a club's website. */
 export type Spot = ({ kind: 'post' } & PostCard) | ({ kind: 'listing' } & Listing);
 
-export async function listSpots(f: Filters, pageSize = PAGE_SIZE): Promise<{ items: Spot[]; total: number }> {
+/** `approvedOnly` leaves out posts from coaches who are waiting for approval. */
+export async function listSpots(f: Filters & { approvedOnly?: boolean }, pageSize = PAGE_SIZE): Promise<{ items: Spot[]; total: number }> {
   const and: Prisma.PostWhereInput[] = [upcoming()];
   const mentions = (value: string) => [
     { title: like(value) },
@@ -199,7 +199,11 @@ export async function listSpots(f: Filters, pageSize = PAGE_SIZE): Promise<{ ite
     status: 'active',
     ...((f.type === 'TRYOUT' || f.type === 'GUEST_PLAYER') && { type: f.type }),
     ...(f.region && { region: f.region }),
-    coach: { ...listed, ...(f.level && { level: f.level }) },
+    coach: {
+      ...listed,
+      ...(f.level && { level: f.level }),
+      ...(f.approvedOnly && { OR: [{ approvedAt: { not: null } }, { user: { admin: { isNot: null } } }] }),
+    },
     AND: and,
   };
   const end = (f.page ?? 1) * pageSize;
@@ -264,7 +268,7 @@ export const getCoach = cache(async (userId: string, signedIn: boolean) =>
   })
 );
 
-/** Full player profile. Callers must check that the viewer is signed in. */
+/** Full player profile. Callers must check `seesPlayers` first. */
 export const getPlayerForMember = cache(async (userId: string) => {
   const player = await prisma.playerProfile.findFirst({
     where: { userId, ...listed },
@@ -280,7 +284,7 @@ export const getPlayerForMember = cache(async (userId: string) => {
   if (!player) return null;
   // Whether a parent runs it is for members to know. Which parent isn't.
   const { user, ...rest } = player;
-  return { ...rest, byParent: !!user.parentId };
+  return { ...rest, accountId: user.parentId ?? player.userId, byParent: !!user.parentId };
 });
 
 const ownFields = {
@@ -345,12 +349,44 @@ const memberSelect = {
   id: true,
   role: true,
   parentId: true,
+  admin: APPROVAL.admin,
   playerProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
-  coachProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
+  coachProfile: { select: { firstName: true, lastName: true, photoUrl: true, approvedAt: true } },
 } satisfies Prisma.UserSelect;
 
-export const listConversations = (userId: string) =>
-  prisma.conversation.findMany({
+type Person = { userId: string; user: Prisma.UserGetPayload<{ select: typeof memberSelect }> };
+
+/**
+ * A coach who's waiting for approval can see that a player wrote, but not what, or more of who than visitors do.
+ * Everything about players in a conversation has to go through here.
+ */
+function forReader<P extends Person, M extends { body: string }, C extends { participants: P[]; messages: M[] }>(
+  conversation: C,
+  own: string[],
+  approved: boolean
+) {
+  const locked = !approved && conversation.participants.some((p) => !own.includes(p.userId) && p.user.role !== 'COACH');
+  if (!locked) return { ...conversation, locked };
+  return {
+    ...conversation,
+    locked,
+    participants: conversation.participants.map((p) => ({
+      ...p,
+      user: {
+        ...p.user,
+        playerProfile: p.user.playerProfile && {
+          firstName: p.user.playerProfile.firstName,
+          lastName: initialOnly(p.user.playerProfile.lastName),
+          photoUrl: null,
+        },
+      },
+    })),
+    messages: conversation.messages.map((m) => ({ ...m, body: '' })),
+  };
+}
+
+export const listConversations = async ({ id: userId, approved }: { id: string; approved: boolean }) => {
+  const conversations = await prisma.conversation.findMany({
     where: { participants: { some: { userId, isBlocked: false } } },
     select: {
       id: true,
@@ -363,10 +399,12 @@ export const listConversations = (userId: string) =>
     },
     orderBy: { updatedAt: 'desc' },
   });
+  return conversations.map((c) => forReader(c, [userId], approved));
+};
 
 /** `ownIds` is everyone the reader answers for: themselves, or a parent's children. */
-export const getConversation = (id: string, ownIds: string[]) =>
-  prisma.conversation.findFirst({
+export async function getConversation(id: string, ownIds: string[], approved: boolean) {
+  const conversation = await prisma.conversation.findFirst({
     where: { id, participants: { some: { userId: { in: ownIds }, isBlocked: false } } },
     select: {
       id: true,
@@ -377,3 +415,5 @@ export const getConversation = (id: string, ownIds: string[]) =>
       },
     },
   });
+  return conversation && forReader(conversation, ownIds, approved);
+}

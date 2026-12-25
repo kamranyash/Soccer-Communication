@@ -3,8 +3,10 @@ import { prisma } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 import { generateVerificationToken, sendVerificationEmail } from '@/lib/email';
 import { z } from 'zod';
+import { checkAge } from '@/lib/age';
 import { newChild } from '@/lib/family';
 import { POSITION_NAMES, REGION_NAMES } from '@/lib/options';
+import { callerPlace, tooMany } from '@/lib/rate-limit';
 import { childSchema } from '@/lib/schemas';
 
 const signupSchema = z.object({
@@ -27,9 +29,15 @@ export async function POST(req: NextRequest) {
       );
     }
     const { email, password, role, region, position, club } = parsed.data;
+    const refused = role === 'PLAYER' && (await checkAge(body.birthDate));
+    if (refused) return refused;
     const child = role === 'PARENT' ? childSchema.safeParse(body) : null;
     if (child && !child.success) {
       return NextResponse.json({ error: child.error.issues[0].message }, { status: 400 });
+    }
+
+    if (await tooMany('signUp', await callerPlace())) {
+      return NextResponse.json({ error: 'A lot of accounts were just made from your internet connection. Try again in an hour.' }, { status: 429 });
     }
 
     // Check if user already exists

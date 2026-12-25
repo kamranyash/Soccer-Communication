@@ -20,6 +20,10 @@ export async function requireUser(returnTo: string) {
   return session.user;
 }
 
-/** A player or coach with a verified email, or a parent with a child: allowed to see players and contact details. */
+/** A player or coach with a verified email, or a parent with a child: allowed to see coaches' contact details. */
 export const isMember = (session: { user?: { emailVerified?: unknown; role?: string } } | null) =>
   !!session?.user?.emailVerified && (session.user.role === 'PLAYER' || session.user.role === 'COACH');
+
+/** A member who may also see players' last names, photos and contact details: anyone but a coach still waiting for approval. */
+export const seesPlayers = (session: { user?: { emailVerified?: unknown; role?: string; approved?: boolean } } | null) =>
+  isMember(session) && !!session?.user?.approved;

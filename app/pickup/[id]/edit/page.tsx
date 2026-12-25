@@ -13,7 +13,7 @@ export default async function EditPickupPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const user = await requireUser(`/pickup/${id}/edit`);
   const game = await getGame(id);
-  if (!game || game.hostId !== user.id || !user.emailVerified || game.cancelledAt || game.endsAt <= new Date()) notFound();
+  if (!game || game.hostId !== user.id || !user.emailVerified || !user.approved || game.cancelledAt || game.endsAt <= new Date()) notFound();
   const more = (await getGameForMember(game.id))!;
   const minutes = String(Math.round((game.endsAt.getTime() - game.startsAt.getTime()) / 60_000));
 

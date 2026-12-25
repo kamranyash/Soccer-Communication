@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { TextArea, TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
+import SubmitButton from '@/components/SubmitButton';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function ContactForm() {
@@ -26,7 +27,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={submit} className=" space-y-5">
+    <form method="post" onSubmit={submit} className=" space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField label="Your name" name="name" autoComplete="name" maxLength={100} required />
         <TextField label="Your email" name="email" type="email" autoComplete="email" maxLength={200} required />
@@ -34,9 +35,7 @@ export default function ContactForm() {
       <TextField label="Subject" name="subject" maxLength={150} required />
       <TextArea label="Message" name="message" rows={7} maxLength={5000} required />
       {status && <Notice tone={status.tone}>{status.text}</Notice>}
-      <button type="submit" disabled={busy} className="btn-primary">
-        {busy ? 'Sending' : 'Send message'}
-      </button>
+      <SubmitButton busy={busy} busyLabel="Sending" className="btn-primary">Send message</SubmitButton>
     </form>
   );
 }

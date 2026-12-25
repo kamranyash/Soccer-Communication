@@ -80,6 +80,9 @@ export async function sendAlerts(now = new Date()) {
   const resend = new Resend(RESEND_API_KEY);
 
   const foundAt = await noteListings(now);
+  const approvedAt = new Map(
+    (await prisma.coachProfile.findMany({ select: { userId: true, approvedAt: true } })).map((c) => [c.userId, c.approvedAt])
+  );
   const alerts = await prisma.tryoutAlert.findMany({
     where: { since: { lt: now }, user: { emailVerified: { not: null } } },
     select: { userId: true, since: true, ...chosen, user: { select: { email: true, parent: { select: { id: true, email: true } } } } },
@@ -90,12 +93,14 @@ export async function sendAlerts(now = new Date()) {
   const lists = new Map<string, Promise<Spot[]>>();
   const spotsFor = ({ ageGroup, gender, region }: Wanted) => {
     const key = [ageGroup, gender, region].join('|');
-    const list = lists.get(key) ?? listSpots({ ageGroup, region, suits: gender as Side, type: 'TRYOUT' }, 500).then((l) => l.items);
+    const list = lists.get(key) ?? listSpots({ ageGroup, region, suits: gender as Side, type: 'TRYOUT', approvedOnly: true }, 500).then((l) => l.items);
     lists.set(key, list);
     return list;
   };
   const isNew = (spot: Spot, since: Date) => {
-    const at = spot.kind === 'post' ? spot.createdAt : foundAt.get(spot.id);
+    // What a coach posted while waiting for approval is new on the day they get it.
+    const approved = spot.kind === 'post' && approvedAt.get(spot.coach.userId);
+    const at = spot.kind !== 'post' ? foundAt.get(spot.id) : approved && approved > spot.createdAt ? approved : spot.createdAt;
     return !!at && at > since && at <= now;
   };
 

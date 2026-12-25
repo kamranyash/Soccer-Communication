@@ -5,6 +5,7 @@ import ConversationList, { isUnread } from '@/components/ConversationList';
 import PageHeader from '@/components/PageHeader';
 import TryoutAlerts from '@/components/TryoutAlerts';
 import VerifyNotice from '@/components/VerifyNotice';
+import WaitingNotice from '@/components/WaitingNotice';
 import { DateTile, PlayerCard, POST_LIST, Row, SpotCard } from '@/components/cards';
 import { TournamentRow } from '@/components/lists/TournamentsList';
 import { getAlert } from '@/lib/alerts';
@@ -23,7 +24,7 @@ import {
   type OwnPlayer,
 } from '@/lib/queries';
 import { currentSeason } from '@/lib/seasons';
-import { requireUser } from '@/lib/session';
+import { requireUser, seesPlayers } from '@/lib/session';
 import { listTournaments } from '@/lib/tournaments';
 
 export const metadata: Metadata = { title: 'Home', robots: { index: false } };
@@ -153,8 +154,8 @@ async function Tryouts({ player, alerts }: { player: OwnPlayer | null; alerts: R
   );
 }
 
-async function Players({ region }: { region?: string }) {
-  const found = await firstFound([...(region ? [{ region }] : []), {}], (f) => listPlayers(f, true));
+async function Players({ region, sees }: { region?: string; sees: boolean }) {
+  const found = await firstFound([...(region ? [{ region }] : []), {}], (f) => listPlayers(f, sees));
   if (!found) return null;
   return (
     <Section
@@ -164,7 +165,7 @@ async function Players({ region }: { region?: string }) {
       <ul className="grid gap-2.5 sm:grid-cols-3 sm:gap-5">
         {found.items.slice(0, 3).map((player) => (
           <li key={player.userId}>
-            <PlayerCard player={player} linked as="p" />
+            <PlayerCard player={player} linked={sees} as="p" />
           </li>
         ))}
       </ul>
@@ -224,6 +225,7 @@ export default async function MemberHome() {
   const user = await requireUser('/home');
   const isCoach = user.role === 'COACH';
   const verified = !!user.emailVerified;
+  const sees = seesPlayers({ user });
   // For a parent, everything here is about the child they have open.
   const child = user.children?.find((c) => c.id === user.id)?.name;
   const [coach, player, alert, fixtures, conversations] = await Promise.all([
@@ -231,7 +233,7 @@ export default async function MemberHome() {
     isCoach ? null : getOwnPlayer(user.id),
     isCoach ? null : getAlert(user.id),
     listFixtures(user, child),
-    listConversations(user.id),
+    listConversations(user),
   ]);
   const profile = coach ?? player;
   const region = regionByName(profile?.region);
@@ -286,6 +288,11 @@ export default async function MemberHome() {
             <VerifyNotice>Verify your email to fill in your profile, appear in the directory and send messages.</VerifyNotice>
           </div>
         )}
+        {verified && !sees && (
+          <div className="mb-8">
+            <WaitingNotice />
+          </div>
+        )}
         <div className="grid gap-x-16 gap-y-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-10 sm:space-y-12">
             {later.length > 0 && (
@@ -304,7 +311,7 @@ export default async function MemberHome() {
             )}
             {isCoach ? (
               <>
-                {verified && <Players region={region?.name} />}
+                {verified && <Players region={region?.name} sees={sees} />}
                 <Tournaments region={region?.name} going={new Set(fixtures.map((f) => f.id))} />
               </>
             ) : (
@@ -333,7 +340,7 @@ export default async function MemberHome() {
                 <ConversationList conversations={inbox.slice(0, 3)} userId={user.id} className={SHORT} />
               </Section>
             ) : (
-              verified && (
+              sees && (
                 <Section title="Messages" className="max-lg:hidden">
                   <p className="border-t border-socal-line pt-4 text-socal-slate">
                     None yet. Open {isCoach ? 'a player’s' : 'a coach’s'} page to write first.

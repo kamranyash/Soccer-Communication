@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import AdminPage from '@/components/admin/AdminPage';
+import ActionButton from '@/components/ActionButton';
 import DayChart, { plural } from '@/components/admin/DayChart';
-import { daysAgo, inSentence, Panel, SEEN_SINCE, StatCard, userName, UserRows } from '@/components/admin/parts';
+import { daysAgo, inSentence, Panel, reach, ReportRows, SEEN_SINCE, StatCard, userName, UserRows } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
-import { countActive, countDays, countGroups, countListed, KINDS, listPosted, newestUsers } from '@/lib/admin-data';
-import { formatFullDay } from '@/lib/format';
+import { countActive, countDays, countGroups, countListed, countReports, KINDS, listPosted, listReports, newestUsers, waitingCoaches } from '@/lib/admin-data';
+import { formatFullDay, joinParts } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,13 +16,16 @@ const DAYS = 30;
 /** Everything at a glance. Only the owner can open it. */
 export default async function OverviewPage() {
   await requireAdmin();
-  const [groups, days, active, listed, newest, posted] = await Promise.all([
+  const [groups, days, active, listed, newest, posted, waiting, reports, reported] = await Promise.all([
     countGroups(),
     countDays(DAYS),
     countActive(),
     countListed(),
     newestUsers(6),
     listPosted(),
+    waitingCoaches(5),
+    listReports({ status: 'pending' }),
+    countReports(),
   ]);
   const total = (list: { value: number }[]) => list.reduce((sum, d) => sum + d.value, 0);
   const lately = (n: number) => `${n} new this week`;
@@ -37,6 +41,42 @@ export default async function OverviewPage() {
   return (
     <AdminPage tab="/admin">
       <div className="space-y-4 sm:space-y-5">
+        {waiting.length > 0 && (
+          <Panel
+            title="Coaches waiting for approval"
+            flush
+            aside={groups.waiting > waiting.length && <Link href="/admin/users?show=waiting" prefetch={false} className="link whitespace-nowrap">See all {groups.waiting}</Link>}
+          >
+            <ul className="divide-y divide-socal-line">
+              {waiting.map((u) => (
+                <li key={u.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3.5 leading-snug">
+                  <div className="min-w-0">
+                    <Link href={`/admin/users/${u.id}`} prefetch={false} className="font-bold [overflow-wrap:anywhere] hover:text-socal-blue hover:underline">
+                      {userName(u)}
+                    </Link>
+                    <span className="block text-[0.9375rem] text-socal-slate [overflow-wrap:anywhere]">
+                      {joinParts(u.coachProfile?.club, u.coachProfile?.teamName, u.coachProfile?.region).join(', ') || 'No club or team yet'}
+                    </span>
+                    <span className="block text-[0.9375rem] text-socal-slate [overflow-wrap:anywhere]">
+                      {reach(u)}
+                      {!u.emailVerified && <span className="font-semibold text-socal-red">, not verified</span>}
+                    </span>
+                  </div>
+                  <ActionButton url={`/api/admin/users/${u.id}/approval`} label="Approve" busyLabel="Approving" className="btn-primary" />
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+        {reports.length > 0 && (
+          <Panel
+            title="Open reports"
+            flush
+            aside={reported.open > 3 && <Link href="/admin/reports" prefetch={false} className="link whitespace-nowrap">See all {reported.open}</Link>}
+          >
+            <ReportRows reports={reports.slice(0, 3)} />
+          </Panel>
+        )}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <StatCard label="Users" value={groups.all} hint={lately(days.week.all)} icon="users" tint="blue" href="/admin/users" className="col-span-2" />
           <StatCard label="New today" value={days.signups[DAYS - 1].value} hint="Since midnight" icon="new" tint="blue" href="/admin/users" />

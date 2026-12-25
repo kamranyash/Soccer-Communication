@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { parentHasTo } from '@/lib/age';
 import { safePath } from '@/lib/format';
 import { POSITION_NAMES } from '@/lib/options';
 import { getSession } from '@/lib/session';
@@ -26,7 +27,7 @@ export default async function WelcomePage({ searchParams }: Props) {
       next={next}
       firstName={firstName}
       lastName={rest.join(' ')}
-      initialRole={roleFrom(asked.role)}
+      initialRole={(await parentHasTo()) ? 'PARENT' : roleFrom(asked.role)}
       initialPosition={POSITION_NAMES.find((p) => p === asked.position) ?? ''}
     />
   );

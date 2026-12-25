@@ -1,8 +1,20 @@
-import { isAdmin } from '@/lib/admin';
-import { Refusal, respond } from '@/lib/api';
+import { z } from 'zod';
+import { isAdmin, setAdmin } from '@/lib/admin';
+import { readBody, Refusal, respond } from '@/lib/api';
 import { prisma } from '@/lib/db';
 
-/** The owner deleting someone's account, with the same result as members deleting their own. */
+const change = z.object({ admin: z.boolean() });
+
+/** Makes someone an admin, or stops them being one. */
+export const PATCH = (req: Request, { params }: { params: Promise<{ id: string }> }) =>
+  respond(async () => {
+    // Before anything is read, so the answer is the same for everyone else whatever they send.
+    if (!(await isAdmin())) throw new Refusal(404, 'Not found.');
+    const { id } = await params;
+    await setAdmin(id, (await readBody(req, change)).admin);
+  });
+
+/** An admin deleting someone's account, with the same result as members deleting their own. */
 export const DELETE = (_req: Request, { params }: { params: Promise<{ id: string }> }) =>
   respond(async () => {
     const { id } = await params;

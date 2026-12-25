@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Disc from '@/components/Disc';
+import Safety from '@/components/Safety';
+import WaitingNotice from '@/components/WaitingNotice';
+import { isApproved } from '@/lib/approval';
+import { blocksBetween, whyNot } from '@/lib/conversations';
 import { fullName, initials, memberName } from '@/lib/format';
 import { ownIds } from '@/lib/family';
 import { getConversation } from '@/lib/queries';
@@ -15,7 +19,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
   const user = await requireUser(`/profile/messages/${conversationId}`);
   // A parent can open any of their children's conversations, whichever child they have open.
   const mine = ownIds(user);
-  const conversation = await getConversation(conversationId, mine);
+  const conversation = await getConversation(conversationId, mine, user.approved);
   if (!conversation) notFound();
 
   const me = conversation.participants.find((p) => mine.includes(p.userId))!.userId;
@@ -29,6 +33,9 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
   const note = child
     ? `About ${child.name}`
     : other?.parentId && `${fullName({ firstName: other.playerProfile?.firstName }, 'This player')}’s parent answers here`;
+  const [stopped, { byMe }] = other
+    ? await Promise.all([whyNot(me, other.id), blocksBetween(user.accountId, other.parentId ?? other.id)])
+    : [null, { byMe: false }];
 
   return (
     <div data-child={child && me} data-fixed className="page h-[calc(100dvh-var(--header))] min-h-[26rem] max-w-3xl py-3 sm:py-6">
@@ -40,7 +47,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
         <Disc photoUrl={profile?.photoUrl} initials={initials(profile)} />
         <div className="min-w-0">
           <h1 className="truncate text-subheading sm:text-heading">
-            {profileHref ? (
+            {profileHref && !conversation.locked ? (
               <Link href={profileHref} className="hover:text-socal-blue">
                 {name}
               </Link>
@@ -49,14 +56,25 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
             )}
           </h1>
           {note && <p className="truncate leading-snug text-socal-slate">{note}</p>}
+          {other && <Safety userId={other.id} name={name} blocked={byMe} conversationId={conversation.id} className="mt-0.5" />}
         </div>
       </div>
-      <Thread
-        conversationId={conversation.id}
-        userId={me}
-        otherName={name}
-        initialMessages={conversation.messages.map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }))}
-      />
+      {conversation.locked ? (
+        <div className="py-5">
+          <WaitingNotice>
+            {conversation.messages.length > 0 ? `${name} wrote to you. You can read it and answer once you’re approved.` : 'You can write to each other once you’re approved.'}
+          </WaitingNotice>
+        </div>
+      ) : (
+        <Thread
+          conversationId={conversation.id}
+          userId={me}
+          otherName={name}
+          initialMessages={conversation.messages.map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }))}
+          stopped={stopped}
+          hint={other && !isApproved(other) && user.role !== 'COACH' ? 'We’re still checking this coach. They can read and answer this once they’re approved.' : undefined}
+        />
+      )}
       </div>
     </div>
   );

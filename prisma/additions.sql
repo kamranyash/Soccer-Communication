@@ -141,3 +141,41 @@ CREATE TABLE IF NOT EXISTS "FoundListing" (
     "foundAt" TIMESTAMP(3) NOT NULL,
     CONSTRAINT "FoundListing_pkey" PRIMARY KEY ("id")
 );
+
+-- Coaches the owner has approved. The first time this runs, every coach already here gets this date, from
+-- before tryout emails began, so none of their old posts look new. With no default after that, new coaches
+-- start out empty and wait.
+ALTER TABLE "CoachProfile" ADD COLUMN IF NOT EXISTS "approvedAt" TIMESTAMP(3) DEFAULT '2026-12-25 12:00:00';
+ALTER TABLE "CoachProfile" ALTER COLUMN "approvedAt" DROP DEFAULT;
+
+-- Blocking and reporting. The Report table may already be there, from before anything used it.
+CREATE TABLE IF NOT EXISTS "Block" (
+    "blockerId" TEXT NOT NULL,
+    "blockedId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Block_pkey" PRIMARY KEY ("blockerId", "blockedId"),
+    CONSTRAINT "Block_blockerId_fkey" FOREIGN KEY ("blockerId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "Block_blockedId_fkey" FOREIGN KEY ("blockedId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "Block_blockedId_idx" ON "Block"("blockedId");
+CREATE TABLE IF NOT EXISTS "Report" (
+    "id" TEXT NOT NULL,
+    "reporterUserId" TEXT NOT NULL,
+    "targetType" TEXT NOT NULL,
+    "targetId" TEXT NOT NULL,
+    "reason" TEXT NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'pending',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Report_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "Report_reporterUserId_fkey" FOREIGN KEY ("reporterUserId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+ALTER TABLE "Report" ADD COLUMN IF NOT EXISTS "conversationId" TEXT;
+
+-- Counts for slowing down password guessing and spam.
+CREATE TABLE IF NOT EXISTS "RateLimit" (
+    "key" TEXT NOT NULL,
+    "count" INTEGER NOT NULL,
+    "resetsAt" TIMESTAMP(3) NOT NULL,
+    CONSTRAINT "RateLimit_pkey" PRIMARY KEY ("key")
+);
+CREATE INDEX IF NOT EXISTS "RateLimit_resetsAt_idx" ON "RateLimit"("resetsAt");

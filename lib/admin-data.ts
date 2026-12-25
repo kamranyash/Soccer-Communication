@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { Prisma } from '@prisma/client';
 import { prisma } from './db';
+import { APPROVAL } from './approval';
 import { isPast, joinParts, scrimmageTitle } from './format';
 import { stillOn } from './games';
 import { LISTINGS, upcomingSessions } from './listings';
@@ -19,6 +20,8 @@ export const GROUPS = {
   players: { label: 'Players', where: { role: 'PLAYER' } },
   parents: { label: 'Parents', where: { role: 'PARENT' } },
   coaches: { label: 'Coaches', where: { role: 'COACH' } },
+  // Admins count as approved.
+  waiting: { label: 'Coaches waiting', where: { role: 'COACH', admin: null, coachProfile: { approvedAt: null } } },
   unverified: { label: 'Email not verified', where: { ...signedUp, emailVerified: null } },
   unfinished: { label: 'Didn’t finish', where: { role: 'VISITOR' } },
 } satisfies Record<string, { label: string; where: Prisma.UserWhereInput }>;
@@ -76,8 +79,9 @@ const row = {
   emailVerified: true,
   createdAt: true,
   lastSeenAt: true,
+  admin: APPROVAL.admin,
   playerProfile: { select: { ...face, ageGroup: true, position: true } },
-  coachProfile: { select: { ...face, club: true, teamName: true, _count: { select: { posts: true, scrimmages: true } } } },
+  coachProfile: { select: { ...face, club: true, teamName: true, approvedAt: true, _count: { select: { posts: true, scrimmages: true } } } },
   _count: { select: { sentMessages: true, hostedGames: true, tournaments: true } },
 } satisfies Prisma.UserSelect;
 
@@ -110,6 +114,39 @@ export const countGroups = async () =>
   Object.fromEntries(
     await Promise.all(GROUP_NAMES.map(async (g) => [g, await prisma.user.count({ where: GROUPS[g].where })] as const))
   ) as Record<Group, number>;
+
+/** Coaches the owner still has to look at. Whoever has waited longest comes first. */
+export const waitingCoaches = (take: number) =>
+  prisma.user.findMany({ where: GROUPS.waiting.where, select: row, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take });
+
+// ---------------------------------------------------------------------------
+// Reports
+
+export const REPORTS_PER_PAGE = 25;
+
+export const countReports = async () => {
+  const [open, handled] = await Promise.all(['pending', 'handled'].map((status) => prisma.report.count({ where: { status } })));
+  return { open, handled };
+};
+
+/** What members told us about each other, newest first. Never the messages themselves. */
+export async function listReports({ status, about, page = 1 }: { status?: 'pending' | 'handled'; about?: string; page?: number }) {
+  const reports = await prisma.report.findMany({
+    where: { status, targetId: about },
+    select: { id: true, reason: true, status: true, targetId: true, targetType: true, conversationId: true, createdAt: true, reporter: { select: poster } },
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    take: REPORTS_PER_PAGE,
+    skip: (page - 1) * REPORTS_PER_PAGE,
+  });
+  const people = await prisma.user.findMany({ where: { id: { in: reports.map((r) => r.targetId) } }, select: poster });
+  return reports.map(({ reason, targetId, ...report }) => {
+    const [why, ...words] = reason.split('\n');
+    // Null once that account is deleted.
+    return { ...report, why, details: words.join('\n'), target: people.find((p) => p.id === targetId) ?? null };
+  });
+}
+
+export type Reported = Awaited<ReturnType<typeof listReports>>[number];
 
 // ---------------------------------------------------------------------------
 // Overview
@@ -323,11 +360,10 @@ export const getMember = cache(async (id: string) => {
     select: {
       ...row,
       parent: { select: { id: true, email: true, lastSeenAt: true, createdAt: true, accounts: { where: { provider: 'google' }, select: { id: true } } } },
-      admin: { select: { userId: true } },
       tryoutAlert: { select: { ageGroup: true, gender: true, region: true } },
       accounts: { where: { provider: 'google' }, select: { id: true } },
       playerProfile: { select: { ...profile, team: true, position: true, ageGroup: true, gender: true, media } },
-      coachProfile: { select: { ...profile, club: true, teamName: true, record: true, media, _count: { select: { posts: true, scrimmages: true } } } },
+      coachProfile: { select: { ...profile, club: true, teamName: true, record: true, approvedAt: true, media, _count: { select: { posts: true, scrimmages: true } } } },
       joinedGames: {
         orderBy: { createdAt: 'desc' },
         take: 50,

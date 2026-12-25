@@ -11,6 +11,8 @@ declare module 'next-auth' {
       /** PARENT only until they have a child. After that it's the child's, PLAYER. */
       role: string;
       emailVerified: Date | null;
+      /** False only for a coach the owner hasn't approved yet. */
+      approved: boolean;
       name?: string | null;
       /** A parent's own children, in the order they were added. Nobody else has this. */
       children?: Child[];
@@ -37,5 +39,6 @@ declare module 'next-auth/jwt' {
   interface JWT {
     role: string;
     emailVerified: Date | null;
+    approved?: boolean;
   }
 }

@@ -39,7 +39,7 @@ export default function ConversationList({
                 </span>
                 <span className="flex items-center gap-2">
                   <span className={`truncate ${unread ? 'font-semibold' : 'text-socal-slate'}`}>
-                    {last ? `${last.senderUserId === userId ? 'You: ' : ''}${last.body}` : 'No messages yet'}
+                    {last && conversation.locked ? 'Opens once you’re approved' : last ? `${last.senderUserId === userId ? 'You: ' : ''}${last.body}` : 'No messages yet'}
                   </span>
                   {unread && (
                     <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full bg-socal-red">

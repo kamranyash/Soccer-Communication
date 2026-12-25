@@ -1,9 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { v2 as cloudinary } from 'cloudinary';
-import { getServerSession } from 'next-auth';
-import { CHILD_GONE } from '@/lib/api';
-import { authOptions } from '@/lib/auth';
+import { NextRequest } from 'next/server';
+import { v2 as cloudinary, type UploadApiResponse } from 'cloudinary';
+import { Refusal, requireMember, respond } from '@/lib/api';
 import { prisma } from '@/lib/db';
+import { ourClip } from '@/lib/links';
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
@@ -11,90 +10,37 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 });
 
-export async function POST(req: NextRequest) {
-  try {
-    const session = await getServerSession(authOptions);
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+const MAX_BYTES = 4 * 1024 * 1024; // What fits through our server.
 
-    if (session.user.role === 'PARENT') return NextResponse.json({ error: CHILD_GONE }, { status: 403 });
-    if (session.user.role !== 'PLAYER') {
-      return NextResponse.json(
-        { error: 'Only players can upload videos' },
-        { status: 403 },
-      );
-    }
+const upload = (bytes: Buffer) =>
+  new Promise<UploadApiResponse>((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream({ folder: 'profile-videos', resource_type: 'video' }, (error, result) => (result ? resolve(result) : reject(error)))
+      .end(bytes);
+  });
 
-    const contentType = req.headers.get('content-type') || '';
+/** Adds a clip to a player's profile: the address of one already sent to Cloudinary, or a small file. */
+export const POST = (req: NextRequest) =>
+  respond(async () => {
+    const { id: userId, role } = await requireMember();
+    if (role !== 'PLAYER') throw new Refusal(403, 'Only players can upload videos.');
+    const profile = await prisma.playerProfile.findUnique({ where: { userId }, select: { id: true } });
+    if (!profile) throw new Refusal(404, 'We couldn’t find your player profile.');
 
-    let videoUrl: string | null = null;
-    let caption: string | null = null;
-
-    if (contentType.includes('application/json')) {
-      // Client already uploaded to Cloudinary and is sending us the URL
-      const body = await req.json();
-      videoUrl = body.url ?? null;
-      caption = body.caption ?? null;
-
-      if (!videoUrl || typeof videoUrl !== 'string') {
-        return NextResponse.json({ error: 'Video URL is required' }, { status: 400 });
-      }
-
-      const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-      if (!cloudName || !videoUrl.includes(`res.cloudinary.com/${cloudName}`)) {
-        return NextResponse.json({ error: 'Invalid video URL' }, { status: 400 });
-      }
+    let url: string | null;
+    let caption: unknown;
+    if (req.headers.get('content-type')?.includes('application/json')) {
+      const body = await req.json().catch(() => null);
+      url = ourClip(body?.url, process.env.CLOUDINARY_CLOUD_NAME);
+      if (!url) throw new Refusal(400, 'That clip isn’t one we can show. Upload it again.');
+      caption = body.caption;
     } else {
-      // Fallback: server-side upload (may be limited by function body size)
-      const form = await req.formData();
-      const file = form.get('file') as File | null;
-      caption = (form.get('caption') as string | null) ?? null;
-
-      if (!file) {
-        return NextResponse.json({ error: 'No file provided' }, { status: 400 });
-      }
-
-      const maxBytes = 4 * 1024 * 1024; // ~4MB safety limit for serverless body size
-      if (file.size > maxBytes) {
-        return NextResponse.json(
-          { error: 'Video is too large to upload via server. Please use a smaller file.' },
-          { status: 413 },
-        );
-      }
-
-      const arrayBuffer = await file.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
-
-      const uploadRes = await new Promise<any>((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream(
-          {
-            folder: 'profile-videos',
-            resource_type: 'video',
-          },
-          (err, result) => {
-            if (err) return reject(err);
-            resolve(result!);
-          },
-        );
-        stream.end(buffer);
-      });
-
-      videoUrl = uploadRes.secure_url;
-    }
-
-    const userId = session.user.id;
-
-    const profile = await prisma.playerProfile.findUnique({
-      where: { userId },
-      select: { id: true },
-    });
-
-    if (!profile) {
-      return NextResponse.json(
-        { error: 'Player profile not found for this user' },
-        { status: 404 },
-      );
+      const form = await req.formData().catch(() => null);
+      const file = form?.get('file');
+      if (!(file instanceof File) || !file.size) throw new Refusal(400, 'Choose a video first.');
+      if (file.size > MAX_BYTES) throw new Refusal(413, 'That video is too big. Try a shorter one.');
+      url = (await upload(Buffer.from(await file.arrayBuffer()))).secure_url;
+      caption = form?.get('caption');
     }
 
     await prisma.mediaAsset.create({
@@ -102,16 +48,10 @@ export async function POST(req: NextRequest) {
         userId,
         playerProfileId: profile.id,
         type: 'VIDEO',
-        url: videoUrl!,
-        caption: caption || null,
+        url,
+        caption: (typeof caption === 'string' && caption.trim().slice(0, 200)) || null,
         profileType: 'player',
       },
     });
-
-    return NextResponse.json({ url: videoUrl });
-  } catch (error) {
-    console.error('Video upload error:', error);
-    return NextResponse.json({ error: 'Failed to upload video' }, { status: 500 });
-  }
-}
-
+    return { url };
+  });
