@@ -29,7 +29,7 @@ const playerCard = {
   team: true,
 } satisfies Prisma.PlayerProfileSelect;
 
-const coachCard = {
+export const coachCard = {
   userId: true,
   firstName: true,
   lastName: true,
@@ -69,8 +69,8 @@ export type PlayerCard = Prisma.PlayerProfileGetPayload<{ select: typeof publicP
 export type CoachCard = Prisma.CoachProfileGetPayload<{ select: typeof coachCard }>;
 export type PostCard = Prisma.PostGetPayload<{ select: typeof postCard }>;
 
-const listed = { isPublic: true, user: { emailVerified: { not: null } } };
-const like = (value: string) => ({ contains: value, mode: 'insensitive' as const });
+export const listed = { isPublic: true, user: { emailVerified: { not: null } } };
+export const like = (value: string) => ({ contains: value, mode: 'insensitive' as const });
 const upcoming = () => ({
   OR: [{ date: null }, { date: { gte: new Date(Date.now() - PAST_AFTER_MS) } }],
 });
@@ -83,11 +83,13 @@ export type Filters = {
   gender?: 'Boys' | 'Girls';
   position?: string;
   type?: string;
+  /** Scrimmages: the posting team has one, or needs one. */
+  field?: string;
   sort?: string;
   page?: number;
 };
 
-const paging = (page = 1) => ({ take: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE });
+export const paging = (page = 1) => ({ take: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE });
 
 export async function listPlayers(
   f: Filters,

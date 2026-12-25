@@ -6,12 +6,13 @@ import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import AuthCard from '@/components/AuthCard';
 import { PasswordField, TextField } from '@/components/Field';
+import GoogleButton from '@/components/GoogleButton';
 import Notice from '@/components/Notice';
 import { formValues } from '@/lib/submit';
 
-export default function SignInForm({ next }: { next: string }) {
+export default function SignInForm({ next, google, failed }: { next: string; google: boolean; failed: boolean }) {
   const router = useRouter();
-  const [error, setError] = useState('');
+  const [error, setError] = useState(failed ? 'Sign in didn’t go through. Try again.' : '');
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -35,8 +36,13 @@ export default function SignInForm({ next }: { next: string }) {
 
   return (
     <AuthCard title="Sign in">
+      {error && (
+        <div className="mb-5">
+          <Notice tone="error">{error}</Notice>
+        </div>
+      )}
+      {google && <GoogleButton callbackUrl={`/auth/welcome?next=${encodeURIComponent(next)}`} />}
       <form onSubmit={submit} className="space-y-5">
-        {error && <Notice tone="error">{error}</Notice>}
         <TextField label="Email" name="email" type="email" autoComplete="email" required />
         <PasswordField
           label="Password"

@@ -5,8 +5,17 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import Notice from './Notice';
+import { sendJson } from '@/lib/submit';
 
-export default function MessageButton({ userId, label }: { userId: string; label: string }) {
+export default function MessageButton({
+  userId,
+  label,
+  className = 'btn-primary w-full',
+}: {
+  userId: string;
+  label: string;
+  className?: string;
+}) {
   const { data: session, status } = useSession();
   const router = useRouter();
   const pathname = usePathname();
@@ -17,7 +26,7 @@ export default function MessageButton({ userId, label }: { userId: string; label
 
   if (status === 'unauthenticated') {
     return (
-      <Link href={`/auth/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary w-full">
+      <Link href={`/auth/signin?next=${encodeURIComponent(pathname)}`} className={className}>
         Sign in to message
       </Link>
     );
@@ -27,23 +36,17 @@ export default function MessageButton({ userId, label }: { userId: string; label
     setError('');
     setBusy(true);
     try {
-      const res = await fetch('/api/conversations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ otherUserId: userId }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      router.push(`/messages/${data.id}`);
+      const { id } = await sendJson<{ id: string }>('/api/conversations', 'POST', { otherUserId: userId });
+      router.push(`/messages/${id}`);
     } catch (err) {
-      setError((err as Error).message || 'The conversation did not open. Try again.');
+      setError((err as Error).message);
       setBusy(false);
     }
   };
 
   return (
     <div className="space-y-3">
-      <button type="button" onClick={start} disabled={busy || status === 'loading'} className="btn-primary w-full">
+      <button type="button" onClick={start} disabled={busy || status === 'loading'} className={className}>
         {busy ? 'Opening' : label}
       </button>
       {error && <Notice tone="error">{error}</Notice>}

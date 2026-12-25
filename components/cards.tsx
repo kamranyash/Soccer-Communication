@@ -25,9 +25,19 @@ export function PostType({ type }: { type: string }) {
 }
 
 /** The day, as big as the title next to it. The note replaces the weekday. */
-export function DateTile({ date, note, className = '' }: { date: Date | null; note?: string; className?: string }) {
+export function DateTile({
+  date,
+  note,
+  empty = 'Ask coach for date',
+  className = '',
+}: {
+  date: Date | null;
+  note?: string;
+  empty?: string;
+  className?: string;
+}) {
   if (!date) {
-    return <span className={`block w-[3.75rem] shrink-0 sm:w-[4.5rem] font-semibold leading-tight ${className}`}>Ask coach for date</span>;
+    return <span className={`block w-[3.75rem] shrink-0 sm:w-[4.5rem] font-semibold leading-tight ${className}`}>{empty}</span>;
   }
   return (
     <time dateTime={date.toISOString()} className={`block w-[3.75rem] shrink-0 sm:w-[4.5rem] leading-none ${className}`}>
@@ -38,45 +48,39 @@ export function DateTile({ date, note, className = '' }: { date: Date | null; no
   );
 }
 
-function SpotFrame({
+/** One line of a fixtures list: the day, what it is, then when and where. */
+export function Row({
   href,
-  type,
-  level,
-  date,
-  dateNote,
+  lead,
   title,
-  club,
+  line,
+  chips,
   time,
   place,
-  source,
+  note,
   as: Title = 'h2',
 }: {
   href: string;
-  type: string;
-  level?: string | null;
-  date: Date | null;
-  dateNote?: string;
+  lead: React.ReactNode;
   title: string;
-  club?: string | null;
+  line?: string;
+  chips?: React.ReactNode;
   time?: string | null;
   place: string;
-  source?: string;
+  /** Hidden on phones. */
+  note?: string;
   as?: 'h2' | 'h3';
 }) {
   return (
     <Link href={href} className="group -mx-3 flex gap-4 rounded-md px-3 py-3.5 hover:bg-socal-mist sm:gap-6 sm:py-5">
-      <DateTile date={date} note={dateNote} />
+      {lead}
       <div className="grid min-w-0 flex-1 gap-x-8 gap-y-1.5 md:grid-cols-[1.15fr_1fr]">
         <div className="min-w-0">
           <Title className="text-subheading [overflow-wrap:anywhere] group-hover:text-socal-blue group-hover:underline group-hover:underline-offset-4">
             {title}
           </Title>
-          <p className="mt-1 font-medium leading-snug">{joinParts(club, level).join(', ')}</p>
-          {type === 'GUEST_PLAYER' && (
-            <span className="mt-2 block">
-              <PostType type={type} />
-            </span>
-          )}
+          {line && <p className="mt-1 font-medium leading-snug">{line}</p>}
+          {chips && <span className="mt-2 flex flex-wrap gap-2">{chips}</span>}
         </div>
         <div className="min-w-0 leading-snug text-socal-slate [overflow-wrap:anywhere]">
           <p>
@@ -88,7 +92,7 @@ function SpotFrame({
             )}
             {place}
           </p>
-          {source && <p className="mt-1 hidden text-sm md:block">From {source}</p>}
+          {note && <p className="mt-1 hidden text-sm md:block">{note}</p>}
         </div>
       </div>
     </Link>
@@ -101,13 +105,12 @@ type PostData = Pick<Post, 'id' | 'type' | 'title' | 'date' | 'location' | 'regi
 
 export function PostCard({ post, as }: { post: PostData; as?: 'h2' | 'h3' }) {
   return (
-    <SpotFrame
+    <Row
       href={`/posts/${post.id}`}
-      type={post.type}
-      level={post.coach.level}
-      date={post.date}
+      lead={<DateTile date={post.date} />}
       title={post.title}
-      club={post.coach.club}
+      line={joinParts(post.coach.club, post.coach.level).join(', ')}
+      chips={post.type === 'GUEST_PLAYER' && <PostType type={post.type} />}
       time={post.date && formatTime(post.date)}
       place={joinParts(post.location, post.region).join(', ') || 'Ask the coach where'}
       as={as}
@@ -124,17 +127,14 @@ export function ListingCard({ listing, as }: { listing: Listing; as?: 'h2' | 'h3
   const more = upcomingSessions(listing).length - 1;
   const date = sessionDate(next);
   return (
-    <SpotFrame
+    <Row
       href={listingPath(listing)}
-      type="TRYOUT"
-      level={listing.levels.join(', ')}
-      date={date}
-      dateNote={dateNote(listing)}
+      lead={<DateTile date={date} note={dateNote(listing)} />}
       title={listingTitle(listing)}
-      club={listing.club}
+      line={joinParts(listing.club, ...listing.levels).join(', ')}
       time={joinParts(next.start ? formatTime(date) : 'Time not posted yet', more > 0 ? `${more} more ${more === 1 ? 'date' : 'dates'}` : null).join(', ')}
       place={next.place ?? `${listing.region}, field not posted yet`}
-      source={sourceName(listing)}
+      note={`From ${sourceName(listing)}`}
       as={as}
     />
   );

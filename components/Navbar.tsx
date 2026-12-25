@@ -7,12 +7,23 @@ import { signOut, useSession } from 'next-auth/react';
 import useUnread from '@/hooks/useUnread';
 import Logo from './Logo';
 
-const PUBLIC_LINKS = [
-  { href: '/posts', label: 'Tryouts' },
-  { href: '/players', label: 'Players' },
-  { href: '/coaches', label: 'Coaches' },
-  { href: '/contact', label: 'Contact' },
+const TRYOUTS = { href: '/posts', label: 'Tryouts' };
+const PICKUP = { href: '/pickup', label: 'Pickup' };
+const PLAYERS = { href: '/players', label: 'Players' };
+const COACHES = { href: '/coaches', label: 'Coaches' };
+const MINE = [
+  { href: '/messages', label: 'Messages' },
+  { href: '/profile', label: 'Profile' },
 ];
+
+/** Coaches look for players and players look for coaches, so each only gets the other. */
+function linksFor(role?: string) {
+  if (role === 'COACH') return [TRYOUTS, { href: '/scrimmages', label: 'Scrimmages' }, PICKUP, PLAYERS, ...MINE];
+  if (role === 'PLAYER') return [TRYOUTS, PICKUP, COACHES, ...MINE];
+  // Came in with Google and hasn't said which yet.
+  if (role === 'VISITOR') return [TRYOUTS, PICKUP, { href: '/auth/welcome', label: 'Finish signing up' }];
+  return [TRYOUTS, PICKUP, PLAYERS, COACHES];
+}
 
 function UnreadBadge({ count }: { count: number }) {
   if (count < 1) return null;
@@ -32,15 +43,7 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const links = [
-    ...PUBLIC_LINKS,
-    ...(session
-      ? [
-          { href: '/messages', label: 'Messages' },
-          { href: '/profile', label: 'Profile' },
-        ]
-      : []),
-  ];
+  const links = linksFor(session?.user.role);
 
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) || (href === '/posts' && pathname.startsWith('/tryouts/'));
@@ -65,15 +68,15 @@ export default function Navbar() {
             <Logo />
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
+          {/* Hidden while the session loads, so nobody sees the other side's links first. */}
+          <div className={`hidden items-center gap-1 lg:flex ${status === 'loading' ? 'invisible' : ''}`}>
             {links.map((link) =>
               renderLink(
                 link,
                 'inline-flex items-center rounded-md px-3 py-2 font-medium text-white/85 hover:text-white aria-[current=page]:text-socal-bib'
               )
             )}
-            {/* Holds its width while the session loads so the links don't jump. */}
-            <div className={`ml-3 flex items-center gap-2 ${status === 'loading' ? 'invisible' : ''}`}>
+            <div className="ml-3 flex items-center gap-2">
               {session ? (
                 <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="btn-ghost">
                   Sign out

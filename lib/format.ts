@@ -13,6 +13,12 @@ export function initials(p: Named) {
     .join('');
 }
 
+/** "Sam R.", for lists that can include kids. */
+export function shortName(p: Named, fallback = 'Player') {
+  const last = p?.lastName?.trim()[0]?.toUpperCase();
+  return fullName({ firstName: p?.firstName, lastName: last && `${last}.` }, fallback);
+}
+
 /** Name to show for the other person in a conversation. Never their email. */
 export function memberName(user: {
   playerProfile?: Named;
@@ -79,6 +85,7 @@ export const formatFullDay = (d: Date | string) =>
   fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(d));
 export const formatTime = (d: Date | string) =>
   fmt({ hour: 'numeric', minute: '2-digit' }).format(new Date(d));
+export const timeRange = (start: Date | string, end: Date | string) => `${formatTime(start)} to ${formatTime(end)}`;
 export const formatMonth = (d: Date | string) => fmt({ month: 'short' }).format(new Date(d));
 export const formatDate = (d: Date | string) => fmt({ day: 'numeric' }).format(new Date(d));
 export const formatWeekday = (d: Date | string) => fmt({ weekday: 'short' }).format(new Date(d));
@@ -89,6 +96,13 @@ export const isPast = (d?: Date | string | null) =>
   !!d && new Date(d).getTime() < Date.now() - PAST_AFTER_MS;
 
 // ---------------------------------------------------------------------------
+
+/** "U14 boys, ECRL" */
+export const scrimmageTitle = (s: { ageGroup: string; gender: string; level: string }) =>
+  `${s.ageGroup} ${s.gender.toLowerCase()}, ${s.level}`;
+
+export const mapUrl = (place: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, CA`)}`;
 
 /** Serves Cloudinary photos cropped to size instead of the full upload. */
 export function thumb(url: string, size: number) {

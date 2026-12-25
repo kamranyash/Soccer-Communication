@@ -7,6 +7,7 @@ declare module 'next-auth' {
       email: string;
       role: string;
       emailVerified: Date | null;
+      name?: string | null;
     };
   }
 

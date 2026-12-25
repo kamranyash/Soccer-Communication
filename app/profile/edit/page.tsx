@@ -17,7 +17,7 @@ export default async function EditProfilePage() {
   return (
     <>
       <PageHeader title="Edit profile" />
-      <div className="panel relative z-10 mx-5 -mt-16 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
+      <div className="panel relative z-10 mx-5 -mt-16 mb-12 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
         {user.emailVerified ? (
           <ProfileForm player={player} coach={coach} />
         ) : (

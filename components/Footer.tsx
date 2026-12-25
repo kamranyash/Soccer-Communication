@@ -22,6 +22,8 @@ export default function Footer() {
             <h2 className={headClass}>Browse</h2>
             <ul className="mt-2">
               <li><Link className={linkClass} href="/posts">Tryouts and guest spots</Link></li>
+              <li><Link className={linkClass} href="/pickup">Pickup games</Link></li>
+              <li><Link className={linkClass} href="/scrimmages">Scrimmages</Link></li>
               <li><Link className={linkClass} href="/players">Players</Link></li>
               <li><Link className={linkClass} href="/coaches">Coaches</Link></li>
             </ul>
@@ -56,6 +58,7 @@ export default function Footer() {
             <ul className="mt-2">
               <li><Link className={linkClass} href="/contact">Send a message</Link></li>
               <li><a className={linkClass} href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></li>
+              <li><Link className={linkClass} href="/privacy">Privacy policy</Link></li>
               <li><Link className={linkClass} href="/photo-credits">Photo credits</Link></li>
             </ul>
           </div>

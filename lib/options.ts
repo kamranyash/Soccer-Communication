@@ -160,6 +160,21 @@ export function positionNumber(position?: string | null): number | null {
   return POSITIONS.find((p) => p.name === name)?.number ?? null;
 }
 
+export const PICKUP_AGES = ['All ages', 'U10 and under', 'U11 to U13', 'U14 to U16', 'U17 to U19', 'Adults'];
+export const PICKUP_LEVELS = ['All levels', 'Just for fun', 'Club level', 'Competitive'];
+export const PICKUP_LENGTHS = [
+  { value: '60', label: '1 hour' },
+  { value: '90', label: '1 and a half hours' },
+  { value: '120', label: '2 hours' },
+  { value: '180', label: '3 hours' },
+];
+
+export const TEAM_GENDERS = ['Boys', 'Girls', 'Coed'];
+export const FIELD_CHOICES = [
+  { value: 'yes', label: 'We have a field' },
+  { value: 'no', label: 'We need a field' },
+] as const;
+
 export const POST_TYPES = [
   { value: 'TRYOUT', label: 'Tryout' },
   { value: 'GUEST_PLAYER', label: 'Guest player needed' },

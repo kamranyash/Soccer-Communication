@@ -72,6 +72,44 @@ export function SelectField({
   );
 }
 
+/** Two or three options side by side, for a choice that changes the rest of the form. */
+export function ChoiceField<T extends string>({
+  label,
+  name,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  name: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <fieldset>
+      <legend className="field-label">{label}</legend>
+      <div className="grid grid-cols-2 gap-3">
+        {options.map((option) => (
+          <label key={option.value} className="cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+              className="peer sr-only"
+            />
+            <span className="block rounded-lg border border-[#8D9BB8] px-4 py-2.5 text-center font-semibold peer-checked:border-socal-blue peer-checked:bg-socal-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-socal-blue">
+              {option.label}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export function PasswordField({ label, hint, wrapperClassName, ...props }: Base & React.ComponentProps<'input'>) {
   const id = useId();
   const [shown, setShown] = useState(false);

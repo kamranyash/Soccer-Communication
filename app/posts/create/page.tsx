@@ -30,7 +30,7 @@ export default async function CreatePostPage() {
   return (
     <>
       <PageHeader title="Post an open spot" />
-      <div className="panel relative z-10 mx-5 -mt-16 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
+      <div className="panel relative z-10 mx-5 -mt-16 mb-12 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
         {user.emailVerified ? (
           <PostForm defaultRegion={coach?.region} />
         ) : (

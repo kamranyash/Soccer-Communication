@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { safePath } from '@/lib/format';
+import { POSITION_NAMES } from '@/lib/options';
+import { getSession } from '@/lib/session';
+import WelcomeForm from './WelcomeForm';
+
+export const metadata: Metadata = { title: 'Finish signing up', robots: { index: false } };
+
+type Props = { searchParams: { next?: string; role?: string; position?: string } };
+
+/** Everyone lands here after Google. Only people without a role yet see the form. */
+export default async function WelcomePage({ searchParams }: Props) {
+  const next = safePath(typeof searchParams.next === 'string' ? searchParams.next : null, '/profile');
+  const session = await getSession();
+  if (!session?.user) redirect('/auth/signin');
+  if (session.user.role !== 'VISITOR') redirect(next);
+
+  const [firstName = '', ...rest] = session.user.name?.trim().split(/\s+/) ?? [];
+  return (
+    <WelcomeForm
+      next={next}
+      firstName={firstName}
+      lastName={rest.join(' ')}
+      initialRole={searchParams.role === 'coach' ? 'COACH' : 'PLAYER'}
+      initialPosition={POSITION_NAMES.find((p) => p === searchParams.position) ?? ''}
+    />
+  );
+}

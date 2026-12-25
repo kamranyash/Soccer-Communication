@@ -45,8 +45,13 @@ const FAQ: { q: string; a: string; more?: { href: string; label: string } }[] = 
     a: 'Without signing in, people see a first name, last initial, position, age group, level and region. Full name, photo, team, video and contact details are only shown to signed-in members with a verified email. You can hide your profile from the directory whenever you want.',
   },
   {
+    q: 'Can I find a pickup game here?',
+    a: 'Yes. Anyone with a verified account can post one, for right now or later in the month, and say how many players they still need. You see the city and time without signing in. The field and who’s playing are only shown to signed-in members.',
+    more: { href: '/pickup', label: 'See pickup games' },
+  },
+  {
     q: 'What does it cost?',
-    a: 'Nothing. Profiles, posts and messages are free for players and coaches.',
+    a: 'Nothing. Profiles, posts, games and messages are free for players and coaches.',
   },
 ];
 
@@ -91,6 +96,7 @@ const SIDES = [
       'Sign up and add your club, level and season record.',
       'Verify your email, then post a tryout or the guest spot you need filled.',
       'Players message you. Or search by position and message them first.',
+      'Need a game? Post a scrimmage or ask to play a team that has a field.',
     ],
     href: '/auth/signup?role=coach',
     action: 'Create a coach profile',

@@ -48,6 +48,8 @@ model User {
   sessions           Session[]
   verificationTokens VerificationToken[]
   MediaAsset         MediaAsset[]
+  hostedGames        PickupGame[]
+  joinedGames        PickupPlayer[]
 }
 
 model Account {
@@ -90,7 +92,7 @@ model VerificationToken {
 model PlayerProfile {
   id           String   @id @default(cuid())
   userId       String   @unique
-  photoUrl     String?  // Profile photo URL
+  photoUrl     String? // Profile photo URL
   firstName    String?
   lastName     String?
   team         String?
@@ -112,7 +114,7 @@ model PlayerProfile {
 model CoachProfile {
   id           String   @id @default(cuid())
   userId       String   @unique
-  photoUrl     String?  // Profile photo URL
+  photoUrl     String? // Profile photo URL
   firstName    String?
   lastName     String?
   club         String?
@@ -127,9 +129,12 @@ model CoachProfile {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  media MediaAsset[]
-  posts Post[]
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media          MediaAsset[]
+  posts          Post[]
+  scrimmages     Scrimmage[]    @relation("ScrimmageHost")
+  awayScrimmages Scrimmage[]    @relation("ScrimmageOpponent")
+  scrimmageAsks  ScrimmageAsk[]
 }
 
 model MediaAsset {
@@ -163,7 +168,7 @@ model Post {
   description String    @db.Text
   date        DateTime?
   location    String?
-  region      String?   // Los Angeles Area, Orange County, Inland Empire, San Diego County, Central Coast / Ventura
+  region      String? // Los Angeles Area, Orange County, Inland Empire, San Diego County, Central Coast / Ventura
   needs       String?   @db.Text // Specific player needs/requirements
   status      String    @default("active")
   createdAt   DateTime  @default(now())
@@ -171,6 +176,75 @@ model Post {
 
   coach CoachProfile @relation(fields: [coachUserId], references: [userId], onDelete: Cascade)
   media MediaAsset[]
+}
+
+/// A pickup game posted by any member. The database tables below are created by prisma/additions.sql.
+model PickupGame {
+  id          String    @id @default(cuid())
+  hostId      String
+  place       String // Field or park. Members only.
+  city        String
+  region      String
+  startsAt    DateTime
+  endsAt      DateTime
+  ages        String
+  level       String
+  needed      Int? // Players wanted besides the host's own group
+  note        String?   @db.Text
+  cancelledAt DateTime? // Kept until it would have ended, so players who are in find out
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  host  User           @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  going PickupPlayer[]
+
+  @@index([endsAt])
+}
+
+model PickupPlayer {
+  gameId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  game PickupGame @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, userId])
+}
+
+/// A coach looking for another team to play.
+model Scrimmage {
+  id         String    @id @default(cuid())
+  coachId    String
+  ageGroup   String
+  gender     String // Boys, Girls, Coed
+  level      String
+  hasField   Boolean
+  place      String? // Field and city. Verified coaches only.
+  region     String
+  date       DateTime? // Empty when the coach is flexible
+  note       String?   @db.Text
+  opponentId String? // Set once a team is confirmed
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  coach    CoachProfile   @relation("ScrimmageHost", fields: [coachId], references: [userId], onDelete: Cascade)
+  opponent CoachProfile?  @relation("ScrimmageOpponent", fields: [opponentId], references: [userId], onDelete: SetNull)
+  asks     ScrimmageAsk[]
+
+  @@index([date])
+}
+
+/// A coach who offered to play a posted scrimmage.
+model ScrimmageAsk {
+  scrimmageId String
+  coachId     String
+  createdAt   DateTime @default(now())
+
+  scrimmage Scrimmage    @relation(fields: [scrimmageId], references: [id], onDelete: Cascade)
+  coach     CoachProfile @relation(fields: [coachId], references: [userId], onDelete: Cascade)
+
+  @@id([scrimmageId, coachId])
 }
 
 model Conversation {

@@ -1,0 +1,26 @@
+import type { Metadata } from 'next';
+import PageHeader from '@/components/PageHeader';
+import PickupForm from '@/components/PickupForm';
+import VerifyNotice from '@/components/VerifyNotice';
+import { getOwnCoach, getOwnPlayer } from '@/lib/queries';
+import { requireUser } from '@/lib/session';
+
+export const metadata: Metadata = { title: 'Post a pickup game', robots: { index: false } };
+
+export default async function CreatePickupPage() {
+  const user = await requireUser('/pickup/create');
+  const profile = await (user.role === 'COACH' ? getOwnCoach(user.id) : getOwnPlayer(user.id));
+
+  return (
+    <>
+      <PageHeader title="Post a pickup game" photo="ball" />
+      <div className="panel relative z-10 mx-5 -mt-16 mb-12 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
+        {user.emailVerified ? (
+          <PickupForm defaultRegion={profile?.region} />
+        ) : (
+          <VerifyNotice>Verify your email before you post a game.</VerifyNotice>
+        )}
+      </div>
+    </>
+  );
+}

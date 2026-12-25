@@ -4,20 +4,25 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import AuthCard from '@/components/AuthCard';
-import { PasswordField, SelectField, TextField } from '@/components/Field';
+import { PasswordField, TextField } from '@/components/Field';
+import GoogleButton from '@/components/GoogleButton';
 import Notice from '@/components/Notice';
-import { POSITION_NAMES, REGION_NAMES, regionByName } from '@/lib/options';
+import RolePicker, { type Role } from '@/components/RolePicker';
 import { formValues, sendJson } from '@/lib/submit';
 
-type Role = 'PLAYER' | 'COACH';
-
-export default function SignUpForm({ initialRole, initialPosition }: { initialRole: Role; initialPosition: string }) {
+export default function SignUpForm({
+  initialRole,
+  initialPosition,
+  google,
+}: {
+  initialRole: Role;
+  initialPosition: string;
+  google: boolean;
+}) {
   const router = useRouter();
   const [role, setRole] = useState<Role>(initialRole);
-  const [region, setRegion] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const cities = regionByName(region)?.cities;
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,46 +39,14 @@ export default function SignUpForm({ initialRole, initialPosition }: { initialRo
 
   return (
     <AuthCard title="Create your profile" intro="Free for players and coaches.">
+      {google && (
+        <GoogleButton
+          callbackUrl={`/auth/welcome?${new URLSearchParams({ role: role.toLowerCase(), position: initialPosition })}`}
+        />
+      )}
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
-        <fieldset>
-          <legend className="field-label">I am a</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {(['PLAYER', 'COACH'] as const).map((value) => (
-              <label key={value} className="cursor-pointer">
-                <input
-                  type="radio"
-                  name="role"
-                  value={value}
-                  checked={role === value}
-                  onChange={() => setRole(value)}
-                  className="peer sr-only"
-                />
-                <span className="block rounded-lg border border-[#8D9BB8] px-4 py-2.5 text-center font-semibold peer-checked:border-socal-blue peer-checked:bg-socal-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-socal-blue">
-                  {value === 'PLAYER' ? 'Player' : 'Coach'}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        {role === 'PLAYER' && (
-          <SelectField
-            label="Position"
-            name="position"
-            options={POSITION_NAMES}
-            placeholder="Choose later"
-            defaultValue={initialPosition}
-          />
-        )}
-        <SelectField
-          label="Region"
-          name="region"
-          options={REGION_NAMES}
-          placeholder="Choose later"
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
-          hint={cities && `Includes ${cities.join(', ')}`}
-        />
+        <RolePicker initialRole={initialRole} initialPosition={initialPosition} onRole={setRole} />
         <TextField label="Email" name="email" type="email" autoComplete="email" required />
         <PasswordField
           label="Password"
@@ -86,6 +59,11 @@ export default function SignUpForm({ initialRole, initialPosition }: { initialRo
         <button type="submit" disabled={busy} className="btn-primary w-full">
           {busy ? 'Creating your profile' : 'Create profile'}
         </button>
+        <p className="text-center text-socal-slate">
+          <Link href="/privacy" className="link">
+            What we collect and who can see it
+          </Link>
+        </p>
         <p className="text-center text-socal-slate">
           Already have an account?{' '}
           <Link href="/auth/signin" className="link">

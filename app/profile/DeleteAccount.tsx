@@ -29,7 +29,7 @@ export default function DeleteAccount() {
     <section className="border-t border-socal-line pt-8">
       <h2 className="font-sans text-lg font-semibold">Delete account</h2>
       <p className="mt-1 max-w-[60ch] text-socal-slate">
-        Permanently removes your profile, posts and messages. To take a break instead, edit your profile and hide it from
+        Permanently removes your profile, posts, games and messages. To take a break instead, edit your profile and hide it from
         the directory.
       </p>
       {open ? (

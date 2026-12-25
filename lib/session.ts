@@ -10,6 +10,8 @@ export const getSession = cache(() => getServerSession(authOptions));
 export async function requireUser(returnTo: string) {
   const session = await getSession();
   if (!session?.user) redirect(`/auth/signin?next=${encodeURIComponent(returnTo)}`);
+  // Came in with Google and hasn't said player or coach yet.
+  if (session.user.role === 'VISITOR') redirect(`/auth/welcome?next=${encodeURIComponent(returnTo)}`);
   return session.user;
 }
 

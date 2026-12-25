@@ -62,6 +62,10 @@ A web platform that connects Southern California club players and coaches. Playe
    NEXTAUTH_URL="http://localhost:3000"
    NEXTAUTH_SECRET="your-secret-key-here"
    
+   # Google sign-in (optional - the button stays hidden without both)
+   GOOGLE_CLIENT_ID=""
+   GOOGLE_CLIENT_SECRET=""
+   
    # Email (for verification)
    EMAIL_SERVER_HOST="smtp.example.com"
    EMAIL_SERVER_PORT=587
@@ -87,6 +91,9 @@ A web platform that connects Southern California club players and coaches. Playe
    npx prisma generate
    npx prisma db push
    ```
+
+   `npm run build` also runs `prisma/additions.sql`, which adds the pickup and scrimmage tables to a live
+   database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
 
 5. **Run the development server**
    ```bash
