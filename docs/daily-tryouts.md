@@ -83,6 +83,8 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | LA Breakers FC (ignore its April and February dates, they are last year's) | Los Angeles | https://labreakersfc.com/club/tryouts |
 | SoCal Elite FC (every branch) | LA, OC, IE | https://socalelitefc.com/tryouts/ |
 | SoCal Reds FC Gateway Cities (no dates yet) | Los Angeles | https://www.socalredsfc.com/gateway-cities-tryouts |
+| Beach FC (March and April dates still to come) | Los Angeles | https://www.beachfutbolclub.com/tryouts |
+| LA City United (27/28 days still to come) | Los Angeles | https://recreation.parks.lacity.gov/lacityunited/tryout |
 | CDA Slammers FC | Orange County | https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/ |
 | CFA Orange County | Orange County | https://www.cfaorangecounty.com/tryouts/ |
 | Strikers FC Irvine | Orange County | https://www.strikersfc.com/ |
@@ -106,6 +108,8 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | City SC Carlsbad (girls dates still to come) | San Diego | https://ourcitysc.com/join/ |
 | City SC Chula Vista | San Diego | https://cityscchulavista.com/join/ |
 | Vaqueros FC | San Diego | https://www.vaquerosfc.org/tryouts |
+| FC Balboa (its 2026 dates higher up the page are last season's) | San Diego | https://www.fcbalboa.org/tryouts |
+| Rebels Soccer Club, Chula Vista (March and April dates still to come) | San Diego | https://www.rebelssoccerclub.com/tryouts |
 | Villa FC, Fallbrook (March and April dates still to come) | San Diego | https://www.fysl.org/tryouts |
 | Eli7e FC (page gives no year) | San Diego | https://eli7efc.com/tryouts/ |
 | Ventura County Fusion | Ventura | https://www.vcfusion.com/team-3 |
