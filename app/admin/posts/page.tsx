@@ -1,18 +1,17 @@
-import type { Metadata } from 'next';
 import AdminPage from '@/components/admin/AdminPage';
 import { Choices, Pages, PostedRows, readList } from '@/components/admin/parts';
-import { requireAdmin } from '@/lib/admin';
+import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { KIND_NAMES, KINDS, listPosted, pick } from '@/lib/admin-data';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = { title: 'Posts', robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export const generateMetadata = adminMetadata('Posts');
 
 const PER_PAGE = 25;
 
 /** Everything members posted. Tryouts and tournaments we found ourselves aren't here. */
 export default async function PostsPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
-  await requireAdmin('/admin/posts');
+  await requireAdmin();
   const kind = pick(KIND_NAMES, searchParams.show);
   const { page } = readList(searchParams);
   const all = await listPosted();

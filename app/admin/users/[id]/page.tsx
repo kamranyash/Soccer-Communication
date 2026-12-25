@@ -1,9 +1,8 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdminPage from '@/components/admin/AdminPage';
 import { daysAgo, lastHere, Panel, PostedRows, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
-import { requireAdmin } from '@/lib/admin';
+import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { getMember, KINDS, postCount } from '@/lib/admin-data';
 import { formatStamp } from '@/lib/format';
 import { siteName } from '@/lib/links';
@@ -12,11 +11,11 @@ import { parseRecord, score } from '@/lib/record';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = { title: 'User', robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export const generateMetadata = adminMetadata('User');
 
 /** Everything one person gave us and did here, apart from what their messages say. */
 export default async function UserPage({ params }: { params: { id: string } }) {
-  await requireAdmin(`/admin/users/${params.id}`);
+  await requireAdmin();
   const member = await getMember(params.id);
   if (!member) notFound();
   const { user, posted, joined } = member;

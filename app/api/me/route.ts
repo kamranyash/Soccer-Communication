@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/admin';
 import { Refusal, respond } from '@/lib/api';
 import { prisma } from '@/lib/db';
 import { initials } from '@/lib/format';
@@ -17,7 +18,7 @@ export const GET = () =>
   respond(async () => {
     const id = (await getSession())?.user?.id;
     if (!id) throw new Refusal(401, 'Sign in first.');
-    const [user, places] = await Promise.all([
+    const [user, places, admin] = await Promise.all([
       prisma.user.findUnique({ where: { id }, select: { playerProfile: face, coachProfile: face } }),
       prisma.conversationParticipant.findMany({
         where: { userId: id, isBlocked: false },
@@ -30,6 +31,7 @@ export const GET = () =>
           },
         },
       }),
+      isAdmin(),
       saveVisit(id),
     ]);
     const profile = user?.coachProfile ?? user?.playerProfile;
@@ -37,5 +39,5 @@ export const GET = () =>
     const unread = places.filter(({ lastReadAt, conversation: { messages: [last] } }) =>
       last && last.senderUserId !== id && (!lastReadAt || last.createdAt > lastReadAt)
     ).length;
-    return { unread, photoUrl: profile?.photoUrl ?? null, initials: initials(profile) };
+    return { unread, photoUrl: profile?.photoUrl ?? null, initials: initials(profile), ...(admin && { admin }) };
   });

@@ -1,21 +1,20 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import AdminPage from '@/components/admin/AdminPage';
 import DayChart, { plural } from '@/components/admin/DayChart';
 import { daysAgo, inSentence, Panel, SEEN_SINCE, StatCard, userName, UserRows } from '@/components/admin/parts';
-import { requireAdmin } from '@/lib/admin';
+import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { countActive, countDays, countGroups, countListed, KINDS, listPosted, newestUsers } from '@/lib/admin-data';
 import { formatFullDay } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = { title: 'Admin', robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export const generateMetadata = adminMetadata('Admin');
 
 const DAYS = 30;
 
 /** Everything at a glance. Only the owner can open it. */
 export default async function OverviewPage() {
-  await requireAdmin('/admin');
+  await requireAdmin();
   const [groups, days, active, listed, newest, posted] = await Promise.all([
     countGroups(),
     countDays(DAYS),

@@ -1,19 +1,18 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import AdminPage from '@/components/admin/AdminPage';
 import { Choices, Pages, readList, UserRows } from '@/components/admin/parts';
 import SortSelect from '@/components/admin/SortSelect';
-import { requireAdmin } from '@/lib/admin';
+import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { countGroups, GROUP_NAMES, GROUPS, listUsers, pick, SORT_NAMES, SORTS, USERS_PER_PAGE } from '@/lib/admin-data';
 
 export const dynamic = 'force-dynamic';
 
 // Searches can hold someone's address, so the page's own address stays here.
-export const metadata: Metadata = { title: 'Users', robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export const generateMetadata = adminMetadata('Users');
 
 /** Everyone with an account. */
 export default async function UsersPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
-  await requireAdmin('/admin/users');
+  await requireAdmin();
   const { search, page } = readList(searchParams);
   const now = { show: pick(GROUP_NAMES, searchParams.show), sort: pick(SORT_NAMES, searchParams.sort), search, page };
   const [counts, { items, total }] = await Promise.all([

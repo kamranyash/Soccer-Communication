@@ -13,6 +13,7 @@ const SCRIMMAGES = { href: '/scrimmages', label: 'Scrimmages' };
 const PICKUP = { href: '/pickup', label: 'Pickup' };
 const PLAYERS = { href: '/players', label: 'Players' };
 const COACHES = { href: '/coaches', label: 'Coaches' };
+const ADMIN = { href: '/admin', label: 'Admin' };
 
 /** Coaches look for players and players look for coaches, so each only gets the other. */
 function linksFor(role?: string) {
@@ -30,14 +31,14 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  const links = linksFor(me?.role);
+  const links = [...linksFor(me?.role), ...(me?.admin ? [ADMIN] : [])];
   const menu = waiting ? 'visitor' : undefined;
 
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) || (href === '/posts' && pathname.startsWith('/tryouts/'));
 
   const renderLink = (link: { href: string; label: string }, className: string) => (
-    <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} className={className}>
+    <Link key={link.href} href={link.href} prefetch={link === ADMIN ? false : undefined} aria-current={isCurrent(link.href) ? 'page' : undefined} className={className}>
       {link.label}
     </Link>
   );

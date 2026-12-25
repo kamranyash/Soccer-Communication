@@ -6,7 +6,8 @@ import useSWR from 'swr';
 
 export const ME_URL = '/api/me';
 
-type Face = { photoUrl: string | null; initials: string };
+/** `admin` only decides whether the menu has the link. The pages behind it ask the database. */
+type Face = { photoUrl: string | null; initials: string; admin?: boolean };
 type Me = Partial<Face> & { role: string };
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -53,13 +54,13 @@ export default function useMe() {
   useIsomorphicLayoutEffect(() => setLast(remembered()), []);
 
   const role = session?.user.role;
-  const { photoUrl, initials } = account ?? {};
+  const { photoUrl, initials, admin } = account ?? {};
   useEffect(() => {
     if (status === 'loading') return;
-    const me = role ? { ...remembered(), role, ...(initials !== undefined && { photoUrl, initials }) } : null;
+    const me = role ? { ...remembered(), role, ...(initials !== undefined && { photoUrl, initials, admin }) } : null;
     remember(me);
     setLast(me);
-  }, [status, role, photoUrl, initials]);
+  }, [status, role, photoUrl, initials, admin]);
 
   const me = status === 'loading' ? last : role ? { ...last, role } : null;
   return { me, waiting: last === undefined, unread: account?.unread ?? 0 };

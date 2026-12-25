@@ -1,7 +1,8 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import type { Metadata } from 'next';
 import { cache } from 'react';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { prisma } from './db';
 import { getSession } from './session';
 
@@ -32,9 +33,14 @@ export const isAdmin = cache(async () => {
   return !!(await prisma.admin.findFirst({ where: { userId: id, user: { emailVerified: { not: null } } }, select: { userId: true } }));
 });
 
-/** Every admin page starts with this. Anyone else signed in gets "page not found". */
-export async function requireAdmin(returnTo: string) {
-  if (await isAdmin()) return;
-  if (!(await getSession())?.user) redirect(`/auth/signin?next=${encodeURIComponent(returnTo)}`);
-  notFound();
+/** Every admin page starts with this. Everyone else gets "page not found", signed in or not. */
+export async function requireAdmin() {
+  if (!(await isAdmin())) notFound();
 }
+
+/** The tab's title, which would give the page away to anyone who only gets "page not found". */
+export const adminMetadata = (title: string) => async (): Promise<Metadata> => ({
+  title: (await isAdmin()) ? title : 'Page not found',
+  robots: { index: false, follow: false },
+  referrer: 'no-referrer',
+});
