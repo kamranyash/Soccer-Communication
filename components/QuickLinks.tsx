@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
 
 /** The page on this site that a link under the pointer opens, unless it's the one already showing. */
 function pageUnder(event: Event) {
@@ -35,7 +34,7 @@ export default function QuickLinks() {
     const load = (page: string) => {
       if (Date.now() - (asked.current.get(page) ?? 0) < 25_000) return;
       asked.current.set(page, Date.now());
-      router.prefetch(page, { kind: PrefetchKind.FULL });
+      router.prefetch(page, { kind: 'full' });
     };
     const over = (event: PointerEvent) => {
       clearTimeout(resting);

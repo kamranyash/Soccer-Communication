@@ -15,15 +15,19 @@ export default function Photo({
   described?: boolean;
 }) {
   const { alt, widths } = PHOTOS[id];
+  // React has browsers fetch a plain picture early, even one on a page that a link here only points to.
+  // It leaves those inside <picture> alone.
   return (
-    <img
-      src={photoSrc(id, widths[0])}
-      srcSet={widths.map((w) => `${photoSrc(id, w)} ${w}w`).join(', ')}
-      sizes={sizes}
-      alt={described ? alt : ''}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      className={`h-full w-full object-cover ${className}`}
-    />
+    <picture className="contents">
+      <img
+        src={photoSrc(id, widths[0])}
+        srcSet={widths.map((w) => `${photoSrc(id, w)} ${w}w`).join(', ')}
+        sizes={sizes}
+        alt={described ? alt : ''}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        className={`h-full w-full object-cover ${className}`}
+      />
+    </picture>
   );
 }

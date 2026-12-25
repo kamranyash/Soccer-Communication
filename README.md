@@ -30,7 +30,7 @@ A web platform that connects Southern California club players and coaches. Playe
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14 (App Router), React, TypeScript, Tailwind CSS
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS
 - **Backend**: Next.js API Routes
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: NextAuth.js (Auth.js)
@@ -40,7 +40,7 @@ A web platform that connects Southern California club players and coaches. Playe
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm/yarn
+- Node.js 20.9+ and npm/yarn
 - PostgreSQL database
 - (Optional) AWS S3 for media uploads
 - (Optional) Email service (Resend, SendGrid) for verification emails

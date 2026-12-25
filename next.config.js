@@ -13,9 +13,6 @@ const LISTS = {
 const SIGNED_IN = ['__Secure-next-auth.session-token', 'next-auth.session-token'];
 
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },

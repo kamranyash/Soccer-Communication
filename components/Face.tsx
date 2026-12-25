@@ -20,7 +20,9 @@ export default function Face({
   className?: string;
 }) {
   const round = `block shrink-0 overflow-hidden rounded-full ${className}`;
-  if (photoUrl) return <img src={thumb(photoUrl, 176)} alt="" width={176} height={176} className={`${round} bg-socal-mist object-cover`} />;
+  // Low, or browsers fetch the faces on every page that a link here points to. See Photo.
+  if (photoUrl)
+    return <img src={thumb(photoUrl, 176)} alt="" width={176} height={176} fetchPriority="low" className={`${round} bg-socal-mist object-cover`} />;
   return isCoach ? (
     <span className={`${round} bg-socal-night`}>
       <Crest name={name || ''} region={region} className="mx-auto mt-[17%] w-[68%]" />
