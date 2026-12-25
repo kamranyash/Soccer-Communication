@@ -10,10 +10,11 @@ export const generateMetadata = adminMetadata('Posts');
 const PER_PAGE = 25;
 
 /** Everything members posted. Tryouts and tournaments we found ourselves aren't here. */
-export default async function PostsPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
+export default async function PostsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const asked = await searchParams;
   await requireAdmin();
-  const kind = pick(KIND_NAMES, searchParams.show);
-  const { page } = readList(searchParams);
+  const kind = pick(KIND_NAMES, asked.show);
+  const { page } = readList(asked);
   const all = await listPosted();
   const ofKind = (k: typeof kind) => (k === 'all' ? all : all.filter((p) => p.kind === k));
   const items = ofKind(kind);

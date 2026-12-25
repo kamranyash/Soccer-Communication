@@ -17,8 +17,8 @@ export const MAX_CHILDREN = 10;
 const OPEN = 'child';
 
 /** Remembers which child the parent has open. It only chooses between their own. */
-export const openNext = (id: string) =>
-  cookies().set(OPEN, id, {
+export const openNext = async (id: string) =>
+  (await cookies()).set(OPEN, id, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
@@ -50,8 +50,8 @@ export async function openChild(user: Session['user']) {
   }));
   // A page says which child it shows, because another tab may have moved on to a different one.
   // If that child is gone, nobody is open: saving to a brother or sister would be worse than an error.
-  const shown = headers().get('x-child');
-  const chosen = shown ?? cookies().get(OPEN)?.value;
+  const shown = (await headers()).get('x-child');
+  const chosen = shown ?? (await cookies()).get(OPEN)?.value;
   const child = user.children.find((c) => c.id === chosen) ?? (shown ? undefined : user.children[0]);
   if (!child) return;
   user.id = child.id;

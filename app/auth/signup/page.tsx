@@ -17,14 +17,15 @@ export const metadata: Metadata = {
   openGraph: openGraph({ title, description, url: '/auth/signup' }),
 };
 
-type Props = { searchParams: { role?: string; position?: string } };
+type Props = { searchParams: Promise<{ role?: string; position?: string }> };
 
 export default async function SignUpPage({ searchParams }: Props) {
+  const asked = await searchParams;
   if (await getSession()) redirect('/home');
-  const position = POSITION_NAMES.find((p) => p === searchParams.position) ?? '';
+  const position = POSITION_NAMES.find((p) => p === asked.position) ?? '';
   return (
     <SignUpForm
-      initialRole={roleFrom(searchParams.role)}
+      initialRole={roleFrom(asked.role)}
       initialPosition={position}
     />
   );

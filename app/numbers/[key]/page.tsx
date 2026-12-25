@@ -15,13 +15,14 @@ export const metadata: Metadata = {
   referrer: 'no-referrer',
 };
 
-type Props = { params: { key: string }; searchParams: { days?: string } };
+type Props = { params: Promise<{ key: string }>; searchParams: Promise<{ days?: string }> };
 
 /** The owner's private link: visitor numbers for whoever has it, and the way into /admin for the owner. */
 export default async function NumbersPage({ params, searchParams }: Props) {
-  if (!isKey(params.key)) notFound();
-  if (await unlockAdmin(params.key)) redirect('/admin');
-  const path = `/numbers/${params.key}`;
+  const { key } = await params;
+  if (!isKey(key)) notFound();
+  if (await unlockAdmin(key)) redirect('/admin');
+  const path = `/numbers/${key}`;
 
   return (
     <div className="page pb-16 pt-9 sm:pt-14">
@@ -32,7 +33,7 @@ export default async function NumbersPage({ params, searchParams }: Props) {
           Sign in
         </Link>
       </p>
-      <VisitorNumbers path={path} days={searchParams.days} title={<h1 className="text-title">Visitors</h1>} />
+      <VisitorNumbers path={path} days={(await searchParams).days} title={<h1 className="text-title">Visitors</h1>} />
     </div>
   );
 }

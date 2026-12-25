@@ -18,6 +18,6 @@ export const POST = (req: NextRequest) =>
       }
       return tx.user.create({ data: { ...newChild(child, emailVerified), parentId: accountId }, select: { id: true } });
     });
-    openNext(id);
+    await openNext(id);
     return { id };
   });

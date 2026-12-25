@@ -6,7 +6,7 @@ import { formatDayTime } from '@/lib/format';
 import { pickupTimes } from '@/lib/pickup-times';
 import { pickupSchema } from '@/lib/schemas';
 
-type Context = { params: { id: string } };
+type Context = { params: Promise<{ id: string }> };
 
 /** A game its host can still change, with the players who are in. */
 async function ownGame(id: string) {
@@ -26,7 +26,7 @@ async function tell(from: string, going: { userId: string }[], body: string) {
 
 export const PUT = (req: NextRequest, { params }: Context) =>
   respond(async () => {
-    const { user, game } = await ownGame(params.id);
+    const { user, game } = await ownGame((await params).id);
     const { when, startsAt, minutes, ...fields } = await readBody(req, pickupSchema);
     const times = pickupTimes({ when, startsAt, minutes }, game.startsAt);
     await prisma.pickupGame.update({ where: { id: game.id }, data: { ...fields, ...times } });
@@ -45,7 +45,7 @@ export const PUT = (req: NextRequest, { params }: Context) =>
 /** Cancels. The game stays up, marked cancelled, until it would have ended. */
 export const DELETE = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
-    const { user, game } = await ownGame(params.id);
+    const { user, game } = await ownGame((await params).id);
     const { count } = await prisma.pickupGame.updateMany({
       where: { id: game.id, cancelledAt: null },
       data: { cancelledAt: new Date() },

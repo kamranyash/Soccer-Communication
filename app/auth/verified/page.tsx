@@ -4,8 +4,8 @@ import AuthCard from '@/components/AuthCard';
 
 export const metadata: Metadata = { title: 'Email verification', robots: { index: false } };
 
-export default function VerifiedPage({ searchParams }: { searchParams: { status?: string } }) {
-  if (searchParams.status === 'expired') {
+export default async function VerifiedPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  if ((await searchParams).status === 'expired') {
     return (
       <AuthCard
         title="This link no longer works"

@@ -10,11 +10,12 @@ import Thread from './Thread';
 
 export const metadata: Metadata = { title: 'Conversation', robots: { index: false } };
 
-export default async function ConversationPage({ params }: { params: { conversationId: string } }) {
-  const user = await requireUser(`/profile/messages/${params.conversationId}`);
+export default async function ConversationPage({ params }: { params: Promise<{ conversationId: string }> }) {
+  const { conversationId } = await params;
+  const user = await requireUser(`/profile/messages/${conversationId}`);
   // A parent can open any of their children's conversations, whichever child they have open.
   const mine = ownIds(user);
-  const conversation = await getConversation(params.conversationId, mine);
+  const conversation = await getConversation(conversationId, mine);
   if (!conversation) notFound();
 
   const me = conversation.participants.find((p) => mine.includes(p.userId))!.userId;

@@ -23,10 +23,12 @@ const nextConfig = {
   experimental: {
     // How long a page fetched ahead of a click can still be used, in seconds.
     staleTimes: { dynamic: 30, static: 60 },
-    // Share images read these from disk, which the bundler can't see.
-    outputFileTracingIncludes: {
-      '/**/opengraph-image': ['./assets/fonts/**', './public/photos/share-*.jpg', './public/wordmark.svg'],
-    },
+    // Each page made at the same time opens its own database connections, and 8 at once ran out of them.
+    staticGenerationMaxConcurrency: 1,
+  },
+  // Share images read these from disk, which the bundler can't see.
+  outputFileTracingIncludes: {
+    '/**/opengraph-image': ['./assets/fonts/**', './public/photos/share-*.jpg', './public/wordmark.svg'],
   },
   async rewrites() {
     return {

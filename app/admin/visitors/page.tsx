@@ -6,11 +6,11 @@ export const dynamic = 'force-dynamic';
 
 export const generateMetadata = adminMetadata('Visitors');
 
-export default async function VisitorsPage({ searchParams }: { searchParams: { days?: string } }) {
+export default async function VisitorsPage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   await requireAdmin();
   return (
     <AdminPage tab="/admin/visitors">
-      <VisitorNumbers path="/admin/visitors" days={searchParams.days} title={<h2 className="text-heading">Visitors</h2>} />
+      <VisitorNumbers path="/admin/visitors" days={(await searchParams).days} title={<h2 className="text-heading">Visitors</h2>} />
     </AdminPage>
   );
 }

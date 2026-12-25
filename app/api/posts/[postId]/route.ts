@@ -5,7 +5,7 @@ import { prisma } from '@/lib/db';
 import { parsePacific } from '@/lib/format';
 import { postSchema } from '@/lib/schemas';
 
-type Context = { params: { postId: string } };
+type Context = { params: Promise<{ postId: string }> };
 
 const notYours = () =>
   NextResponse.json({ error: 'This post no longer exists or belongs to another coach.' }, { status: 404 });
@@ -29,7 +29,7 @@ export async function PUT(req: NextRequest, { params }: Context) {
 
     const { date, ...fields } = parsed.data;
     const { count } = await prisma.post.updateMany({
-      where: { id: params.postId, coachUserId },
+      where: { id: (await params).postId, coachUserId },
       data: { ...fields, date: parsePacific(date) },
     });
 
@@ -47,7 +47,7 @@ export async function DELETE(_req: NextRequest, { params }: Context) {
       return NextResponse.json({ error: 'Sign in as a coach to delete posts.' }, { status: 401 });
     }
 
-    const { count } = await prisma.post.deleteMany({ where: { id: params.postId, coachUserId } });
+    const { count } = await prisma.post.deleteMany({ where: { id: (await params).postId, coachUserId } });
 
     return count ? NextResponse.json({ ok: true }) : notYours();
   } catch (error) {

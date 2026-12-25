@@ -19,7 +19,7 @@ import { getSession, isMember } from '@/lib/session';
 import { SITE_URL } from '@/lib/site';
 import { breadcrumbs } from '@/lib/structured-data';
 
-type Props = { params: { userId: string } };
+type Props = { params: Promise<{ userId: string }> };
 
 async function load(userId: string) {
   const session = await getSession();
@@ -30,7 +30,7 @@ async function load(userId: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { coach } = await load(params.userId);
+  const { coach } = await load((await params).userId);
   const name = fullName(coach, 'Coach');
   const title = fitTitle(
     joinParts(name, coach.club && `${coach.club} Soccer Coach`.replace(/soccer soccer/i, 'Soccer')).join(', '),
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CoachPage({ params }: Props) {
-  const { coach, member, user } = await load(params.userId);
+  const { coach, member, user } = await load((await params).userId);
   const name = fullName(coach, 'Coach');
   const region = regionByName(coach.region);
   const url = `${SITE_URL}/coaches/${coach.userId}`;

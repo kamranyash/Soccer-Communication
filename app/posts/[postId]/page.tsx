@@ -20,7 +20,7 @@ import { getPost } from '@/lib/queries';
 import { getSession } from '@/lib/session';
 import { breadcrumbs, tryoutEvent } from '@/lib/structured-data';
 
-type Props = { params: { postId: string } };
+type Props = { params: Promise<{ postId: string }> };
 
 async function load(postId: string) {
   const session = await getSession();
@@ -30,7 +30,7 @@ async function load(postId: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { post } = await load(params.postId);
+  const { post } = await load((await params).postId);
   const where = post.region ?? 'Southern California';
   const title = fitTitle(
     joinParts(post.title, post.coach.club, where).join(', '),
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { post, user, isOwner } = await load(params.postId);
+  const { post, user, isOwner } = await load((await params).postId);
   const region = regionByName(post.region);
   const past = isPast(post.date);
   const crumbs = [

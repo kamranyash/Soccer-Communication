@@ -32,7 +32,7 @@ export default function FilterBar({
 }) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [pending, startTransition] = useTransition();
   const filtering = useRef(false);
   filtering.current = pending;

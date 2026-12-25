@@ -8,11 +8,12 @@ import WelcomeForm from './WelcomeForm';
 
 export const metadata: Metadata = { title: 'Finish signing up', robots: { index: false } };
 
-type Props = { searchParams: { next?: string; role?: string; position?: string } };
+type Props = { searchParams: Promise<{ next?: string; role?: string; position?: string }> };
 
 /** Everyone lands here after Google. Only people without a role yet see the form. */
 export default async function WelcomePage({ searchParams }: Props) {
-  const next = safePath(typeof searchParams.next === 'string' ? searchParams.next : null, '/home');
+  const asked = await searchParams;
+  const next = safePath(typeof asked.next === 'string' ? asked.next : null, '/home');
   const session = await getSession();
   if (!session?.user) redirect('/auth/signin');
   // The owner can look after the site without being a player, parent or coach on it.
@@ -25,8 +26,8 @@ export default async function WelcomePage({ searchParams }: Props) {
       next={next}
       firstName={firstName}
       lastName={rest.join(' ')}
-      initialRole={roleFrom(searchParams.role)}
-      initialPosition={POSITION_NAMES.find((p) => p === searchParams.position) ?? ''}
+      initialRole={roleFrom(asked.role)}
+      initialPosition={POSITION_NAMES.find((p) => p === asked.position) ?? ''}
     />
   );
 }

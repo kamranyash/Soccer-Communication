@@ -7,10 +7,11 @@ import { isMember, requireUser } from '@/lib/session';
 
 export const metadata: Metadata = { title: 'Edit tournament', robots: { index: false } };
 
-export default async function EditTournamentPage({ params }: { params: { id: string } }) {
-  const user = await requireUser(`/tournaments/${params.id}/edit`);
+export default async function EditTournamentPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const user = await requireUser(`/tournaments/${id}/edit`);
   const tournament = await prisma.tournament.findFirst({
-    where: { id: params.id, coachId: user.id },
+    where: { id, coachId: user.id },
     select: {
       id: true, name: true, starts: true, ends: true, youngest: true, oldest: true, gender: true,
       region: true, place: true, fee: true, deadline: true, url: true, note: true,

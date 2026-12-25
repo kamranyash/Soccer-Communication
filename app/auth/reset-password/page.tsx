@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   referrer: 'no-referrer',
 };
 
-export default function ResetPasswordPage({ searchParams }: { searchParams: { token?: string } }) {
-  if (typeof searchParams.token !== 'string' || !searchParams.token) {
+export default async function ResetPasswordPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+  const asked = await searchParams;
+  if (typeof asked.token !== 'string' || !asked.token) {
     return (
       <AuthCard title="This link is incomplete" intro="Open the link from your email again, or request a new one.">
         <Link href="/auth/forgot-password" className="btn-primary w-full">
@@ -20,5 +21,5 @@ export default function ResetPasswordPage({ searchParams }: { searchParams: { to
       </AuthCard>
     );
   }
-  return <ResetPasswordForm token={searchParams.token} />;
+  return <ResetPasswordForm token={asked.token} />;
 }

@@ -7,8 +7,8 @@ export const size = ogSize;
 export const contentType = 'image/jpeg';
 export const alt = 'Details of a club soccer tryout on SoCal Open Roster';
 
-export default function Image({ params }: { params: { id: string } }) {
-  const listing = getListing(params.id);
+export default async function Image({ params }: { params: Promise<{ id: string }> }) {
+  const listing = getListing((await params).id);
   if (!listing) return new Response('Not found', { status: 404 });
   const next = nextSession(listing);
   const date = sessionDate(next);

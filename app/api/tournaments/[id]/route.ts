@@ -4,12 +4,13 @@ import { prisma } from '@/lib/db';
 import { tournamentSchema } from '@/lib/schemas';
 import { today } from '@/lib/tournament-dates';
 
-type Context = { params: { id: string } };
+type Context = { params: Promise<{ id: string }> };
 
 const notYours = () => new Refusal(404, 'This tournament was deleted or belongs to someone else.');
 
-export const PUT = (req: NextRequest, { params: { id } }: Context) =>
+export const PUT = (req: NextRequest, { params }: Context) =>
   respond(async () => {
+    const { id } = await params;
     const user = await requireMember(true);
     const data = await readBody(req, tournamentSchema);
     if (data.ends < today()) throw new Refusal(400, 'Those days have already passed.');
@@ -18,8 +19,9 @@ export const PUT = (req: NextRequest, { params: { id } }: Context) =>
     return { id };
   });
 
-export const DELETE = (_req: NextRequest, { params: { id } }: Context) =>
+export const DELETE = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
+    const { id } = await params;
     const user = await requireMember(true);
     const { count } = await prisma.tournament.deleteMany({ where: { id, coachId: user.id } });
     if (!count) throw notYours();

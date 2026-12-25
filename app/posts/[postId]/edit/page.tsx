@@ -8,9 +8,10 @@ import { requireUser } from '@/lib/session';
 
 export const metadata: Metadata = { title: 'Edit post', robots: { index: false } };
 
-export default async function EditPostPage({ params }: { params: { postId: string } }) {
-  const user = await requireUser(`/posts/${params.postId}/edit`);
-  const post = await getPost(params.postId, user.id);
+export default async function EditPostPage({ params }: { params: Promise<{ postId: string }> }) {
+  const { postId } = await params;
+  const user = await requireUser(`/posts/${postId}/edit`);
+  const post = await getPost(postId, user.id);
   if (!post || post.coachUserId !== user.id) notFound();
 
   const { id, type, title, description, location, region, needs, status } = post;

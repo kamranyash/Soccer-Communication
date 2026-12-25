@@ -23,7 +23,7 @@ import { breadcrumbs, tournamentEvent } from '@/lib/structured-data';
 import { dayOf, daysLabel, today, whoFor } from '@/lib/tournament-dates';
 import { getTournament, listTournaments, whoIsGoing } from '@/lib/tournaments';
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 const load = cache(async (id: string) => {
   const session = await getSession();
@@ -33,7 +33,7 @@ const load = cache(async (id: string) => {
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { tournament: t } = await load(params.id);
+  const { tournament: t } = await load((await params).id);
   const name = `${t.name} ${t.starts.slice(0, 4)}`;
   const title = fitTitle(`${name}, ${t.region}`, name);
   const description = excerpt(
@@ -67,7 +67,7 @@ function Person({ href, face, name, line }: { href: string; face: React.ReactNod
 }
 
 export default async function TournamentPage({ params }: Props) {
-  const { tournament: t, session } = await load(params.id);
+  const { tournament: t, session } = await load((await params).id);
   const [{ ids, teams, players }, local] = await Promise.all([whoIsGoing(t.id), listTournaments({ region: t.region })]);
   // The three closest in time, so a team that can't make this one sees what else fits.
   const apart = (day: string) => Math.abs(dayOf(day).getTime() - dayOf(t.starts).getTime());

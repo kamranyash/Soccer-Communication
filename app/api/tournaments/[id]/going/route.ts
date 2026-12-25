@@ -4,11 +4,12 @@ import { prisma } from '@/lib/db';
 import { listed } from '@/lib/queries';
 import { tournamentExists } from '@/lib/tournaments';
 
-type Context = { params: { id: string } };
+type Context = { params: Promise<{ id: string }> };
 
 /** A coach's team is going, or a player can guest there. */
-export const POST = (_req: NextRequest, { params: { id: tournamentId } }: Context) =>
+export const POST = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
+    const { id: tournamentId } = await params;
     const { id: userId, role, children } = await requireMember();
     if (!(await tournamentExists(tournamentId))) throw new Refusal(404, 'This tournament is over or was taken down.');
     const where = { ...listed, userId };
@@ -28,8 +29,9 @@ export const POST = (_req: NextRequest, { params: { id: tournamentId } }: Contex
     });
   });
 
-export const DELETE = (_req: NextRequest, { params: { id: tournamentId } }: Context) =>
+export const DELETE = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
+    const { id: tournamentId } = await params;
     const { id: userId } = await requireMember();
     await prisma.tournamentEntry.deleteMany({ where: { tournamentId, userId } });
   });

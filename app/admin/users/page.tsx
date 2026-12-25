@@ -12,10 +12,11 @@ export const dynamic = 'force-dynamic';
 export const generateMetadata = adminMetadata('Users');
 
 /** Everyone with an account. */
-export default async function UsersPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
+export default async function UsersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const asked = await searchParams;
   await requireAdmin();
-  const { search, page } = readList(searchParams);
-  const now = { show: pick(GROUP_NAMES, searchParams.show), sort: pick(SORT_NAMES, searchParams.sort), search, page };
+  const { search, page } = readList(asked);
+  const now = { show: pick(GROUP_NAMES, asked.show), sort: pick(SORT_NAMES, asked.sort), search, page };
   const [counts, { items, total }] = await Promise.all([
     countGroups(),
     listUsers({ group: now.show, sort: now.sort, search, page }),
@@ -33,7 +34,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Record
 
   return (
     <AdminPage tab="/admin/users">
-      {searchParams.deleted === '1' && (
+      {asked.deleted === '1' && (
         <div className="mb-4">
           <Notice tone="success">Account deleted.</Notice>
         </div>

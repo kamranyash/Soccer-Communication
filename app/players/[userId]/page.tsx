@@ -20,8 +20,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, noarchive: true, noimageindex: true },
 };
 
-export default async function PlayerPage({ params }: { params: { userId: string } }) {
-  const user = await requireUser(`/players/${params.userId}`);
+export default async function PlayerPage({ params }: { params: Promise<{ userId: string }> }) {
+  const { userId } = await params;
+  const user = await requireUser(`/players/${userId}`);
   if (!isMember(await getSession())) {
     return (
       <div className="page max-w-2xl py-16">
@@ -31,7 +32,7 @@ export default async function PlayerPage({ params }: { params: { userId: string 
     );
   }
 
-  const player = await getPlayerForMember(params.userId);
+  const player = await getPlayerForMember(userId);
   if (!player) notFound();
   const name = fullName(player, 'Player');
 

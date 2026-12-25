@@ -9,9 +9,10 @@ import { requireUser } from '@/lib/session';
 
 export const metadata: Metadata = { title: 'Edit pickup game', robots: { index: false } };
 
-export default async function EditPickupPage({ params }: { params: { id: string } }) {
-  const user = await requireUser(`/pickup/${params.id}/edit`);
-  const game = await getGame(params.id);
+export default async function EditPickupPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const user = await requireUser(`/pickup/${id}/edit`);
+  const game = await getGame(id);
   if (!game || game.hostId !== user.id || !user.emailVerified || game.cancelledAt || game.endsAt <= new Date()) notFound();
   const more = (await getGameForMember(game.id))!;
   const minutes = String(Math.round((game.endsAt.getTime() - game.startsAt.getTime()) / 60_000));

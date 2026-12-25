@@ -22,7 +22,7 @@ import { getOwnCoach, type CoachCard } from '@/lib/queries';
 import { latestRecord } from '@/lib/record';
 import { getSession, isMember } from '@/lib/session';
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 async function load(id: string) {
   const session = await getSession();
@@ -34,7 +34,7 @@ async function load(id: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { scrimmage } = await load(params.id);
+  const { scrimmage } = await load((await params).id);
   if (!scrimmage) return { title: 'Scrimmages are for coaches', robots: { index: false, follow: true } };
   const title = `${scrimmageTitle(scrimmage)} scrimmage`;
   const description = joinParts(
@@ -74,8 +74,9 @@ const value = 'mt-0.5 text-lg font-semibold leading-snug [overflow-wrap:anywhere
 const red = 'btn w-full border border-socal-line text-socal-red hover:border-socal-red';
 
 export default async function ScrimmagePage({ params }: Props) {
-  const { scrimmage, session, coach } = await load(params.id);
-  if (!scrimmage) return <CoachesOnly next={`/scrimmages/${params.id}`} isPlayer={session?.user.role === 'PLAYER'} />;
+  const { id } = await params;
+  const { scrimmage, session, coach } = await load(id);
+  if (!scrimmage) return <CoachesOnly next={`/scrimmages/${id}`} isPlayer={session?.user.role === 'PLAYER'} />;
   const { isOwner, isOpponent, asked, opponentId } = scrimmage;
   const url = `/api/scrimmages/${scrimmage.id}`;
   const region = regionByName(scrimmage.region);

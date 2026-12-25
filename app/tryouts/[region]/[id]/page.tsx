@@ -34,12 +34,13 @@ export const revalidate = 300;
 export const generateStaticParams = () =>
   LISTINGS.map((l) => ({ region: regionByName(l.region)!.slug, id: l.id }));
 
-type Props = { params: { region: string; id: string } };
+type Props = { params: Promise<{ region: string; id: string }> };
 
-function load(params: Props['params']) {
-  const listing = getListing(params.id);
+async function load(params: Props['params']) {
+  const { region: slug, id } = await params;
+  const listing = getListing(id);
   const region = regionByName(listing?.region);
-  if (!listing || region?.slug !== params.region) notFound();
+  if (!listing || region?.slug !== slug) notFound();
   return { listing, region };
 }
 
@@ -48,8 +49,8 @@ const summary = (l: Listing) => {
   return joinParts(`${WHEN[l.starts]}${formatDay(sessionDate(next))}`, timeOf(next), next.place ?? l.region).join(', ');
 };
 
-export function generateMetadata({ params }: Props): Metadata {
-  const { listing, region } = load(params);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { listing, region } = await load(params);
   const gender = listing.gender === 'Boys and girls' ? null : listing.gender;
   const [first, last] = [listing.ages[0], listing.ages[listing.ages.length - 1]];
   const ages = first === last ? first : `${first}-${last}`;
@@ -75,7 +76,7 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 export default async function ListingPage({ params }: Props) {
-  const { listing, region } = load(params);
+  const { listing, region } = await load(params);
   const sessions = upcomingSessions(listing);
   const next = nextSession(listing);
   const site = sourceName(listing);

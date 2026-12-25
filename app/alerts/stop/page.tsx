@@ -7,8 +7,9 @@ import { countAlerts, readStop, stopQuery } from '@/lib/alerts';
 export const metadata: Metadata = { title: 'Tryout emails', robots: { index: false }, referrer: 'no-referrer' };
 
 /** Where the link at the bottom of a tryout email goes. */
-export default async function StopPage({ searchParams }: { searchParams: { who?: string; key?: string } }) {
-  const accountId = readStop(searchParams.who, searchParams.key);
+export default async function StopPage({ searchParams }: { searchParams: Promise<{ who?: string; key?: string }> }) {
+  const asked = await searchParams;
+  const accountId = readStop(asked.who, asked.key);
   const home = (label: string) => (
     <Link href="/home" className="btn-outline w-full">
       {label}

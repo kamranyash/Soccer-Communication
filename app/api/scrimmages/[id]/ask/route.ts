@@ -6,7 +6,7 @@ import { stillOn } from '@/lib/games';
 import { listed } from '@/lib/queries';
 import { askSchema } from '@/lib/schemas';
 
-type Context = { params: { id: string } };
+type Context = { params: Promise<{ id: string }> };
 
 /** Offers a team for a scrimmage and sends the coach's message about it. */
 export const POST = (req: NextRequest, { params }: Context) =>
@@ -14,7 +14,7 @@ export const POST = (req: NextRequest, { params }: Context) =>
     const user = await requireMember(true);
     const { message } = await readBody(req, askSchema);
     const scrimmage = await prisma.scrimmage.findFirst({
-      where: { id: params.id, opponentId: null, coach: listed, AND: [stillOn()] },
+      where: { id: (await params).id, opponentId: null, coach: listed, AND: [stillOn()] },
       select: { id: true, coachId: true },
     });
     if (!scrimmage) throw new Refusal(404, 'This scrimmage is taken or no longer up.');
@@ -37,6 +37,6 @@ export const DELETE = (_req: NextRequest, { params }: Context) =>
   respond(async () => {
     const user = await requireMember(true);
     await prisma.scrimmageAsk.deleteMany({
-      where: { scrimmageId: params.id, coachId: user.id, scrimmage: { opponentId: null } },
+      where: { scrimmageId: (await params).id, coachId: user.id, scrimmage: { opponentId: null } },
     });
   });

@@ -7,8 +7,8 @@ export const size = ogSize;
 export const contentType = 'image/jpeg';
 export const alt = 'Details of an open spot on SoCal Open Roster';
 
-export default async function Image({ params }: { params: { postId: string } }) {
-  const post = await getPost(params.postId);
+export default async function Image({ params }: { params: Promise<{ postId: string }> }) {
+  const post = await getPost((await params).postId);
   if (!post) return new Response('Not found', { status: 404 });
   return ogImage({
     label: postTypeLabel(post.type),

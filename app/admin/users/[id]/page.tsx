@@ -16,9 +16,9 @@ export const dynamic = 'force-dynamic';
 export const generateMetadata = adminMetadata('User');
 
 /** Everything one person gave us and did here, apart from what their messages say. */
-export default async function UserPage({ params }: { params: { id: string } }) {
+export default async function UserPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
-  const member = await getMember(params.id);
+  const member = await getMember((await params).id);
   if (!member) notFound();
   const { user, posted, joined } = member;
   const { coachProfile: coach, playerProfile: player } = user;

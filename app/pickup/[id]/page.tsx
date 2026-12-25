@@ -19,10 +19,10 @@ import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import { getSession, isMember } from '@/lib/session';
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const game = await getGame(params.id);
+  const game = await getGame((await params).id);
   if (!game) notFound();
   const title = `Pickup soccer in ${game.city}`;
   const description = `${formatDayTime(game.startsAt)} in ${game.city}. ${game.ages}, ${game.level.toLowerCase()}.`;
@@ -55,7 +55,7 @@ const value = 'mt-0.5 text-lg font-semibold leading-snug [overflow-wrap:anywhere
 export default async function PickupGamePage({ params }: Props) {
   const session = await getSession();
   const member = isMember(session);
-  const game = await getGame(params.id);
+  const game = await getGame((await params).id);
   if (!game) notFound();
   const more = member ? await getGameForMember(game.id) : null;
   const viewerId = session?.user.id;

@@ -24,21 +24,22 @@ export const revalidate = 300;
 export const generateStaticParams = () => [...REGIONS, ...TOPICS].map(({ slug }) => ({ region: slug }));
 
 /** A region, or a topic such as u13, girls or ecnl. */
-type Props = { params: { region: string } };
+type Props = { params: Promise<{ region: string }> };
 
 const load = cache(async (region: string) => {
   const [posts, coaches] = await Promise.all([listSpots({ region }, 100), listCoaches({ region })]);
   return { posts, coaches };
 });
 
-function find(params: Props['params']): Region {
-  return regionBySlug(params.region) ?? notFound();
+function find(slug: string): Region {
+  return regionBySlug(slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const topic = topicBySlug(params.region);
+  const { region: slug } = await params;
+  const topic = topicBySlug(slug);
   if (topic) return topicMetadata(topic);
-  const region = find(params);
+  const region = find(slug);
   const { posts, coaches } = await load(region.name);
   const title = `Club Soccer Tryouts in ${region.searchName}, ${seasonName(currentSeason() + 1)}`;
   const [a, b, c] = region.cities;
@@ -55,7 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function RegionPage({ params }: Props) {
-  const topic = topicBySlug(params.region);
+  const { region: slug } = await params;
+  const topic = topicBySlug(slug);
   if (topic) {
     return (
       <>
@@ -64,7 +66,7 @@ export default async function RegionPage({ params }: Props) {
       </>
     );
   }
-  const region = find(params);
+  const region = find(slug);
   const { posts, coaches } = await load(region.name);
   const filterQuery = new URLSearchParams({ region: region.name });
   const listings = findListings({ region: region.name });
