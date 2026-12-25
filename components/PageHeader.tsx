@@ -4,12 +4,14 @@ import Photo from './Photo';
 /** Page title on navy, with a photo beside it. A FilterBar placed after it overlaps the bottom edge. */
 export default function PageHeader({
   title,
+  above,
   children,
   actions,
   photo = 'corner',
   flat = false,
 }: {
   title: string;
+  above?: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
   photo?: PhotoId;
@@ -23,6 +25,7 @@ export default function PageHeader({
       </div>
       <div className={`page relative pt-9 sm:pt-14 ${flat ? 'pb-10 sm:pb-16' : 'pb-24 sm:pb-28'}`}>
         <div className="md:w-[56%] md:pr-8">
+          {above && <div className="mb-6 sm:mb-8">{above}</div>}
           <h1 className="text-title">{title}</h1>
           {children && <div className="mt-4 max-w-[52ch] text-lg leading-normal text-white/90">{children}</div>}
           {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}

@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAccount } from '@/hooks/useMe';
 
-export default function Tabs({ isCoach }: { isCoach: boolean }) {
+export default function Tabs({ isCoach, child }: { isCoach: boolean; child?: string }) {
   const pathname = usePathname();
-  const unread = useAccount()?.unread ?? 0;
+  const account = useAccount();
+  const unread = (child ? account?.unreadBy?.[child] : account?.unread) ?? 0;
   const tabs = [
     { href: '/profile', label: 'Edit profile' },
     { href: '/profile/messages', label: 'Messages', count: unread },
-    { href: '/profile/posts', label: isCoach ? 'My posts' : 'My games' },
+    { href: '/profile/posts', label: isCoach ? 'My posts' : child ? 'Games' : 'My games' },
     { href: '/profile/account', label: 'Account' },
   ];
   return (

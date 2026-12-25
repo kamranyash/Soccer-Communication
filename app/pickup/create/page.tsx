@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ForChild from '@/components/ForChild';
 import PageHeader from '@/components/PageHeader';
 import PickupForm from '@/components/PickupForm';
 import VerifyNotice from '@/components/VerifyNotice';
@@ -16,7 +17,10 @@ export default async function CreatePickupPage() {
       <PageHeader title="Post a pickup game" photo="ball" />
       <div className="panel relative z-10 mx-5 -mt-16 mb-12 sm:mx-auto sm:w-[calc(100%-4rem)] sm:max-w-3xl">
         {user.emailVerified ? (
-          <PickupForm defaultRegion={profile?.region} />
+          <div className="space-y-5">
+            <ForChild kids={user.children} current={user.id} />
+            <PickupForm defaultRegion={profile?.region} />
+          </div>
         ) : (
           <VerifyNotice>Verify your email before you post a game.</VerifyNotice>
         )}

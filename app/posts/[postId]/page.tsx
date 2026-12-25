@@ -5,6 +5,7 @@ import Banner from '@/components/Banner';
 import Crest from '@/components/Crest';
 import Disc from '@/components/Disc';
 import JsonLd from '@/components/JsonLd';
+import ForChild from '@/components/ForChild';
 import MessageButton from '@/components/MessageButton';
 import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
@@ -25,7 +26,7 @@ async function load(postId: string) {
   const session = await getSession();
   const post = await getPost(postId, session?.user?.id);
   if (!post) notFound();
-  return { post, isOwner: session?.user?.id === post.coachUserId };
+  return { post, user: session?.user, isOwner: session?.user?.id === post.coachUserId };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { post, isOwner } = await load(params.postId);
+  const { post, user, isOwner } = await load(params.postId);
   const region = regionByName(post.region);
   const past = isPast(post.date);
   const crumbs = [
@@ -166,7 +167,10 @@ export default async function PostPage({ params }: Props) {
                 Edit post
               </Link>
             ) : (
-              <MessageButton userId={post.coachUserId} label="Message the coach" />
+              <>
+                <ForChild kids={user?.children} current={user?.id} />
+                <MessageButton userId={post.coachUserId} label="Message the coach" />
+              </>
             )}
             <ShareButton title={post.title} />
           </div>

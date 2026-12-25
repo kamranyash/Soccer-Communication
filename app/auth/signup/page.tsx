@@ -3,11 +3,12 @@ import { redirect } from 'next/navigation';
 import { openGraph } from '@/lib/metadata';
 import { POSITION_NAMES } from '@/lib/options';
 import { getSession } from '@/lib/session';
+import { roleFrom } from '@/lib/roles';
 import SignUpForm from './SignUpForm';
 
 const title = 'Create a Free Player or Coach Profile';
 const description =
-  'Join SoCal Open Roster free. Players get a profile coaches can search by position. Coaches can post tryouts and guest player spots.';
+  'Join SoCal Open Roster free. Players get a profile coaches can search, parents can sign up their kids, and coaches can post tryouts and guest spots.';
 
 export const metadata: Metadata = {
   title,
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
 type Props = { searchParams: { role?: string; position?: string } };
 
 export default async function SignUpPage({ searchParams }: Props) {
-  if (await getSession()) redirect('/profile');
+  if (await getSession()) redirect('/home');
   const position = POSITION_NAMES.find((p) => p === searchParams.position) ?? '';
   return (
     <SignUpForm
-      initialRole={searchParams.role === 'coach' ? 'COACH' : 'PLAYER'}
+      initialRole={roleFrom(searchParams.role)}
       initialPosition={position}
     />
   );

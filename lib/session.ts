@@ -10,11 +10,16 @@ export const getSession = cache(() => getServerSession(authOptions));
 export async function requireUser(returnTo: string) {
   const session = await getSession();
   if (!session?.user) redirect(`/auth/signin?next=${encodeURIComponent(returnTo)}`);
-  // Came in with Google and hasn't said player or coach yet.
-  if (session.user.role === 'VISITOR') redirect(`/auth/welcome?next=${encodeURIComponent(returnTo)}`);
+  const { role, children } = session.user;
+  // Came in with Google and hasn't said player, parent or coach yet.
+  if (role === 'VISITOR') redirect(`/auth/welcome?next=${encodeURIComponent(returnTo)}`);
+  if (role === 'PARENT') {
+    if (!children) throw new Error('Could not load this parent’s children.');
+    redirect(`/profile/add-child?next=${encodeURIComponent(returnTo)}`);
+  }
   return session.user;
 }
 
-/** A player or coach with a verified email: allowed to see players and contact details. */
+/** A player or coach with a verified email, or a parent with a child: allowed to see players and contact details. */
 export const isMember = (session: { user?: { emailVerified?: unknown; role?: string } } | null) =>
-  !!session?.user?.emailVerified && session.user.role !== 'VISITOR';
+  !!session?.user?.emailVerified && (session.user.role === 'PLAYER' || session.user.role === 'COACH');

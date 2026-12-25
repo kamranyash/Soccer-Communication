@@ -16,10 +16,10 @@ import { getSession } from './session';
 const OWNER = '6400554e67e176913f7d5e896f38ade0bf47cb0591718b985bc5b9a2ead02c63';
 
 export async function unlockAdmin(key: string): Promise<boolean> {
-  const id = (await getSession())?.user?.id;
+  const id = (await getSession())?.user?.accountId;
   if (!id) return false;
   const user = await prisma.user.findUnique({ where: { id }, select: { email: true, emailVerified: true } });
-  if (!user?.emailVerified) return false;
+  if (!user?.email || !user.emailVerified) return false;
   const proof = createHmac('sha256', key).update(user.email.toLowerCase()).digest();
   if (!timingSafeEqual(proof, Buffer.from(OWNER, 'hex'))) return false;
   await prisma.admin.upsert({ where: { userId: id }, create: { userId: id }, update: {} });
@@ -28,7 +28,7 @@ export async function unlockAdmin(key: string): Promise<boolean> {
 
 /** Asks the database every time, so it never goes by what an old sign-in says. */
 export const isAdmin = cache(async () => {
-  const id = (await getSession())?.user?.id;
+  const id = (await getSession())?.user?.accountId;
   if (!id) return false;
   return !!(await prisma.admin.findFirst({ where: { userId: id, user: { emailVerified: { not: null } } }, select: { userId: true } }));
 });

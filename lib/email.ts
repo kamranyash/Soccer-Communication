@@ -87,9 +87,10 @@ export async function verifyToken(token: string) {
     return null;
   }
 
-  // Update user emailVerified
-  await prisma.user.update({
-    where: { id: verificationToken.userId },
+  // A parent's children are verified with them.
+  const { userId } = verificationToken;
+  await prisma.user.updateMany({
+    where: { OR: [{ id: userId }, { parentId: userId }] },
     data: { emailVerified: new Date() },
   });
 

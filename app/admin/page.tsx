@@ -37,13 +37,14 @@ export default async function OverviewPage() {
   return (
     <AdminPage tab="/admin">
       <div className="space-y-4 sm:space-y-5">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-6">
-          <StatCard label="Users" value={groups.all} hint={lately(days.week.all)} icon="users" tint="blue" href="/admin/users" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <StatCard label="Users" value={groups.all} hint={lately(days.week.all)} icon="users" tint="blue" href="/admin/users" className="col-span-2" />
           <StatCard label="New today" value={days.signups[DAYS - 1].value} hint="Since midnight" icon="new" tint="blue" href="/admin/users" />
           <StatCard label="Players" value={groups.players} hint={lately(days.week.players)} icon="player" tint="green" href="/admin/users?show=players" />
+          <StatCard label="Parents" value={groups.parents} hint={lately(days.week.parents)} icon="users" tint="green" href="/admin/users?show=parents" />
           <StatCard label="Coaches" value={groups.coaches} hint={lately(days.week.coaches)} icon="coach" tint="night" href="/admin/users?show=coaches" />
           <StatCard label="Not verified" value={groups.unverified} hint="Haven’t confirmed their email" icon="mail" tint="yellow" href="/admin/users?show=unverified" />
-          <StatCard label="Didn’t finish" value={groups.unfinished} hint="Never chose player or coach" icon="unfinished" tint="yellow" href="/admin/users?show=unfinished" />
+          <StatCard label="Didn’t finish" value={groups.unfinished} hint="Never chose player, parent or coach" icon="unfinished" tint="yellow" href="/admin/users?show=unfinished" />
         </div>
 
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">

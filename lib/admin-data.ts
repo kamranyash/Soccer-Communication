@@ -11,11 +11,15 @@ import { daysLabel, today } from './tournament-dates';
 
 /** What /admin shows. Nothing here may return what a message says, or who it went to. */
 
+/** Children are on their parent's account, so they aren't sign-ups of their own. They do count as players. */
+const signedUp = { parentId: null };
+
 export const GROUPS = {
-  all: { label: 'Everyone', where: {} },
+  all: { label: 'Everyone', where: signedUp },
   players: { label: 'Players', where: { role: 'PLAYER' } },
+  parents: { label: 'Parents', where: { role: 'PARENT' } },
   coaches: { label: 'Coaches', where: { role: 'COACH' } },
-  unverified: { label: 'Email not verified', where: { emailVerified: null } },
+  unverified: { label: 'Email not verified', where: { ...signedUp, emailVerified: null } },
   unfinished: { label: 'Didn’t finish', where: { role: 'VISITOR' } },
 } satisfies Record<string, { label: string; where: Prisma.UserWhereInput }>;
 
@@ -35,14 +39,18 @@ export const SORT_NAMES = Object.keys(SORTS) as Sort[];
 /** Reads a choice out of the address, or goes with the first one. */
 export const pick = <T extends string>(names: readonly T[], value: unknown): T => names.find((n) => n === value) ?? names[0];
 
-/** Every word has to be somewhere in their address, name, club, team or region. */
+/** Every word has to be somewhere in their address, name, club, team or region, or in a parent's or child's. */
 const matching = (search: string): Prisma.UserWhereInput => ({
   AND: search.split(/\s+/).filter(Boolean).map((word) => {
     const has = { contains: word, mode: 'insensitive' as const };
     return {
       OR: [
         { email: has },
-        ...['firstName', 'lastName', 'team', 'region'].map((field) => ({ playerProfile: { [field]: has } })),
+        { parent: { email: has } },
+        ...['firstName', 'lastName', 'team', 'region'].flatMap((field) => [
+          { playerProfile: { [field]: has } },
+          { children: { some: { playerProfile: { [field]: has } } } },
+        ]),
         ...['firstName', 'lastName', 'club', 'teamName', 'region'].map((field) => ({ coachProfile: { [field]: has } })),
       ],
     };
@@ -51,8 +59,18 @@ const matching = (search: string): Prisma.UserWhereInput => ({
 
 const face = { photoUrl: true, firstName: true, lastName: true, region: true, isPublic: true };
 
+/** Whose child someone is, and who their own children are. */
+const family = {
+  parent: { select: { id: true, email: true } },
+  children: {
+    select: { id: true, playerProfile: { select: { firstName: true, lastName: true } } },
+    orderBy: { createdAt: 'asc' },
+  },
+} satisfies Prisma.UserSelect;
+
 const row = {
   id: true,
+  ...family,
   email: true,
   role: true,
   emailVerified: true,
@@ -85,7 +103,8 @@ export async function listUsers({ group, search, sort, page }: { group: Group; s
   return { items, total };
 }
 
-export const newestUsers = (take: number) => prisma.user.findMany({ select: row, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take });
+export const newestUsers = (take: number) =>
+  prisma.user.findMany({ where: signedUp, select: row, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take });
 
 export const countGroups = async () =>
   Object.fromEntries(
@@ -114,7 +133,7 @@ export async function countDays(length: number) {
   // A day extra, because of the time zone.
   const recent = { where: { createdAt: { gte: ago(length + 1) } }, select: { createdAt: true } };
   const [users, messages, posts, scrimmages, games, tournaments, visits] = await Promise.all([
-    prisma.user.findMany({ ...recent, select: { createdAt: true, role: true } }),
+    prisma.user.findMany({ ...recent, select: { createdAt: true, role: true, parentId: true } }),
     prisma.message.findMany(recent),
     prisma.post.findMany(recent),
     prisma.scrimmage.findMany(recent),
@@ -122,11 +141,12 @@ export async function countDays(length: number) {
     prisma.tournament.findMany(recent),
     prisma.tally.groupBy({ by: ['day'], where: { kind: 'from', day: { gte: days[0] } }, _sum: { count: true } }),
   ]);
+  const signups = users.filter((u) => !u.parentId);
   const newThisWeek = (role?: string) =>
-    perDay(days.slice(-7), role ? users.filter((u) => u.role === role) : users).reduce((sum, d) => sum + d.value, 0);
+    perDay(days.slice(-7), role ? users.filter((u) => u.role === role) : signups).reduce((sum, d) => sum + d.value, 0);
   return {
-    week: { all: newThisWeek(), players: newThisWeek('PLAYER'), coaches: newThisWeek('COACH') },
-    signups: perDay(days, users),
+    week: { all: newThisWeek(), players: newThisWeek('PLAYER'), parents: newThisWeek('PARENT'), coaches: newThisWeek('COACH') },
+    signups: perDay(days, signups),
     visits: days.map((day) => ({ day, value: visits.find((v) => v.day === day)?._sum.count ?? 0 })),
     posts: perDay(days, [...posts, ...scrimmages, ...games, ...tournaments]),
     messages: perDay(days, messages),
@@ -176,6 +196,7 @@ export const KIND_NAMES = Object.keys(KINDS) as Kind[];
 
 const poster = {
   id: true,
+  ...family,
   email: true,
   emailVerified: true,
   playerProfile: { select: { firstName: true, lastName: true } },
@@ -301,6 +322,7 @@ export const getMember = cache(async (id: string) => {
     where: { id },
     select: {
       ...row,
+      parent: { select: { id: true, email: true, lastSeenAt: true, createdAt: true, accounts: { where: { provider: 'google' }, select: { id: true } } } },
       admin: { select: { userId: true } },
       accounts: { where: { provider: 'google' }, select: { id: true } },
       playerProfile: { select: { ...profile, team: true, position: true, ageGroup: true, media } },

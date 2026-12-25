@@ -52,9 +52,9 @@ const TINTS = {
 };
 
 /** A number that opens the list behind it. */
-export function StatCard({ label, value, hint, icon, tint, href }: { label: string; value: number; hint: string; icon: keyof typeof ICONS; tint: keyof typeof TINTS; href: string }) {
+export function StatCard({ label, value, hint, icon, tint, href, className = '' }: { label: string; value: number; hint: string; icon: keyof typeof ICONS; tint: keyof typeof TINTS; href: string; className?: string }) {
   return (
-    <Link href={href} prefetch={false} className="card p-4 sm:p-5">
+    <Link href={href} prefetch={false} className={`card p-4 sm:p-5 ${className}`}>
       <span className={`float-right inline-flex h-9 w-9 items-center justify-center rounded-lg sm:float-none sm:h-10 sm:w-10 ${TINTS[tint]}`}>
         <Icon name={icon} />
       </span>
@@ -78,6 +78,7 @@ export function Panel({ title, aside, children, className = '', flush = false }:
 }
 
 const ROLES = {
+  PARENT: { label: 'Parent', look: 'bg-[#E4ECFC] text-socal-navy' },
   PLAYER: { label: 'Player', look: 'bg-[#E0F2E8] text-socal-turfdeep' },
   COACH: { label: 'Coach', look: 'bg-socal-night text-white' },
   VISITOR: { label: 'Didn’t finish', look: 'bg-[#FFF3C4] text-[#6B4C00]' },
@@ -99,8 +100,17 @@ export function UserFace({ user, className }: { user: Pick<UserRow, 'role' | 'pl
   );
 }
 
-export const userName = (u: { playerProfile?: Parameters<typeof fullName>[0]; coachProfile?: Parameters<typeof fullName>[0] }) =>
-  fullName(u.coachProfile ?? u.playerProfile, 'No name yet');
+type Named = Parameters<typeof fullName>[0];
+
+/** Parents don't give a name of their own, so they go by their children's. */
+export function userName(u: { playerProfile?: Named; coachProfile?: Named; children: { playerProfile: Named }[] }) {
+  const kids = u.children.map((c) => fullName({ firstName: c.playerProfile?.firstName }, 'a child'));
+  const parent = kids.length ? `Parent of ${new Intl.ListFormat('en-US').format(kids)}` : 'No name yet';
+  return fullName(u.coachProfile ?? u.playerProfile, parent);
+}
+
+/** Where to write to someone. For a child, that's their parent. */
+export const reach = (u: Pick<UserRow, 'email'> & { parent: { email: string | null } | null }) => u.email ?? u.parent?.email ?? '';
 
 const HEAD = 'hidden border-b border-socal-line bg-socal-mist px-5 py-2.5 text-sm font-semibold text-socal-slate lg:grid lg:gap-x-5';
 const ROW = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-3.5 leading-snug lg:gap-x-5';
@@ -138,7 +148,7 @@ export function UserRows({ users, short = false }: { users: UserRow[]; short?: b
                   <UserFace user={user} className="h-10 w-10" />
                   <span className="min-w-0">
                     <span className="block font-bold [overflow-wrap:anywhere] lg:truncate">{userName(user)}</span>
-                    <span className="block text-sm text-socal-slate [overflow-wrap:anywhere] lg:truncate lg:text-[0.9375rem]">{user.email}</span>
+                    <span className="block text-sm text-socal-slate [overflow-wrap:anywhere] lg:truncate lg:text-[0.9375rem]">{user.parent && 'Parent: '}{reach(user)}</span>
                     {!user.emailVerified && <span className="block text-sm font-semibold text-socal-red">Email not verified</span>}
                   </span>
                 </span>
@@ -148,10 +158,10 @@ export function UserRows({ users, short = false }: { users: UserRow[]; short?: b
                 </span>
                 {!short && (
                   <>
-                    <span className={`${extra} text-[0.9375rem]`}>{about.join(', ') || <span className="text-socal-slate">Nothing yet</span>}</span>
+                    <span className={`${extra} text-[0.9375rem]`}>{about.join(', ') || (user.role === 'PARENT' && `${user.children.length} ${user.children.length === 1 ? 'child' : 'children'}`) || <span className="text-socal-slate">Nothing yet</span>}</span>
                     <span className={extra}><span className="sr-only">Posts: </span>{postCount(user)}</span>
                     <span className={extra}><span className="sr-only">Messages sent: </span>{user._count.sentMessages}</span>
-                    <span className={`${extra} text-[0.9375rem]`}><span className="sr-only">Last here: </span>{lastHere(user)}</span>
+                    <span className={`${extra} text-[0.9375rem]`}><span className="sr-only">Last here: </span>{user.parent ? 'See parent' : lastHere(user)}</span>
                   </>
                 )}
                 <span className={`${extra} text-[0.9375rem]`}><span className="sr-only">Joined: </span>{daysAgo(user.createdAt)}</span>
@@ -195,7 +205,7 @@ export function PostedRows({ items, kinds, withPoster = true }: { items: Posted[
             {withPoster && (
               <span className="min-w-0">
                 <Link href={`/admin/users/${p.by.id}`} prefetch={false} className="link [overflow-wrap:anywhere]">
-                  {userName(p.by) === 'No name yet' ? p.by.email : userName(p.by)}
+                  {userName(p.by) === 'No name yet' ? reach(p.by) : userName(p.by)}
                 </Link>
               </span>
             )}

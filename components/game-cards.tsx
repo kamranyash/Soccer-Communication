@@ -68,18 +68,20 @@ export function ScrimmageRow({ scrimmage }: { scrimmage: ScrimmageCard }) {
   );
 }
 
+/** Where a coach's own scrimmage stands. `waiting` means another team needs an answer. */
+export function ownScrimmageState(scrimmage: OwnScrimmage, coachId: string) {
+  const asks = scrimmage._count.asks;
+  if (scrimmage.opponentId) return { text: 'Confirmed', tone: 'chip bg-socal-turfdeep text-white', waiting: false };
+  if (scrimmage.coachId !== coachId) return { text: 'You asked to play', tone: plain, waiting: false };
+  if (asks > 0) return { text: `${asks} ${asks === 1 ? 'team wants' : 'teams want'} to play`, tone: bib, waiting: true };
+  return { text: 'Nobody has asked yet', tone: plain, waiting: false };
+}
+
 /** A coach's own line: whose move it is matters more than the field. */
 export function OwnScrimmageRow({ scrimmage, coachId }: { scrimmage: OwnScrimmage; coachId: string }) {
   const mine = scrimmage.coachId === coachId;
   const other = mine ? scrimmage.opponent : scrimmage.coach;
-  const asks = scrimmage._count.asks;
-  const state = scrimmage.opponentId
-    ? { text: 'Confirmed', tone: 'chip bg-socal-turfdeep text-white' }
-    : !mine
-      ? { text: 'You asked to play', tone: plain }
-      : asks > 0
-        ? { text: `${asks} ${asks === 1 ? 'team wants' : 'teams want'} to play`, tone: bib }
-        : { text: 'Nobody has asked yet', tone: plain };
+  const state = ownScrimmageState(scrimmage, coachId);
   return (
     <Row
       as="h3"

@@ -5,7 +5,8 @@ import AgreeNote from '@/components/AgreeNote';
 import AuthCard from '@/components/AuthCard';
 import { TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
-import RolePicker, { useAnswers, type Role } from '@/components/RolePicker';
+import RolePicker, { useAnswers } from '@/components/RolePicker';
+import type { Role } from '@/lib/roles';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function WelcomeForm({
@@ -40,17 +41,20 @@ export default function WelcomeForm({
   };
 
   return (
-    <AuthCard title="One more step" {...card} intro="Are you here as a player or a coach? You can’t switch later.">
+    <AuthCard title="One more step" {...card} intro="Are you a player, a parent or a coach? You can’t switch later.">
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         <RolePicker value={answers} onChange={setAnswers} />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField label="First name" name="firstName" autoComplete="given-name" maxLength={60} defaultValue={firstName} />
-          <TextField label="Last name" name="lastName" autoComplete="family-name" maxLength={60} defaultValue={lastName} />
-        </div>
-        <AgreeNote />
+        {/* Google gave us the parent's name, and a parent's profile is their child's. */}
+        {answers.role !== 'PARENT' && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <TextField label="First name" name="firstName" autoComplete="given-name" maxLength={60} defaultValue={firstName} />
+            <TextField label="Last name" name="lastName" autoComplete="family-name" maxLength={60} defaultValue={lastName} />
+          </div>
+        )}
+        <AgreeNote role={answers.role} />
         <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Creating your profile' : 'Create profile'}
+          {busy ? 'Creating the profile' : 'Create profile'}
         </button>
       </form>
     </AuthCard>

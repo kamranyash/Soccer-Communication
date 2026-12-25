@@ -117,7 +117,7 @@ export default function Footer() {
           </a>
           <picture>
             <source media="(min-width: 640px)" srcSet="/name-long.svg" width={1960} height={188} />
-            <img src="/name-short.svg" alt="" width={1964} height={628} loading="lazy" className="-mb-[4%] block h-auto w-full sm:-mb-[1.5%]" />
+            <img src="/name-short.svg" alt="" width={1964} height={628} loading="lazy" className="mb-6 block h-auto w-full sm:mb-9" />
           </picture>
         </div>
       </div>

@@ -14,14 +14,26 @@ export class Refusal extends Error {
   }
 }
 
-/** The signed-in, verified person making the request. */
+export const VERIFY_FIRST = 'Verify your email first. Check your inbox for the link.';
+export const CHILD_GONE = 'That child’s profile was removed. Reload this page.';
+
+/** The signed-in, verified person making the request. For a parent, the child the page was showing. */
 export async function requireMember(coachOnly = false) {
   const user = (await getServerSession(authOptions))?.user;
   if (!user) throw new Refusal(401, 'Sign in first.');
   if (user.role === 'VISITOR') throw new Refusal(403, 'Finish signing up first.');
+  if (user.role === 'PARENT') throw new Refusal(403, user.children?.length ? CHILD_GONE : 'Add your child first.');
   if (coachOnly && user.role !== 'COACH') throw new Refusal(403, 'Only coaches can do this.');
-  if (!user.emailVerified) throw new Refusal(403, 'Verify your email first. Check your inbox for the link.');
+  if (!user.emailVerified) throw new Refusal(403, VERIFY_FIRST);
   return user;
+}
+
+/** The signed-in parent making the request, whichever child they have open. */
+export async function requireParent() {
+  const user = (await getServerSession(authOptions))?.user;
+  if (!user) throw new Refusal(401, 'Sign in first.');
+  if (!user.children) throw new Refusal(403, 'Only a parent’s account can do this.');
+  return { ...user, children: user.children };
 }
 
 export async function readBody<T extends z.ZodTypeAny>(req: Request, schema: T): Promise<z.output<T>> {

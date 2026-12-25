@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SignInPage({ searchParams }: { searchParams: { next?: string; error?: string } }) {
-  const next = safePath(typeof searchParams.next === 'string' ? searchParams.next : null, '/profile');
+  const next = safePath(typeof searchParams.next === 'string' ? searchParams.next : null, '/home');
   if (await getSession()) redirect(next);
   return <SignInForm next={next} failed={!!searchParams.error} />;
 }

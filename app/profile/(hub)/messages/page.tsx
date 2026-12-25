@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Disc from '@/components/Disc';
+import ConversationList from '@/components/ConversationList';
 import VerifyNotice from '@/components/VerifyNotice';
 import { EmptyState } from '@/components/list-parts';
-import { formatDay, initials, memberName } from '@/lib/format';
 import { listConversations } from '@/lib/queries';
 import { requireUser } from '@/lib/session';
 
@@ -30,42 +29,7 @@ export default async function MessagesPage() {
           Open a profile or a post and send the first message. Replies show up here.
         </EmptyState>
       ) : (
-        <ul className="divide-y divide-socal-line border-y border-socal-line">
-          {conversations.map((conversation) => {
-            const me = conversation.participants.find((p) => p.userId === user.id);
-            const other = conversation.participants.find((p) => p.userId !== user.id);
-            if (!other) return null;
-            const profile = other.user.coachProfile ?? other.user.playerProfile;
-            const last = conversation.messages[0];
-            const unread =
-              !!last && last.senderUserId !== user.id && (!me?.lastReadAt || last.createdAt > me.lastReadAt);
-            return (
-              <li key={conversation.id}>
-                <Link href={`/profile/messages/${conversation.id}`} className="group -mx-3 flex items-center gap-4 rounded-md px-3 py-4 hover:bg-socal-mist">
-                  <Disc photoUrl={profile?.photoUrl} initials={initials(profile)} />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-4">
-                      <span className="truncate text-lg font-semibold group-hover:text-socal-blue">
-                        {memberName(other.user)}
-                      </span>
-                      {last && <span className="shrink-0 text-sm text-socal-slate">{formatDay(last.createdAt)}</span>}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <span className={`truncate ${unread ? 'font-semibold' : 'text-socal-slate'}`}>
-                        {last ? `${last.senderUserId === user.id ? 'You: ' : ''}${last.body}` : 'No messages yet'}
-                      </span>
-                      {unread && (
-                        <span className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full bg-socal-red">
-                          <span className="sr-only">Unread</span>
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ConversationList conversations={conversations} userId={user.id} />
       )}
     </div>
   );

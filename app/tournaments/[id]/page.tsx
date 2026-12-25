@@ -5,6 +5,7 @@ import { cache } from 'react';
 import ActionButton from '@/components/ActionButton';
 import Banner from '@/components/Banner';
 import Face from '@/components/Face';
+import ForChild from '@/components/ForChild';
 import JsonLd from '@/components/JsonLd';
 import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
@@ -77,6 +78,8 @@ export default async function TournamentPage({ params }: Props) {
     .sort((a, b) => a.starts.localeCompare(b.starts));
   const member = isMember(session);
   const isCoach = session?.user.role === 'COACH';
+  const kids = session?.user.children;
+  const child = kids?.find((c) => c.id === session?.user.id)?.name;
   const isOwner = !!t.coachId && t.coachId === session?.user.id;
   const going = !!session && ids.includes(session.user.id);
   const past = t.ends < today();
@@ -211,6 +214,7 @@ export default async function TournamentPage({ params }: Props) {
               {t.coachId ? `Sign up on ${siteName(t.url)}` : 'See the host’s page'}
             </a>
           )}
+          {!past && member && <ForChild kids={kids} current={session?.user.id} />}
           {!past &&
             (!session ? (
               <Link href={`/auth/signin?next=/tournaments/${t.id}`} className="btn-outline w-full">
@@ -221,14 +225,14 @@ export default async function TournamentPage({ params }: Props) {
             ) : going ? (
               <>
                 <Notice tone="success">
-                  {isCoach ? 'Your team is on the list. Players can message you about guest spots.' : 'Coaches going can see you and message you.'}
+                  {isCoach ? 'Your team is on the list. Players can message you about guest spots.' : child ? `Coaches going can see ${child}’s profile and message you.` : 'Coaches going can see you and message you.'}
                 </Notice>
-                <ActionButton url={`${url}/going`} method="DELETE" label={isCoach ? 'We’re not going' : 'Take me off'} busyLabel="Saving" className="btn-outline w-full" />
+                <ActionButton url={`${url}/going`} method="DELETE" label={isCoach ? 'We’re not going' : child ? `Take ${child} off` : 'Take me off'} busyLabel="Saving" className="btn-outline w-full" />
               </>
             ) : (
               <ActionButton
                 url={`${url}/going`}
-                label={isCoach ? 'My team is going' : 'I can guest play'}
+                label={isCoach ? 'My team is going' : child ? `${child} can guest play` : 'I can guest play'}
                 busyLabel="Saving"
                 className={`${t.url ? 'btn-outline' : 'btn-primary'} w-full`}
               />

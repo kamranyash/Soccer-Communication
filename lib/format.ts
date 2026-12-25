@@ -93,6 +93,13 @@ export const formatMonth = (d: Date | string) => fmt({ month: 'short' }).format(
 export const formatDate = (d: Date | string) => fmt({ day: 'numeric' }).format(new Date(d));
 export const formatWeekday = (d: Date | string) => fmt({ weekday: 'short' }).format(new Date(d));
 
+/** "Today", "Tomorrow" or "In 5 days", going by the date in Southern California. */
+export function daysAway(d: Date) {
+  const day = (at: Date) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(at));
+  const days = Math.round((day(d) - day(new Date())) / (24 * 60 * 60 * 1000));
+  return days <= 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`;
+}
+
 /** A post stays listed until the end of a session that started on time. */
 export const PAST_AFTER_MS = 3 * 60 * 60 * 1000;
 export const isPast = (d?: Date | string | null) =>

@@ -8,7 +8,8 @@ import AuthCard from '@/components/AuthCard';
 import { PasswordField, TextField } from '@/components/Field';
 import GoogleButton from '@/components/GoogleButton';
 import Notice from '@/components/Notice';
-import RolePicker, { useAnswers, type Role } from '@/components/RolePicker';
+import RolePicker, { useAnswers } from '@/components/RolePicker';
+import type { Role } from '@/lib/roles';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function SignUpForm({
@@ -20,6 +21,7 @@ export default function SignUpForm({
 }) {
   const router = useRouter();
   const { answers, setAnswers, card } = useAnswers(initialRole, initialPosition);
+  const isParent = answers.role === 'PARENT';
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -37,14 +39,14 @@ export default function SignUpForm({
   };
 
   return (
-    <AuthCard title="Create your profile" {...card}>
+    <AuthCard title={isParent ? 'Sign up your child' : 'Create your profile'} {...card}>
       <GoogleButton
         callbackUrl={`/auth/welcome?${new URLSearchParams({ role: answers.role.toLowerCase(), position: answers.position })}`}
       />
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         <RolePicker value={answers} onChange={setAnswers} />
-        <TextField label="Email" name="email" type="email" autoComplete="email" required />
+        <TextField label={isParent ? 'Your email' : 'Email'} name="email" type="email" autoComplete="email" required />
         <PasswordField
           label="Password"
           name="password"
@@ -53,9 +55,9 @@ export default function SignUpForm({
           required
           hint="At least 8 characters"
         />
-        <AgreeNote />
+        <AgreeNote role={answers.role} />
         <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Creating your profile' : 'Create profile'}
+          {busy ? 'Creating the profile' : 'Create profile'}
         </button>
         <p className="text-center text-socal-slate">
           Already have an account?{' '}

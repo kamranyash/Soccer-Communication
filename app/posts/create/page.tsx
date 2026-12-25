@@ -19,7 +19,9 @@ export default async function CreatePostPage() {
           title="Only coaches can post"
           action={<Link href="/posts" className="btn-primary">See tryouts</Link>}
         >
-          You&apos;re signed in as a player. Coaches find you through your profile, so keep that up to date.
+          {user.children
+            ? 'You’re signed in as a parent. Coaches find your children through their profiles, so keep those up to date.'
+            : 'You’re signed in as a player. Coaches find you through your profile, so keep that up to date.'}
         </EmptyState>
       </div>
     );

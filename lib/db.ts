@@ -11,9 +11,9 @@ const PEOPLE = [...TRYOUTS, '/open/players', '/open/coaches', '/open/pickup', '/
 /** The pages made ahead of time that show each kind of record. */
 const SHOWN_ON: Record<string, string[]> = {
   Post: TRYOUTS,
-  PickupGame: ['/open/pickup'],
-  PickupPlayer: ['/open/pickup'],
-  Tournament: ['/open/tournaments'],
+  PickupGame: ['/', '/open/pickup'],
+  PickupPlayer: ['/', '/open/pickup'],
+  Tournament: ['/', '/open/tournaments'],
   TournamentEntry: ['/open/tournaments'],
   PlayerProfile: ['/open/players', '/open/tournaments'],
   CoachProfile: PEOPLE,

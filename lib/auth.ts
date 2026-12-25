@@ -5,6 +5,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './db';
+import { openChild } from './family';
 import bcrypt from 'bcryptjs';
 
 const secureCookies = process.env.NODE_ENV === 'production';
@@ -69,9 +70,15 @@ async function claimUnverified(email: string) {
   });
   if (!user) return;
   await prisma.verificationToken.deleteMany({ where: { userId: user.id } });
+  const emailVerified = new Date();
   await prisma.user.update({
     where: { id: user.id },
-    data: { id: randomUUID(), password: await unknownPassword(), emailVerified: new Date() },
+    data: {
+      id: randomUUID(),
+      password: await unknownPassword(),
+      emailVerified,
+      children: { updateMany: { where: {}, data: { emailVerified } } },
+    },
   });
 }
 
@@ -115,7 +122,7 @@ export const authOptions: NextAuthOptions = {
 
         return {
           id: user.id,
-          email: user.email,
+          email: credentials.email,
           role: user.role,
           emailVerified: user.emailVerified,
         };
@@ -153,9 +160,10 @@ export const authOptions: NextAuthOptions = {
       // An empty answer means signed out.
       if (!(token as any)?.id) return {} as typeof session;
       if (token && session.user) {
-        (session.user as any).id = (token as any).id;
-        (session.user as any).emailVerified = (token as any).emailVerified;
-        (session.user as any).role = (token as any).role;
+        session.user.id = session.user.accountId = (token as any).id;
+        session.user.emailVerified = token.emailVerified;
+        session.user.role = token.role;
+        if (token.role === 'PARENT') await openChild(session.user);
       }
 
       return session;

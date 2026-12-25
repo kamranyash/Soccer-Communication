@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Notice from '@/components/Notice';
-import { sendJson } from '@/lib/submit';
+import { childShown, sendJson } from '@/lib/submit';
 import Section from './Section';
 
 async function readJson(res: Response, fallback: string) {
@@ -52,7 +52,7 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
     setError('');
     try {
       const failed = 'The clip did not upload. Try again.';
-      const config = await fetch('/api/upload/profile-video/config');
+      const config = await fetch('/api/upload/profile-video/config', { headers: childShown() });
       if (config.ok) {
         // Straight to Cloudinary, because clips are too big to go through our server.
         const { cloudName, uploadPreset } = await config.json();
@@ -66,7 +66,7 @@ export function VideoUpload({ media }: { media: { id: string; type: string; url:
       } else {
         const form = new FormData();
         form.append('file', file);
-        const res = await fetch('/api/upload/profile-video', { method: 'POST', body: form });
+        const res = await fetch('/api/upload/profile-video', { method: 'POST', body: form, headers: childShown() });
         await readJson(res, failed);
       }
       router.refresh();

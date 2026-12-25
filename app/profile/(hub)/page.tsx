@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Notice from '@/components/Notice';
 import VerifyNotice from '@/components/VerifyNotice';
+import { missingFrom } from '@/lib/missing';
 import { getOwnCoach, getOwnPlayer } from '@/lib/queries';
 import { requireUser } from '@/lib/session';
 import Links from './Links';
@@ -19,27 +20,23 @@ export default async function ProfilePage() {
   if (!user.emailVerified) {
     return <VerifyNotice>Verify your email to fill in your profile, appear in the directory and send messages.</VerifyNotice>;
   }
+  const child = user.children && (profile?.firstName?.trim() || 'your child');
   if (!profile) return <Notice tone="error">We couldn’t find your profile. Write to us and we’ll sort it out.</Notice>;
 
-  const missing = [
-    !profile.photoUrl && 'photo',
-    !profile.firstName && 'name',
-    coach && !coach.club && 'club',
-    player && !player.position && 'position',
-    player && !player.ageGroup && 'age group',
-    !profile.level && 'level',
-    !profile.region && 'region',
-    player && !player.media.length && 'game footage',
-  ].filter(Boolean);
+  const missing = missingFrom(coach, player);
 
   return (
-    <div className="space-y-10">
+    // The key starts the forms over when a parent opens another child.
+    <div key={user.id} data-child={child && user.id} className="space-y-10">
       {!profile.isPublic ? (
-        <Notice>Your profile is hidden, so nobody can find you. Turn it back on under “Who can find you”.</Notice>
+        <Notice>
+          {child ? 'This profile is hidden, so nobody can find it.' : 'Your profile is hidden, so nobody can find you.'} Turn it back
+          on under “Who can find {child ?? 'you'}”.
+        </Notice>
       ) : (
         missing.length > 0 && <Notice>Still missing: {missing.join(', ')}. Filled-in profiles are easier to find.</Notice>
       )}
-      <ProfileForm player={player} coach={coach} />
+      <ProfileForm player={player} coach={coach} child={child} />
       <Links media={profile.media} isCoach={isCoach} />
       {player && <VideoUpload media={player.media} />}
     </div>

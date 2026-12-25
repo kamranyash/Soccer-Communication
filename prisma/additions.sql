@@ -1,5 +1,5 @@
--- Tables for pickup games, scrimmages, tournaments, profile photos and the visitor counter.
--- Runs before every build (see package.json), so every statement only adds what is missing and never changes or removes anything.
+-- Tables for pickup games, scrimmages, tournaments, profile photos and the visitor counter, and what parents' accounts need.
+-- Runs before every build (see package.json), so every statement only adds or allows what is missing and never touches what is saved.
 -- Keep it matched to schema.prisma.
 
 CREATE TABLE IF NOT EXISTS "PickupGame" (
@@ -116,3 +116,11 @@ CREATE TABLE IF NOT EXISTS "Admin" (
     CONSTRAINT "Admin_pkey" PRIMARY KEY ("userId"),
     CONSTRAINT "Admin_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- Parents, and the children whose profiles they run. A child has no email address, because only the parent signs in.
+-- Nothing in this file may use 'PARENT': Postgres can't add a value and use it in one go.
+ALTER TYPE "Role" ADD VALUE IF NOT EXISTS 'PARENT';
+ALTER TABLE "User" ALTER COLUMN "email" DROP NOT NULL;
+ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "parentId" TEXT
+    CONSTRAINT "User_parentId_fkey" REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+CREATE INDEX IF NOT EXISTS "User_parentId_idx" ON "User"("parentId");

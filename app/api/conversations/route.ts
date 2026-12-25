@@ -9,6 +9,7 @@ export const POST = (req: NextRequest) =>
     if (typeof otherUserId !== 'string' || otherUserId === user.id) {
       throw new Refusal(400, 'Choose someone to message.');
     }
+    if (user.children?.some((c) => c.id === otherUserId)) throw new Refusal(400, 'That’s your own child.');
     const id = await openConversation(user.id, otherUserId);
     if (!id) throw new Refusal(404, 'This person can’t be messaged right now.');
     return { id };

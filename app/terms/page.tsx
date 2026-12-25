@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: openGraph({ title: 'Terms and conditions', description, url: '/terms' }),
 };
 
-const UPDATED = 'December 24, 2026';
+const UPDATED = 'December 25, 2026';
 
 export default function TermsPage() {
   const email = <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
@@ -33,7 +33,8 @@ export default function TermsPage() {
           <h2>Your account</h2>
           <ul>
             <li>If you’re under 18, a parent or guardian has to agree to these terms for you.</li>
-            <li>If a player is under 13, a parent or guardian has to make the account and run it.</li>
+            <li>If a player is under 13, a parent or guardian has to sign up and run the profile for them.</li>
+            <li>Parents, only add your own children, or children you’re the guardian of. You’re responsible for their profiles.</li>
             <li>Use your real name and true details. Coaches, only list a club or team you work with.</li>
             <li>Keep your password to yourself. You’re responsible for what happens on your account.</li>
           </ul>

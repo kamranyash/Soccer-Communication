@@ -14,10 +14,13 @@ const OUTLINE = 'M34 7.5C29 10 24 12 19.5 14C12.5 18.5 6 31 2.5 43C7.5 48 15 50.
 /** A numbered jersey with the light from the upper left. Without a kit it's an empty spot: just the outline. */
 export default function Shirt({
   number,
+  name,
   kit,
   className,
 }: {
   number?: number | string | null;
+  /** Printed above the number, as on the back of a match shirt. */
+  name?: string;
   kit?: Kit;
   className?: string;
 }) {
@@ -43,12 +46,26 @@ export default function Shirt({
           <path d={LEFT} fill={kit.sleeve} />
           <path d={RIGHT} fill={kit.sleeve} />
           <path d={BODY} fill={kit.body} />
-          {number != null && (
+          {name && (
             <text
               x="50"
-              y="65"
+              y="31"
               textAnchor="middle"
-              fontSize={String(number).length > 1 ? 38 : 42}
+              fontSize={Math.min(8.5, 72 / name.length)}
+              fontWeight="800"
+              letterSpacing=".1"
+              fill={kit.number}
+              style={{ fontFamily: 'var(--font-franklin), sans-serif' }}
+            >
+              {name.toUpperCase()}
+            </text>
+          )}
+          {number != null && (
+            <text
+              x={name ? 49 : 50}
+              y={name ? 71 : 65}
+              textAnchor="middle"
+              fontSize={(String(number).length > 1 ? 38 : 42) + (name && String(number).length < 2 ? 6 : 0)}
               fontWeight="800"
               letterSpacing="-2"
               fill={kit.number}

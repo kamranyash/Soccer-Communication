@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import ChildFields, { type ChildAnswers } from './ChildFields';
 import { ChoiceField, SelectField, TextField } from './Field';
 import Face from './Face';
 import { POSITION_NAMES, REGION_NAMES, regionByName } from '@/lib/options';
+import type { Role } from '@/lib/roles';
 
-export type Role = 'PLAYER' | 'COACH';
-export type Answers = { role: Role; position: string; region: string; club: string };
+export type Answers = ChildAnswers & { role: Role; club: string };
 
 /** The questions every new account answers, whether it starts with an email or Google. */
 export default function RolePicker({ value, onChange }: { value: Answers; onChange: (value: Answers) => void }) {
@@ -21,55 +22,85 @@ export default function RolePicker({ value, onChange }: { value: Answers; onChan
         name="role"
         options={[
           { value: 'PLAYER', label: 'Player' },
+          { value: 'PARENT', label: 'Parent' },
           { value: 'COACH', label: 'Coach' },
         ]}
         value={role}
         onChange={(next) => set({ role: next })}
       />
-      {role === 'PLAYER' ? (
-        <SelectField
-          label="Position"
-          name="position"
-          options={POSITION_NAMES}
-          placeholder="Choose later"
-          value={position}
-          onChange={(e) => set({ position: e.target.value })}
-        />
+      {role === 'PARENT' ? (
+        <ChildFields value={value} onChange={set} />
       ) : (
-        <TextField
-          label="Club"
-          name="club"
-          maxLength={120}
-          autoComplete="organization"
-          value={club}
-          onChange={(e) => set({ club: e.target.value })}
-        />
+        <>
+          {role === 'PLAYER' ? (
+            <SelectField
+              label="Position"
+              name="position"
+              options={POSITION_NAMES}
+              placeholder="Choose later"
+              value={position}
+              onChange={(e) => set({ position: e.target.value })}
+            />
+          ) : (
+            <TextField
+              label="Club"
+              name="club"
+              maxLength={120}
+              autoComplete="organization"
+              value={club}
+              onChange={(e) => set({ club: e.target.value })}
+            />
+          )}
+          <SelectField
+            label="Region"
+            name="region"
+            options={REGION_NAMES}
+            placeholder="Choose later"
+            value={region}
+            onChange={(e) => set({ region: e.target.value })}
+            hint={cities && `Includes ${cities.join(', ')}`}
+          />
+        </>
       )}
-      <SelectField
-        label="Region"
-        name="region"
-        options={REGION_NAMES}
-        placeholder="Choose later"
-        value={region}
-        onChange={(e) => set({ region: e.target.value })}
-        hint={cities && `Includes ${cities.join(', ')}`}
-      />
     </>
   );
 }
 
+const CARDS = {
+  PLAYER: {
+    photo: 'sit' as const,
+    line: 'Coaches search by position. Be on the list.',
+    intro: 'Free. This is your shirt until you add a photo.',
+  },
+  PARENT: {
+    photo: 'cleats' as const,
+    line: 'One sign-in for all your players.',
+    intro: 'Free. More than one child? Add the others once you’re in.',
+  },
+  COACH: {
+    photo: 'field' as const,
+    line: 'Post a spot. Players message you.',
+    intro: 'Free. This is your badge until you add a photo.',
+  },
+};
+
 /** The circle and photo change with the answers. */
 export function useAnswers(role: Role, position: string) {
-  const [answers, setAnswers] = useState<Answers>({ role, position, region: '', club: '' });
-  const isCoach = answers.role === 'COACH';
+  const [answers, setAnswers] = useState<Answers>({ role, position, region: '', club: '', child: '', ageGroup: '' });
   return {
     answers,
     setAnswers,
     card: {
-      photo: isCoach ? ('field' as const) : ('sit' as const),
-      line: isCoach ? 'Post a spot. Players message you.' : 'Coaches search by position. Be on the list.',
-      face: <Face isCoach={isCoach} name={answers.club} region={answers.region} position={answers.position} className="h-full w-full" />,
-      intro: isCoach ? 'Free. This is your badge until you add a photo.' : 'Free. This is your shirt until you add a photo.',
+      ...CARDS[answers.role],
+      face: (
+        <Face
+          isCoach={answers.role === 'COACH'}
+          name={answers.club}
+          region={answers.region}
+          position={answers.position}
+          className="h-full w-full"
+        />
+      ),
     },
   };
 }

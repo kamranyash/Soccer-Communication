@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
 import { getServerSession } from 'next-auth';
+import { CHILD_GONE } from '@/lib/api';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 
@@ -17,6 +18,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    if (session.user.role === 'PARENT') return NextResponse.json({ error: CHILD_GONE }, { status: 403 });
     if (session.user.role !== 'PLAYER') {
       return NextResponse.json(
         { error: 'Only players can upload videos' },

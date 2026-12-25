@@ -15,10 +15,11 @@ const PLAYERS = { href: '/players', label: 'Players' };
 const COACHES = { href: '/coaches', label: 'Coaches' };
 const ADMIN = { href: '/admin', label: 'Admin' };
 
-/** Coaches look for players and players look for coaches, so each only gets the other. */
+/** Coaches look for players and players look for coaches, so each only gets the other. A parent counts as the child they have open. */
 function linksFor(role?: string) {
   if (role === 'COACH') return [TRYOUTS, TOURNAMENTS, SCRIMMAGES, PICKUP, PLAYERS];
   if (role === 'PLAYER') return [TRYOUTS, TOURNAMENTS, PICKUP, COACHES];
+  if (role === 'PARENT') return [TRYOUTS, TOURNAMENTS, PICKUP, { href: '/profile/add-child', label: 'Add your child' }];
   // Came in with Google and hasn't said which yet.
   if (role === 'VISITOR') return [TRYOUTS, TOURNAMENTS, PICKUP, { href: '/auth/welcome', label: 'Finish signing up' }];
   return [TRYOUTS, TOURNAMENTS, PICKUP, PLAYERS, COACHES];
@@ -49,7 +50,7 @@ export default function Navbar() {
     <header className="on-dark sticky top-0 z-30 bg-socal-night text-white">
       <nav aria-label="Main" className="px-5 sm:px-8 lg:px-10">
         <div className="flex h-[var(--header)] items-center">
-          <Link href="/" className="mr-auto shrink-0 origin-left scale-[0.92] lg:scale-100">
+          <Link href={me && me.role !== 'VISITOR' ? '/home' : '/'} className="mr-auto shrink-0 origin-left scale-[0.92] lg:scale-100">
             <Logo />
           </Link>
 

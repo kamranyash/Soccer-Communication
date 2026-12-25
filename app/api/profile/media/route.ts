@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
 import { getServerSession } from 'next-auth';
 import { z } from 'zod';
+import { CHILD_GONE } from '@/lib/api';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 import { MAX_LINKS, readLink } from '@/lib/links';
@@ -10,6 +11,7 @@ const refuse = (error: string, status: number) => NextResponse.json({ error }, {
 
 async function editor() {
   const user = (await getServerSession(authOptions))?.user;
+  if (user?.role === 'PARENT') return refuse(CHILD_GONE, 403);
   if (!user || (user.role !== 'PLAYER' && user.role !== 'COACH')) return refuse('Sign in to edit your profile.', 401);
   if (!user.emailVerified) return refuse('Verify your email before editing your profile.', 403);
   return user;

@@ -206,13 +206,20 @@ export default function Shootout() {
           )}
         </div>
 
-        <div className="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-3 sm:bottom-12">
-          <Link href="/auth/signup" className="btn-bib sm:text-lg">
-            Join as a player
-          </Link>
-          <Link href="/auth/signup?role=coach" className="btn bg-white text-socal-ink hover:bg-socal-mist sm:text-lg">
-            Join as a coach
-          </Link>
+        <div className="absolute inset-x-0 bottom-5 z-20 flex flex-wrap justify-center gap-2.5 px-3 sm:bottom-12 sm:gap-3">
+          <p className="basis-full text-center font-semibold text-white sm:hidden">Join as a</p>
+          {[
+            ['Player', '/auth/signup'],
+            ['Parent', '/auth/signup?role=parent'],
+            ['Coach', '/auth/signup?role=coach'],
+          ].map(([who, href]) => (
+            <Link key={who} href={href} aria-label={`Join as a ${who.toLowerCase()}`} className="btn-bib w-[30vw] max-w-[7.5rem] px-0 sm:w-auto sm:max-w-none sm:px-7 sm:text-lg">
+              <span>
+                <span className="hidden sm:inline">Join as a </span>
+                <span className="sm:lowercase">{who}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

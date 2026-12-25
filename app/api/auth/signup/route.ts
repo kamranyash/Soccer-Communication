@@ -3,12 +3,14 @@ import { prisma } from '@/lib/db';
 import bcrypt from 'bcryptjs';
 import { generateVerificationToken, sendVerificationEmail } from '@/lib/email';
 import { z } from 'zod';
+import { newChild } from '@/lib/family';
 import { POSITION_NAMES, REGION_NAMES } from '@/lib/options';
+import { childSchema } from '@/lib/schemas';
 
 const signupSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
-  role: z.enum(['PLAYER', 'COACH']),
+  role: z.enum(['PLAYER', 'COACH', 'PARENT']),
   region: z.enum(REGION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
   position: z.enum(POSITION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
   club: z.string().trim().max(120).optional(),
@@ -25,6 +27,10 @@ export async function POST(req: NextRequest) {
       );
     }
     const { email, password, role, region, position, club } = parsed.data;
+    const child = role === 'PARENT' ? childSchema.safeParse(body) : null;
+    if (child && !child.success) {
+      return NextResponse.json({ error: child.error.issues[0].message }, { status: 400 });
+    }
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
@@ -47,6 +53,7 @@ export async function POST(req: NextRequest) {
         email,
         password: hashedPassword,
         role,
+        ...(child && { children: { create: newChild(child.data, null) } }),
       },
     });
 

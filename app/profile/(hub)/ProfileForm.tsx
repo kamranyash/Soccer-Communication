@@ -13,7 +13,16 @@ import PositionPicker from './PositionPicker';
 import RecordFields from './RecordFields';
 import Section from './Section';
 
-export default function ProfileForm({ player, coach }: { player: OwnPlayer | null; coach: OwnCoach | null }) {
+export default function ProfileForm({
+  player,
+  coach,
+  child,
+}: {
+  player: OwnPlayer | null;
+  coach: OwnCoach | null;
+  /** What to call the player, when it's their parent filling this in. */
+  child?: string;
+}) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const saved = useRef('');
@@ -40,9 +49,9 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
     if (state !== 'changed') return;
     const closing = (e: BeforeUnloadEvent) => e.preventDefault();
     const following = (e: MouseEvent) => {
-      const link = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+      const link = (e.target as Element).closest?.('a[href], [data-leaves]') as HTMLAnchorElement | null;
       if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (confirm('Leave without saving your changes?')) return;
+      if (confirm('Leave without saving your changes?')) return setState('same');
       e.preventDefault();
       e.stopPropagation();
     };
@@ -87,13 +96,20 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
   );
 
   return (
-    <form ref={form} onSubmit={submit} onInput={check} onClick={check} className="space-y-10">
+    <form
+      ref={form}
+      onSubmit={submit}
+      onInput={check}
+      onClick={check}
+      data-unsaved={state === 'changed' || state === 'saving' ? '' : undefined}
+      className="space-y-10"
+    >
       {player && (
         <Section title="Positions">
           <PositionPicker saved={player.position} region={region} />
         </Section>
       )}
-      <Section title="Your team">
+      <Section title={child ? 'Team' : 'Your team'}>
         <div className="grid gap-5 sm:grid-cols-2">
           {player && (
             <>
@@ -111,10 +127,10 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
         </div>
         {coach && <RecordFields record={coach.record} />}
       </Section>
-      <Section title="About you">
+      <Section title={child ? `About ${child}` : 'About you'}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <TextField label="First name" name="firstName" maxLength={60} autoComplete="given-name" defaultValue={profile.firstName ?? ''} />
-          <TextField label="Last name" name="lastName" maxLength={60} autoComplete="family-name" defaultValue={profile.lastName ?? ''} />
+          <TextField label="First name" name="firstName" required={!!child} maxLength={60} autoComplete={child ? 'off' : 'given-name'} defaultValue={profile.firstName ?? ''} />
+          <TextField label="Last name" name="lastName" maxLength={60} autoComplete={child ? 'off' : 'family-name'} defaultValue={profile.lastName ?? ''} />
         </div>
         <TextArea
           label="About"
@@ -131,18 +147,18 @@ export default function ProfileForm({ player, coach }: { player: OwnPlayer | nul
       </Section>
       <Section
         title="Contact"
-        note={<>Optional. Members with a verified email can see these.{player && ' If you’re under 18, use a parent’s or guardian’s.'}</>}
+        note={<>Optional. Members with a verified email can see these.{child ? ' Use yours, not your child’s.' : player && ' If you’re under 18, use a parent’s or guardian’s.'}</>}
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField label="Contact email" name="contactEmail" type="email" maxLength={200} defaultValue={profile.contactEmail ?? ''} />
           <TextField label="Contact phone" name="contactPhone" type="tel" maxLength={40} defaultValue={profile.contactPhone ?? ''} />
         </div>
       </Section>
-      <Section title="Who can find you">
+      <Section title={`Who can find ${child ?? 'you'}`}>
         <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-socal-mist p-4">
           <input type="checkbox" name="visible" defaultChecked={profile.isPublic} className="mt-1 h-5 w-5 shrink-0 accent-socal-blue" />
           <span>
-            <span className="block font-semibold">Show my profile in the directory</span>
+            <span className="block font-semibold">Show {child ? 'this' : 'my'} profile in the directory</span>
             <span className="text-socal-slate">
               {coach ? 'Turning this off also hides your posts.' : 'Turn this off and only people you’ve messaged can reach you.'}
             </span>

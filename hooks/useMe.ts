@@ -32,12 +32,12 @@ export function leave() {
   return signOut({ callbackUrl: '/' });
 }
 
-const load = async (url: string): Promise<(Face & { unread: number }) | undefined> => {
+const load = async (url: string): Promise<(Face & { unread: number; unreadBy?: Record<string, number> }) | undefined> => {
   const res = await fetch(url);
   return res.ok ? res.json() : undefined;
 };
 
-/** Unread conversations, kept up to date while the page is open. */
+/** Unread conversations, kept up to date while the page is open. For a parent, `unreadBy` splits them by child. */
 export function useAccount() {
   const { status } = useSession();
   return useSWR(status === 'authenticated' ? ME_URL : null, load, { refreshInterval: 30000 }).data;

@@ -14,6 +14,7 @@ enum Role {
   VISITOR
   PLAYER
   COACH
+  PARENT
 }
 
 enum PostType {
@@ -29,7 +30,8 @@ enum MediaType {
 
 model User {
   id            String    @id @default(cuid())
-  email         String    @unique
+  /// Empty for a child, who can't sign in.
+  email         String?   @unique
   password      String
   role          Role      @default(VISITOR)
   emailVerified DateTime?
@@ -37,6 +39,11 @@ model User {
   updatedAt     DateTime  @updatedAt
   /// The last time they opened a page while signed in, to within ten minutes. /privacy says so.
   lastSeenAt    DateTime?
+
+  /// A child's profile belongs to the parent who made it and goes when they do.
+  parentId String?
+  parent   User?   @relation("Family", fields: [parentId], references: [id], onDelete: Cascade)
+  children User[]  @relation("Family")
 
   // Relations
   playerProfile      PlayerProfile?
@@ -56,6 +63,8 @@ model User {
   tournaments        Tournament[]
   tournamentEntries  TournamentEntry[]
   admin              Admin?
+
+  @@index([parentId])
 }
 
 /// Whoever may open /admin. Only lib/admin.ts adds anyone.

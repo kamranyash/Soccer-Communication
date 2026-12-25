@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Banner from '@/components/Banner';
 import Disc from '@/components/Disc';
+import ForChild from '@/components/ForChild';
 import MessageButton from '@/components/MessageButton';
 import Footage from '@/components/Footage';
 import { ContactDetails, Facts } from '@/components/ProfileParts';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PlayerPage({ params }: { params: { userId: string } }) {
-  await requireUser(`/players/${params.userId}`);
+  const user = await requireUser(`/players/${params.userId}`);
   if (!isMember(await getSession())) {
     return (
       <div className="page max-w-2xl py-16">
@@ -75,7 +76,13 @@ export default async function PlayerPage({ params }: { params: { userId: string 
         </div>
         <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-sans text-lg font-semibold">Contact</h2>
-          <MessageButton userId={player.userId} label="Send a message" />
+          {player.byParent && <p className="!mt-2 leading-snug text-socal-slate">{player.firstName?.trim() || 'This player'}’s parent runs this profile and answers messages.</p>}
+          {!user.children?.some((c) => c.id === player.userId) && (
+            <>
+              <ForChild kids={user.children} current={user.id} />
+              <MessageButton userId={player.userId} label="Send a message" />
+            </>
+          )}
           <ContactDetails email={player.contactEmail} phone={player.contactPhone} />
         </aside>
       </div>

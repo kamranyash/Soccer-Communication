@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import ActionButton from '@/components/ActionButton';
 import Banner from '@/components/Banner';
 import KeepFresh from '@/components/KeepFresh';
+import ForChild from '@/components/ForChild';
 import MessageButton from '@/components/MessageButton';
 import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
@@ -61,6 +62,8 @@ export default async function PickupGamePage({ params }: Props) {
   const region = regionByName(game.region);
   const url = `/api/pickup/${game.id}`;
 
+  const kids = session?.user.children;
+  const child = kids?.find((c) => c.id === viewerId)?.name;
   const isHost = game.hostId === viewerId;
   const joined = !!more?.going.some(({ user }) => user.id === viewerId);
   const over = game.endsAt <= new Date();
@@ -158,7 +161,8 @@ export default async function PickupGamePage({ params }: Props) {
           )}
         </article>
 
-        <aside className="space-y-3 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
+        <aside className="space-y-4 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
+          {member && !closed && <ForChild kids={kids} current={viewerId} />}
           {!session ? (
             <>
               <p className="pb-1 text-lg font-semibold leading-snug">Sign in to see the field and say you’re in.</p>
@@ -197,11 +201,11 @@ export default async function PickupGamePage({ params }: Props) {
               {!closed &&
                 (joined ? (
                   <>
-                    <Notice tone="success">You’re in. See you out there.</Notice>
+                    <Notice tone="success">{child ? `${child} is in.` : 'You’re in.'} See you out there.</Notice>
                     <ActionButton
                       url={`${url}/going`}
                       method="DELETE"
-                      label="I can’t make it"
+                      label={child ? `${child} can’t make it` : 'I can’t make it'}
                       busyLabel="Saving"
                       className="btn-outline w-full"
                     />
@@ -210,8 +214,8 @@ export default async function PickupGamePage({ params }: Props) {
                   <Notice>This game is full. Check back in case someone drops out.</Notice>
                 ) : (
                   <>
-                    <ActionButton url={`${url}/going`} label="I’m in" busyLabel="Saving" />
-                    <p className="text-socal-slate">Don’t know this group yet? Bring a friend or a parent.</p>
+                    <ActionButton url={`${url}/going`} label={child ? `${child} is in` : 'I’m in'} busyLabel="Saving" />
+                    <p className="text-socal-slate">Don’t know this group yet? {child ? 'Go along and stay for the game.' : 'Bring a friend or a parent.'}</p>
                   </>
                 ))}
               {hostListed && <MessageButton userId={game.hostId} label="Message the host" className="btn-outline w-full" />}

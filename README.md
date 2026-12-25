@@ -7,6 +7,8 @@ A web platform that connects Southern California club players and coaches. Playe
 ### Core Features
 - ✅ **User Authentication**: Email/password sign-up with email verification
 - ✅ **Role-Based Access**: Separate profiles for Players and Coaches
+- ✅ **Parents**: One sign-in for several children, each with their own player profile, games and messages (`lib/family.ts`)
+- ✅ **Member Home** (`/home`): Where members land after signing in, with their next game, messages and tryouts or players near them
 - ✅ **Player Profiles**: Team, position, level, age group, contact info, and media uploads
 - ✅ **Coach Profiles**: Club, team name, level, record, contact info, and media uploads
 - ✅ **Public Directories**: Searchable player and coach directories with filters
@@ -22,6 +24,7 @@ A web platform that connects Southern California club players and coaches. Playe
 
 ### User Permissions
 - **Players**: Can create profiles, upload media, message coaches
+- **Parents**: Can do what players can, for each of their children
 - **Coaches**: Can create profiles, post tryouts/needs, message players
 - **Visitors**: Can browse/search public profiles and coach posts (must sign in to message)
 

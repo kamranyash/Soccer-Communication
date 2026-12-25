@@ -4,6 +4,7 @@ import Banner from '@/components/Banner';
 import Crest from '@/components/Crest';
 import Disc from '@/components/Disc';
 import JsonLd from '@/components/JsonLd';
+import ForChild from '@/components/ForChild';
 import MessageButton from '@/components/MessageButton';
 import { ContactDetails, Facts, Seasons, TeamLinks } from '@/components/ProfileParts';
 import { Breadcrumbs } from '@/components/list-parts';
@@ -21,10 +22,11 @@ import { breadcrumbs } from '@/lib/structured-data';
 type Props = { params: { userId: string } };
 
 async function load(userId: string) {
-  const member = isMember(await getSession());
+  const session = await getSession();
+  const member = isMember(session);
   const coach = await getCoach(userId, member);
   if (!coach) notFound();
-  return { coach, member };
+  return { coach, member, user: session?.user };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -55,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CoachPage({ params }: Props) {
-  const { coach, member } = await load(params.userId);
+  const { coach, member, user } = await load(params.userId);
   const name = fullName(coach, 'Coach');
   const region = regionByName(coach.region);
   const url = `${SITE_URL}/coaches/${coach.userId}`;
@@ -142,6 +144,7 @@ export default async function CoachPage({ params }: Props) {
 
         <aside className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-sans text-lg font-semibold">Contact</h2>
+          <ForChild kids={user?.children} current={user?.id} />
           <MessageButton userId={coach.userId} label="Send a message" />
           {member ? (
             <ContactDetails email={coach.contactEmail} phone={coach.contactPhone} />

@@ -5,8 +5,11 @@ import Link from 'next/link';
 import { POSITIONS, aOrAn } from '@/lib/options';
 import { useBall } from './BallField';
 import Photo from './Photo';
+import Jersey, { type Kit } from './Shirt';
 
-type Role = 'player' | 'coach';
+/** From the back to the front, each position once. */
+const CHOICES = POSITIONS.filter((p) => p.id !== 'cb2').reverse();
+const YOURS: Kit = { body: '#FFD43B', sleeve: '#0B1636', number: '#0B1636' };
 
 /** Where the lines of the photographed field are, in percent of the photo. Our goal is on the left. */
 const FIELD = { left: 17, right: 83.6, top: 16.2, bottom: 84.2 };
@@ -17,10 +20,9 @@ const place = (x: number, y: number) => ({
   top: FIELD.top + (x / 100) * (FIELD.bottom - FIELD.top),
 });
 
-/** Pick the open position on a real field. The ball gets passed to it. */
+/** Pick a position on a real field. The ball gets passed to it, and it's on the back of the big shirt. */
 export default function Lineup() {
   const [openId, setOpenId] = useState('lb');
-  const [role, setRole] = useState<Role>('player');
   const { controls: ball } = useBall();
   useEffect(() => ball?.refresh(), [ball, openId]);
 
@@ -30,103 +32,92 @@ export default function Lineup() {
   const spot = place(open.x, open.y);
 
   return (
-    <section className="page relative hidden pt-20 md:block">
-      <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[19rem_1fr]">
-        <div>
-          <h2 className="text-title">Which spot is open?</h2>
-          <p className="mt-3 text-socal-slate">Click a position and the ball goes to it.</p>
-          <fieldset className="mt-6 grid max-w-xs grid-cols-2 rounded-lg bg-socal-mist p-1">
-            <legend className="sr-only">Are you a player or a coach?</legend>
-            {(['player', 'coach'] as const).map((value) => (
-              <label key={value} className="cursor-pointer text-center font-semibold">
-                <input
-                  type="radio"
-                  name="role"
-                  value={value}
-                  checked={role === value}
-                  onChange={() => setRole(value)}
-                  className="peer sr-only"
-                />
-                <span className="block rounded px-3 py-2 text-socal-slate transition-colors hover:text-socal-ink peer-checked:bg-socal-night peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-socal-blue">
-                  {value === 'player' ? 'I play' : 'I coach'}
-                </span>
-              </label>
-            ))}
-          </fieldset>
-          <div className="mt-3 grid max-w-xs gap-2.5" aria-live="polite">
-            {role === 'player' ? (
-              <>
-                <Link href={`/auth/signup?${query}`} className="btn-primary">
-                  Sign up as {aOrAn(position)}
-                </Link>
-                <Link href="/posts" className="btn-outline">
-                  See tryouts
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link href={`/players?${query}`} className="btn-primary">
-                  Find {aOrAn(position)}
-                </Link>
-                <Link href="/posts/create" className="btn-outline">
-                  Post an open spot
-                </Link>
-              </>
-            )}
+    <section data-roll="section" className="relative pt-10 sm:pt-28">
+      <div className="on-dark bg-socal-blue text-white">
+        <div className="page grid items-center gap-x-10 py-9 sm:py-14 lg:grid-cols-[21rem_1fr] xl:grid-cols-[23rem_1fr] xl:gap-x-14">
+          <div className="relative z-20 min-w-0 text-center">
+            <h2 className="whitespace-nowrap text-[2.25rem] leading-none tracking-[-0.045em] xl:text-[2.75rem]">What do you play?</h2>
+            <Jersey
+              key={openId}
+              name={open.name}
+              number={open.number}
+              kit={YOURS}
+              className="joins mx-auto -mb-1 mt-3 w-52 drop-shadow-[0_14px_14px_rgb(11_22_54/0.45)] sm:w-64 lg:w-[19rem] xl:w-[21rem]"
+            />
+            <fieldset className="mt-3 grid grid-cols-5 gap-1 sm:flex sm:justify-center lg:hidden">
+              <legend className="sr-only">Your position</legend>
+              {CHOICES.map((p) => (
+                <label key={p.id} className="cursor-pointer font-bold">
+                  <input type="radio" name="position" value={p.id} checked={p.name === open.name} onChange={() => setOpenId(p.id)} className="peer sr-only" />
+                  <span className="flex h-11 min-w-11 items-center justify-center rounded-lg px-2.5 peer-checked:bg-white peer-checked:text-socal-ink peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-socal-bib">
+                    <span aria-hidden="true">{p.short}</span>
+                    <span className="sr-only">{p.name}</span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="mt-4 flex justify-center gap-3">
+              <Link href={`/auth/signup?${query}`} aria-label={`That’s me: sign up as ${aOrAn(position)}`} className="btn-bib sm:px-7 sm:text-lg">
+                That’s me
+              </Link>
+              <Link href={`/players?${query}`} aria-label={`I need one: find ${aOrAn(position)}`} className="btn-ghost sm:px-7 sm:text-lg">
+                I need one
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <fieldset className="on-dark relative aspect-[1800/1055] overflow-hidden rounded-lg bg-socal-night">
-          <legend className="sr-only">Choose the open position</legend>
-          <div className="absolute inset-0" style={{ transform: `scale(${ZOOM})` }}>
-            <DrawnField />
-            <Photo id="lineup" sizes="(min-width: 1216px) 68rem, 130vw" className="relative brightness-[1.3] saturate-[1.1]" />
-          </div>
-          <span
-            data-roll="via"
-            className="absolute aspect-square w-[3%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${board(spot.left) + 5}%`, top: `${board(spot.top) + 1.5}%` }}
-            aria-hidden="true"
-          />
-          {POSITIONS.map((p) => {
-            const isOpen = p.id === openId;
-            const at = place(p.x, p.y);
-            return (
-              <label
-                key={p.id}
-                className="group absolute z-10 flex w-20 -translate-x-1/2 -translate-y-6 cursor-pointer flex-col items-center"
-                style={{ left: `${board(at.left)}%`, top: `${board(at.top)}%` }}
-              >
-                <input
-                  type="radio"
-                  name="open-position"
-                  value={p.id}
-                  checked={isOpen}
-                  onChange={() => setOpenId(p.id)}
-                  className="peer sr-only"
-                />
-                <span className="relative block h-12 w-[3.25rem] rounded-lg transition-transform duration-150 group-hover:-translate-y-1 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
-                  <Shirt look={isOpen ? 'open' : p.id === 'gk' ? 'keeper' : 'team'} />
+          <fieldset className="on-dark relative hidden aspect-[1800/1055] overflow-hidden rounded-2xl bg-socal-night lg:block">
+            <legend className="sr-only">Choose a position on the field</legend>
+            <div className="absolute inset-0" style={{ transform: `scale(${ZOOM})` }}>
+              <DrawnField />
+              <Photo id="lineup" sizes="(min-width: 1216px) 68rem, 130vw" className="relative brightness-[1.3] saturate-[1.1]" />
+            </div>
+            <span
+              data-roll="via"
+              className="absolute aspect-square w-[3%] -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${board(spot.left) + 5}%`, top: `${board(spot.top) + 1.5}%` }}
+              aria-hidden="true"
+            />
+            {POSITIONS.map((p) => {
+              const isOpen = p.id === openId;
+              const at = place(p.x, p.y);
+              return (
+                <label
+                  key={p.id}
+                  className="group absolute z-10 flex w-20 -translate-x-1/2 -translate-y-6 cursor-pointer flex-col items-center"
+                  style={{ left: `${board(at.left)}%`, top: `${board(at.top)}%` }}
+                >
+                  <input
+                    type="radio"
+                    name="open-position"
+                    value={p.id}
+                    checked={isOpen}
+                    onChange={() => setOpenId(p.id)}
+                    className="peer sr-only"
+                  />
+                  <span className="relative block h-12 w-[3.25rem] rounded-lg transition-transform duration-150 group-hover:-translate-y-1 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
+                    <Shirt look={isOpen ? 'open' : p.id === 'gk' ? 'keeper' : 'team'} />
+                    <span
+                      className={`absolute inset-x-0 top-[0.8rem] text-center text-lg font-extrabold leading-none tracking-tight ${
+                        isOpen ? 'text-socal-bib' : p.id === 'gk' ? 'text-white' : 'text-socal-ink'
+                      }`}
+                    >
+                      {p.number}
+                    </span>
+                  </span>
                   <span
-                    className={`absolute inset-x-0 top-[0.8rem] text-center text-lg font-extrabold leading-none tracking-tight ${
-                      isOpen ? 'text-socal-bib' : p.id === 'gk' ? 'text-white' : 'text-socal-ink'
+                    className={`mt-0.5 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold leading-tight ${
+                      isOpen ? 'bg-socal-bib text-socal-ink' : 'bg-socal-night/80 text-white'
                     }`}
                   >
-                    {p.number}
+                    <span aria-hidden="true">{p.short}</span>
+                    <span className="sr-only">{p.name}</span>
                   </span>
-                </span>
-                <span
-                  className={`mt-0.5 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold leading-tight ${
-                    isOpen ? 'bg-socal-bib text-socal-ink' : 'bg-socal-night/80 text-white'
-                  }`}
-                >
-                  <span aria-hidden="true">{isOpen ? `${p.short} open` : p.short}</span>
-                  <span className="sr-only">{p.name}</span>
-                </span>
-              </label>
-            );
-          })}
-        </fieldset>
+                </label>
+              );
+            })}
+          </fieldset>
+        </div>
       </div>
     </section>
   );

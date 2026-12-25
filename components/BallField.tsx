@@ -6,9 +6,9 @@ import { drawBall, roll, type Quat } from '@/lib/ball';
 /**
  * The ball that travels down the homepage with the reader.
  *
- * Its route is drawn from the page itself: it starts at `data-roll="start"`, stops by the open spot on the lineup
- * board (`data-roll="via"`, wide screens only), runs down the margin beside each
- * `data-roll="section"`, crosses the screen in the gap between two sections, and stops at `data-roll="spot"`.
+ * Its route is drawn from the page itself: it starts at `data-roll="start"`, runs down the margin beside each
+ * `data-roll="section"`, crosses the screen in the gap between two sections, stops by the open spot on each field it
+ * passes (`data-roll="via"`, wide screens only), and ends at `data-roll="spot"`.
  * Scrolling decides how far along the route it is. Everything else (being thrown, passed or shot) moves it
  * off the route by an offset that later springs back to nothing.
  */
@@ -111,7 +111,6 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
   function build(keepPlace: boolean) {
     const startEl = root.querySelector('[data-roll="start"]');
     const spotEl = root.querySelector('[data-roll="spot"]');
-    const viaEl = root.querySelector<HTMLElement>('[data-roll="via"]');
     const sections = [...root.querySelectorAll<HTMLElement>('[data-roll="section"]')];
     if (!startEl || !spotEl || !sections.length) return false;
 
@@ -142,37 +141,56 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
     stops = [{ scroll: Math.max(0, reach(start.y, 0.9)), s: 0 }];
     hops = [];
     sizes = [[0, start.w / 2]];
-    let from = start;
-    if (viaEl?.offsetParent) {
-      const via = place(viaEl);
-      const half = (via.y - start.y) / 2;
-      d += `C${start.x} ${start.y + half} ${via.x} ${via.y - half} ${via.x} ${via.y}`;
-      const at = length();
-      sizes.push([at * 0.45, big * 0.9], [at, via.w / 2]);
-      stops.push({ scroll: reach(via.y, 0.74), s: at }, { scroll: reach(via.y, 0.2), s: at });
-      from = via;
-    }
+    // Where it leaves from when it isn't in the margin, and how far down it has got when it is.
+    let from: { x: number; y: number } | null = start;
+    let down = 0;
+    let passed = 0;
+    const marks = [...root.querySelectorAll<HTMLElement>('[data-roll="section"], [data-roll="via"]')];
 
-    sections.forEach((el, i) => {
+    for (const el of marks) {
+      if (el.dataset.roll === 'via') {
+        if (!el.offsetParent) continue;
+        const via = place(el);
+        if (from) {
+          const half = (via.y - from.y) / 2;
+          d += `C${from.x} ${from.y + half} ${via.x} ${via.y - half} ${via.x} ${via.y}`;
+          sizes.push([length() * 0.45, big * 0.9]);
+        } else {
+          const x = side(passed - 1);
+          const turn = Math.max(down + 1, via.y - 260);
+          d += `L${x} ${turn}`;
+          sizes.push([length(), big]);
+          d += `C${x} ${lerp(turn, via.y, 0.75)} ${lerp(x, via.x, 0.35)} ${via.y} ${via.x} ${via.y}`;
+        }
+        const at = length();
+        sizes.push([at, via.w / 2]);
+        stops.push({ scroll: reach(via.y, 0.74), s: at }, { scroll: reach(via.y, 0.2), s: at });
+        from = via;
+        continue;
+      }
       const gap = parseFloat(getComputedStyle(el).paddingTop);
       const y = place(el).top + gap / 2;
-      if (i === 0) {
-        d += `C${from.x} ${lerp(from.y, y, 0.7)} ${side(0)} ${lerp(from.y, y, 0.3)} ${side(0)} ${y + gap / 2}`;
+      if (from) {
+        const x = side(passed);
+        d += `C${from.x} ${lerp(from.y, y, 0.7)} ${x} ${lerp(from.y, y, 0.3)} ${x} ${y + gap / 2}`;
         const s1 = length();
         sizes.push([lerp(sizes[sizes.length - 1][0], s1, 0.7), big]);
         stops.push({ scroll: reach(y, 0.58), s: s1 });
-        return;
+      } else {
+        const [a, b] = [side(passed - 1), side(passed)];
+        const bend = gap / 2;
+        d += `L${a} ${y - bend}`;
+        const cross = length();
+        d += `C${a} ${y + bend} ${b} ${y - bend} ${b} ${y + bend}`;
+        const to = length();
+        // Low enough to stay off the words above.
+        hops.push([cross + bend, to - bend, Math.max(5, bend - big - 4)]);
+        stops.push({ scroll: reach(y, 0.86), s: cross }, { scroll: reach(y, 0.44), s: to });
       }
-      const [a, b] = [side(i - 1), side(i)];
-      const bend = gap / 2;
-      d += `L${a} ${y - bend}`;
-      const cross = length();
-      d += `C${a} ${y + bend} ${b} ${y - bend} ${b} ${y + bend}`;
-      const to = length();
-      // Low enough to stay off the words above.
-      hops.push([cross + bend, to - bend, Math.max(5, bend - big - 4)]);
-      stops.push({ scroll: reach(y, 0.86), s: cross }, { scroll: reach(y, 0.44), s: to });
-    });
+      down = y + gap / 2;
+      from = null;
+      passed++;
+    }
 
     const lastSide = side(sections.length - 1);
     const inward = Math.sign(spot.x - lastSide);

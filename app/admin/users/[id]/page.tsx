@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdminPage from '@/components/admin/AdminPage';
 import DeleteUser from '@/components/admin/DeleteUser';
-import { daysAgo, lastHere, Panel, PostedRows, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
+import { daysAgo, lastHere, Panel, PostedRows, reach, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { getMember, KINDS, postCount } from '@/lib/admin-data';
-import { formatStamp } from '@/lib/format';
+import { formatStamp, fullName } from '@/lib/format';
 import { siteName } from '@/lib/links';
 import { positionText } from '@/lib/options';
 import { parseRecord, score } from '@/lib/record';
@@ -30,17 +30,21 @@ export default async function UserPage({ params }: { params: { id: string } }) {
       {address}
     </a>
   );
+  // Only the parent signs in, so that's who was here.
+  const { parent } = user;
+  const visitor = parent ?? user;
+  const email = reach(user);
   const stats = [
-    { label: 'Last here', value: lastHere(user), hint: user.lastSeenAt ? formatStamp(user.lastSeenAt) : 'We started keeping this on Dec 25' },
-    { label: 'Joined', value: daysAgo(user.createdAt), hint: formatStamp(user.createdAt) },
+    { label: parent ? 'Parent last here' : 'Last here', value: lastHere(visitor), hint: visitor.lastSeenAt ? formatStamp(visitor.lastSeenAt) : 'We started keeping this on Dec 25' },
+    { label: parent ? 'Added' : 'Joined', value: daysAgo(user.createdAt), hint: formatStamp(user.createdAt) },
     { label: 'Posts', value: postCount(user), hint: 'Tryouts, games and tournaments' },
     { label: 'Messages sent', value: user._count.sentMessages, hint: `In ${user._count.conversations} ${user._count.conversations === 1 ? 'conversation' : 'conversations'}` },
   ];
   // Gaps are shown too, so it's clear what they never filled in.
   const facts: [string, React.ReactNode][] = [
-    ['Sign-in email', mail(user.email)],
+    [parent ? 'Parent’s email' : 'Sign-in email', mail(email)],
     ['Email verified', user.emailVerified ? formatStamp(user.emailVerified) : null],
-    ['Signs in with', user.accounts.length ? 'Google' : 'Email and password'],
+    [parent ? 'Parent signs in with' : 'Signs in with', visitor.accounts.length ? 'Google' : 'Email and password'],
     ...(player
       ? ([
           ['Age group', player.ageGroup],
@@ -74,7 +78,18 @@ export default async function UserPage({ params }: { params: { id: string } }) {
         <UserFace user={user} className="h-16 w-16 sm:h-20 sm:w-20" />
         <div className="min-w-0 flex-1 basis-60">
           <h2 className="text-heading [overflow-wrap:anywhere]">{userName(user)}</h2>
-          <p className="leading-snug text-socal-slate [overflow-wrap:anywhere]">{user.email}</p>
+          <p className="leading-snug text-socal-slate [overflow-wrap:anywhere]">
+            {parent ? (
+              <>
+                Added by a parent,{' '}
+                <Link href={`/admin/users/${parent.id}`} prefetch={false} className="link">
+                  {email}
+                </Link>
+              </>
+            ) : (
+              email
+            )}
+          </p>
           <p className="mt-2 flex flex-wrap gap-2">
             <RoleChip role={user.role} />
             {user.emailVerified ? (
@@ -86,8 +101,8 @@ export default async function UserPage({ params }: { params: { id: string } }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={`mailto:${user.email}`} className="btn-primary">
-            Email them
+          <a href={`mailto:${email}`} className="btn-primary">
+            Email {parent ? 'their parent' : 'them'}
           </a>
           {isListed && (
             <Link href={`/${coach ? 'coaches' : 'players'}/${user.id}`} prefetch={false} className="btn-outline">
@@ -117,7 +132,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
               </div>
             ))}
           </dl>
-          {!profile && <p className="mt-4 border-t border-socal-line pt-4 text-socal-slate">They signed in with Google but never chose player or coach, so there’s no profile.</p>}
+          {user.role === 'VISITOR' && <p className="mt-4 border-t border-socal-line pt-4 text-socal-slate">They signed in with Google but never chose player, parent or coach, so there’s no profile.</p>}
           {profile?.bio && (
             <div className="mt-5 border-t border-socal-line pt-4">
               <h3 className="text-sm font-normal text-socal-slate">About</h3>
@@ -154,6 +169,21 @@ export default async function UserPage({ params }: { params: { id: string } }) {
           )}
         </Panel>
 
+        {user.role === 'PARENT' && (
+          <Panel title="Their children">
+            {user.children.length === 0 && <p className="mt-2 text-socal-slate">None right now.</p>}
+            <ul className="mt-2 divide-y divide-socal-line">
+              {user.children.map((c) => (
+                <li key={c.id} className="py-3">
+                  <Link href={`/admin/users/${c.id}`} prefetch={false} className="link font-bold [overflow-wrap:anywhere]">
+                    {fullName(c.playerProfile, 'No name yet')}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+
         <Panel title="What they posted" flush={posted.length > 0}>
           {posted.length > 0 ? <PostedRows items={posted} kinds={KINDS} withPoster={false} /> : <p className="mt-2 text-socal-slate">Nothing yet.</p>}
         </Panel>
@@ -176,9 +206,16 @@ export default async function UserPage({ params }: { params: { id: string } }) {
         </Panel>
 
         {!user.admin && (
-          <Panel title="Delete this account">
+          <Panel title={parent ? 'Delete this child’s profile' : 'Delete this account'}>
             <div className="mt-2">
-              <DeleteUser id={user.id} email={user.email} />
+              <DeleteUser
+                id={user.id}
+                text={
+                  parent
+                    ? `Removes ${userName(user)}’s profile, photo, games and messages for good. The parent keeps their account and can add this child again.`
+                    : `Removes the profile, photo, posts, games and messages of ${email} for good, and signs them out everywhere.${user.children.length ? ' Their children’s profiles go too.' : ''} People they wrote to lose those messages too. They could still sign up again with the same email.`
+                }
+              />
             </div>
           </Panel>
         )}

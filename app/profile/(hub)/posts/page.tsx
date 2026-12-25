@@ -45,6 +45,7 @@ function Group({
 export default async function MyPostsPage() {
   const user = await requireUser('/profile/posts');
   const isCoach = user.role === 'COACH';
+  const whom = user.children?.find((c) => c.id === user.id)?.name;
   const [posts, scrimmages, games, tournaments] = await Promise.all([
     isCoach ? listMyPosts(user.id) : [],
     isCoach ? listOwnScrimmages(user.id) : [],
@@ -112,7 +113,7 @@ export default async function MyPostsPage() {
         empty={
           isCoach
             ? 'None yet. Open a tournament and press “My team is going”, and players who can guest will find you.'
-            : 'None yet. Open a tournament and press “I can guest play”, and coaches going will see you.'
+            : `None yet. Open a tournament and press “${whom ? `${whom} can guest play` : 'I can guest play'}”, and coaches going will see ${whom ? 'the profile' : 'you'}.`
         }
       >
         {tournaments.map((t) => (

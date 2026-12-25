@@ -19,13 +19,13 @@ export async function POST() {
 
     // Links last 24 hours, so the newest one's expiry says when it was sent.
     const recent = await prisma.verificationToken.findFirst({
-      where: { userId: session.user.id, expires: { gt: new Date(Date.now() + DAY - WAIT) } },
+      where: { userId: session.user.accountId, expires: { gt: new Date(Date.now() + DAY - WAIT) } },
     });
     if (recent) {
       return NextResponse.json({ error: 'We just sent one. Wait a minute, then try again.' }, { status: 429 });
     }
 
-    const token = await generateVerificationToken(session.user.id);
+    const token = await generateVerificationToken(session.user.accountId);
     await sendVerificationEmail(session.user.email, token);
     return NextResponse.json({ message: `Sent to ${session.user.email}. Check spam if it isn't in your inbox.` });
   } catch (error) {

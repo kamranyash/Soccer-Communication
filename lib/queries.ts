@@ -253,8 +253,8 @@ export const getCoach = cache(async (userId: string, signedIn: boolean) =>
 );
 
 /** Full player profile. Callers must check that the viewer is signed in. */
-export const getPlayerForMember = cache(async (userId: string) =>
-  prisma.playerProfile.findFirst({
+export const getPlayerForMember = cache(async (userId: string) => {
+  const player = await prisma.playerProfile.findFirst({
     where: { userId, ...listed },
     select: {
       ...playerCard,
@@ -262,9 +262,14 @@ export const getPlayerForMember = cache(async (userId: string) =>
       contactEmail: true,
       contactPhone: true,
       media,
+      user: { select: { parentId: true } },
     },
-  })
-);
+  });
+  if (!player) return null;
+  // Whether a parent runs it is for members to know. Which parent isn't.
+  const { user, ...rest } = player;
+  return { ...rest, byParent: !!user.parentId };
+});
 
 const ownFields = {
   firstName: true,
@@ -326,6 +331,7 @@ export async function listIndexable() {
 const memberSelect = {
   id: true,
   role: true,
+  parentId: true,
   playerProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
   coachProfile: { select: { firstName: true, lastName: true, photoUrl: true } },
 } satisfies Prisma.UserSelect;
@@ -345,9 +351,10 @@ export const listConversations = (userId: string) =>
     orderBy: { updatedAt: 'desc' },
   });
 
-export const getConversation = (id: string, userId: string) =>
+/** `ownIds` is everyone the reader answers for: themselves, or a parent's children. */
+export const getConversation = (id: string, ownIds: string[]) =>
   prisma.conversation.findFirst({
-    where: { id, participants: { some: { userId, isBlocked: false } } },
+    where: { id, participants: { some: { userId: { in: ownIds }, isBlocked: false } } },
     select: {
       id: true,
       participants: { select: { userId: true, user: { select: memberSelect } } },

@@ -8,14 +8,17 @@ import Notice from '@/components/Notice';
 import { ME_URL } from '@/hooks/useMe';
 import Cropper from './Cropper';
 
-/** Your picture. Press it to put a new one in. */
+/** Your picture, or your child's. Press it to put a new one in. */
 export default function PhotoCircle({
   photoUrl,
   canEdit,
+  child,
   ...face
 }: {
   photoUrl: string | null;
   canEdit: boolean;
+  /** For a parent, whose picture this is. */
+  child?: string;
   isCoach: boolean;
   name?: string | null;
   region?: string | null;
@@ -31,7 +34,10 @@ export default function PhotoCircle({
     setBusy(true);
     setError('');
     try {
-      const res = await fetch('/api/profile/photo', photo ? { method: 'PUT', body: photo } : { method: 'DELETE' });
+      const res = await fetch('/api/profile/photo', {
+        headers: child ? { 'x-child': child } : undefined,
+        ...(photo ? { method: 'PUT', body: photo } : { method: 'DELETE' }),
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The photo didn’t save. Try again.');
       setPicked(null);
@@ -51,7 +57,7 @@ export default function PhotoCircle({
       <button
         type="button"
         onClick={() => input.current?.click()}
-        aria-label={photoUrl ? 'Change your photo' : 'Add your photo'}
+        aria-label={photoUrl ? 'Change the photo' : 'Add a photo'}
         className="group relative block rounded-full"
       >
         {circle}
@@ -81,7 +87,7 @@ export default function PhotoCircle({
         </button>
       ) : (
         <button type="button" onClick={() => input.current?.click()} className="mx-auto mt-1 block py-1 text-sm font-semibold text-socal-blue hover:underline">
-          Add your photo
+          {child ? 'Add a photo' : 'Add your photo'}
         </button>
       )}
       {error && !picked && (

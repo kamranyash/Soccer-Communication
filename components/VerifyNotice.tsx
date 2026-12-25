@@ -25,13 +25,24 @@ export default function VerifyNotice({ children }: { children: React.ReactNode }
     }
   };
 
-  // Google has already verified this one. What's missing is player or coach.
+  // Google has already verified this one. What's missing is player, parent or coach.
   if (me?.role === 'VISITOR') {
     return (
       <Notice>
-        <p className="font-medium">Tell us if you’re a player or a coach to see everything here.</p>
+        <p className="font-medium">Tell us if you’re a player, a parent or a coach to see everything here.</p>
         <Link href={`/auth/welcome?next=${encodeURIComponent(pathname)}`} className="link mt-1 inline-block">
           Finish signing up
+        </Link>
+      </Notice>
+    );
+  }
+
+  if (me?.role === 'PARENT') {
+    return (
+      <Notice>
+        <p className="font-medium">Add your child to see everything here.</p>
+        <Link href={`/profile/add-child?next=${encodeURIComponent(pathname)}`} className="link mt-1 inline-block">
+          Add your child
         </Link>
       </Notice>
     );

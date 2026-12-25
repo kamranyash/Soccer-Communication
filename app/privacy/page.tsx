@@ -58,8 +58,12 @@ export default function PrivacyPage() {
           <h2 className="!mt-0">What we collect</h2>
           <ul>
             <li>
-              <strong>Your account.</strong> Your email address, whether you’re a player or a coach, and a scrambled copy of
-              your password that we can’t read.
+              <strong>Your account.</strong> Your email address, whether you’re a player, a parent or a coach, and a scrambled
+              copy of your password that we can’t read.
+            </li>
+            <li>
+              <strong>Your children, if you’re a parent.</strong> The first name you give for each one, and whatever else you add
+              to their profile. Children have no email address or password here.
             </li>
             <li>
               <strong>Your profile.</strong> Only what you fill in, such as your name, photo, team, age group, position,
@@ -120,7 +124,7 @@ export default function PrivacyPage() {
             messages on the site. Search engines can show anything in the first column.
           </p>
           <p>
-            The person who runs the site can see every account: its email address, when and how it was made, when it was last
+            The person who runs the site can see every account: its email address, the children on it, when and how it was made, when it was last
             used, what’s on the profile, what it posted and joined, and how many messages it sent. They use it to help members
             and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to.
           </p>
@@ -134,8 +138,14 @@ export default function PrivacyPage() {
             under 18, use a parent’s or guardian’s contact details on your profile.
           </p>
           <p>
-            If a player is under 13, a parent or guardian should make the account and run it. Parents can ask us to show them,
-            change or delete a child’s information. Write to {email}.
+            If a player is under 13, a parent or guardian has to sign them up, by choosing “Parent” on the{' '}
+            <Link href="/auth/signup?role=parent">sign-up page</Link>. Only the parent signs in. They fill in the child’s profile,
+            read and answer the child’s messages, and say which games the child is in. Members see that a parent runs the profile,
+            but not who the parent is unless they add their contact details.
+          </p>
+          <p>
+            Parents can see, change or remove a child’s information at any time in <Link href="/profile/account">their account</Link>.
+            If your child made a profile without you, write to {email} and we’ll show it to you, change it or delete it.
           </p>
 
           <h2>Companies that help us</h2>
@@ -154,15 +164,16 @@ export default function PrivacyPage() {
           <h2>Cookies</h2>
           <p>
             We use cookies to keep you signed in and to protect the sign-in form. Your browser also remembers
-            whether you’re a player or a coach, and your photo and initials, so the right menu shows at once. Counting visits uses no cookies. We don’t use
+            whether you’re a player or a coach, and your photo and initials, so the right menu shows at once. If you’re a parent,
+            a cookie remembers which of your children you had open. Counting visits uses no cookies. We don’t use
             advertising or tracking cookies.
           </p>
 
           <h2>Deleting your information</h2>
           <p>
             We keep your information for as long as you have an account. To delete it, open{' '}
-            <Link href="/profile">your profile</Link> and choose “Delete account”. Your profile, posts, games and messages are
-            removed from the site right away and can’t be brought back.
+            <Link href="/profile/account">your account</Link> and choose “Delete account”. Your profile, posts, games and messages are
+            removed from the site right away and can’t be brought back. For a parent, that includes every child’s profile.
           </p>
           <p>
             Photo and video files you uploaded can stay in storage after that. Write to {email} and we’ll delete them too.

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  AGE_GROUPS,
   LEVELS,
   PICKUP_AGES,
   PICKUP_LENGTHS,
@@ -61,8 +62,17 @@ const oneOf = (values: readonly string[], message: string) => z.enum(values as [
 const chosenLater = (values: readonly string[]) =>
   z.enum(['', ...values] as [string, ...string[]]).nullish().transform((v) => v || null);
 
+/** What a parent says about a child to sign them up. The rest goes on the profile. */
+export const childSchema = z.object({
+  firstName: z.string({ message: 'Add your child’s first name.' }).trim().min(1, 'Add your child’s first name.').max(60, 'That name is too long.'),
+  ageGroup: chosenLater(AGE_GROUPS),
+  position: chosenLater(POSITION_NAMES),
+  region: chosenLater(REGION_NAMES),
+});
+
+/** A parent's answers are about their child, so childSchema reads those. */
 export const roleSchema = z.object({
-  role: z.enum(['PLAYER', 'COACH']),
+  role: z.enum(['PLAYER', 'COACH', 'PARENT']),
   firstName: optionalText(60),
   lastName: optionalText(60),
   position: chosenLater(POSITION_NAMES),

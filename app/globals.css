@@ -219,3 +219,20 @@ a:focus-visible .peek {
     transform: scaleX(0.95);
   }
 }
+
+/* A player runs on to the front page's pickup field. */
+@keyframes joins {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.6);
+  }
+  60% {
+    transform: translateY(-0.4rem) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .joins {
+    animation: joins 420ms ease-out;
+  }
+}
