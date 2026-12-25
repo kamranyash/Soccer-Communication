@@ -4,7 +4,8 @@ import PageHeader from '@/components/PageHeader';
 import { openGraph } from '@/lib/metadata';
 import { SUPPORT_EMAIL } from '@/lib/site';
 
-const description = 'What SoCal Open Roster collects, who can see it and how to delete it.';
+const INTRO = 'What SoCal Open Roster collects, who can see it and how to delete it.';
+const description = `${INTRO} Includes players under 18, Google sign-in and how we count visits without cookies.`;
 
 export const metadata: Metadata = {
   title: 'Privacy policy',
@@ -34,9 +35,14 @@ const VISIBLE = [
     members: 'The field, the note, the host and who’s in',
   },
   {
+    what: 'Tournaments',
+    anyone: 'The whole post and how many are going',
+    members: 'Which teams are going. Coaches also see players who can guest.',
+  },
+  {
     what: 'Scrimmages',
-    anyone: 'The coach and team, age group, level, region, date and note',
-    members: 'The field, for coaches only',
+    anyone: 'Nothing',
+    members: 'The whole post, for coaches only',
   },
 ];
 
@@ -45,7 +51,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader title="Privacy policy" photo="net" flat>
-        <p>{description} Last updated {UPDATED}.</p>
+        <p>{INTRO} Last updated {UPDATED}.</p>
       </PageHeader>
       <div className="page pt-9 sm:pt-14">
         <article className="guide min-w-0">
@@ -60,7 +66,7 @@ export default function PrivacyPage() {
               contact details and game footage.
             </li>
             <li>
-              <strong>What you do here.</strong> Tryouts, guest spots, pickup games and scrimmages you post or join, and
+              <strong>What you do here.</strong> Tryouts, guest spots, tournaments, pickup games and scrimmages you post or join, and
               messages you send to other members.
             </li>
             <li>
@@ -70,6 +76,11 @@ export default function PrivacyPage() {
           <p>
             We use it to run your account, show your profile and posts, pass on messages and answer you. We don’t sell it, and
             we don’t show ads.
+          </p>
+          <p>
+            We also count how many times each page is opened, which site or app visitors came from, and how many were on a
+            phone. We keep daily totals only. They hold no IP address, no ID and nothing else about you, so we can’t tell who
+            visited or follow anyone from page to page.
           </p>
 
           <h2>If you sign in with Google</h2>
@@ -127,7 +138,7 @@ export default function PrivacyPage() {
           <ul>
             <li>Vercel runs the website. Its records can include your IP address and browser.</li>
             <li>Our database provider stores accounts, profiles, posts and messages.</li>
-            <li>Cloudinary stores the photos and clips you upload.</li>
+            <li>Cloudinary stores the clips you upload.</li>
             <li>Resend delivers our emails and what you write in the contact form.</li>
           </ul>
           <p>
@@ -137,7 +148,9 @@ export default function PrivacyPage() {
 
           <h2>Cookies</h2>
           <p>
-            We use cookies to keep you signed in and to protect the sign-in form. We don’t use advertising or tracking cookies.
+            We use cookies to keep you signed in and to protect the sign-in form. Your browser also remembers
+            whether you’re a player or a coach, and your photo and initials, so the right menu shows at once. Counting visits uses no cookies. We don’t use
+            advertising or tracking cookies.
           </p>
 
           <h2>Deleting your information</h2>

@@ -10,7 +10,7 @@ import GoogleButton from '@/components/GoogleButton';
 import Notice from '@/components/Notice';
 import { formValues } from '@/lib/submit';
 
-export default function SignInForm({ next, google, failed }: { next: string; google: boolean; failed: boolean }) {
+export default function SignInForm({ next, failed }: { next: string; failed: boolean }) {
   const router = useRouter();
   const [error, setError] = useState(failed ? 'Sign in didn’t go through. Try again.' : '');
   const [busy, setBusy] = useState(false);
@@ -41,7 +41,7 @@ export default function SignInForm({ next, google, failed }: { next: string; goo
           <Notice tone="error">{error}</Notice>
         </div>
       )}
-      {google && <GoogleButton callbackUrl={`/auth/welcome?next=${encodeURIComponent(next)}`} />}
+      <GoogleButton callbackUrl={`/auth/welcome?next=${encodeURIComponent(next)}`} />
       <form onSubmit={submit} className="space-y-5">
         <TextField label="Email" name="email" type="email" autoComplete="email" required />
         <PasswordField

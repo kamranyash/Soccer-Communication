@@ -15,6 +15,6 @@ export async function requireUser(returnTo: string) {
   return session.user;
 }
 
-/** Signed in with a verified email: allowed to see players and contact details. */
-export const isMember = (session: { user?: { emailVerified?: unknown } } | null) =>
-  !!session?.user?.emailVerified;
+/** A player or coach with a verified email: allowed to see players and contact details. */
+export const isMember = (session: { user?: { emailVerified?: unknown; role?: string } } | null) =>
+  !!session?.user?.emailVerified && session.user.role !== 'VISITOR';

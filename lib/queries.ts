@@ -278,7 +278,7 @@ const ownFields = {
   isPublic: true,
 } as const;
 
-export const getOwnPlayer = (userId: string) =>
+export const getOwnPlayer = cache((userId: string) =>
   prisma.playerProfile.findUnique({
     where: { userId },
     select: {
@@ -288,16 +288,21 @@ export const getOwnPlayer = (userId: string) =>
       ageGroup: true,
       media,
     },
-  });
+  })
+);
 
-export const getOwnCoach = (userId: string) =>
+export const getOwnCoach = cache((userId: string) =>
   prisma.coachProfile.findUnique({
     where: { userId },
     select: { ...ownFields, club: true, teamName: true, record: true, media },
-  });
+  })
+);
 
 export type OwnPlayer = NonNullable<Awaited<ReturnType<typeof getOwnPlayer>>>;
 export type OwnCoach = NonNullable<Awaited<ReturnType<typeof getOwnCoach>>>;
+
+/** Whether the player directory has anyone in it yet. */
+export const anyPlayers = async () => !!(await prisma.playerProfile.findFirst({ where: listed, select: { id: true } }));
 
 /** Everything a search engine should know about. Players are never included. */
 export async function listIndexable() {

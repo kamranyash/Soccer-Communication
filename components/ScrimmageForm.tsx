@@ -115,7 +115,7 @@ export default function ScrimmageForm({
         rows={4}
         maxLength={1500}
         defaultValue={scrimmage?.note ?? ''}
-        hint="Game length, referee, splitting field costs, other days that work. Everyone can see this."
+        hint="Game length, referee, splitting field costs, other days that work. Every coach here can see this."
       />
       {error && <Notice tone="error">{error}</Notice>}
       <div className="flex flex-wrap gap-3">

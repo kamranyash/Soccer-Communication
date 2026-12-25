@@ -31,7 +31,7 @@ export async function ogImage({
   ]);
   const titleSize = title.length > 70 ? 50 : title.length > 40 ? 62 : 78;
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', color: '#fff', fontFamily: 'Body', background: '#0b1636' }}>
         <img src={uri('jpeg', photo)} width={1200} height={630} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
@@ -90,4 +90,20 @@ export async function ogImage({
       ],
     }
   );
+  return asJpeg(image);
+}
+
+/** Photos come out of ImageResponse as PNGs near 1 MB, too big for some chat apps to preview. A JPEG is a tenth of that. */
+async function asJpeg(image: Response) {
+  const png = Buffer.from(await image.arrayBuffer());
+  const reply = (body: Buffer, type: string) =>
+    new Response(new Uint8Array(body), { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=86400' } });
+  try {
+    const { default: sharp } = await import('sharp');
+    return reply(await sharp(png).jpeg({ quality: 80, mozjpeg: true }).toBuffer(), 'image/jpeg');
+  } catch (error) {
+    // A big picture is better than none.
+    console.error('Share picture stayed a PNG:', error);
+    return reply(png, 'image/png');
+  }
 }

@@ -50,6 +50,9 @@ model User {
   MediaAsset         MediaAsset[]
   hostedGames        PickupGame[]
   joinedGames        PickupPlayer[]
+  photo              ProfilePhoto?
+  tournaments        Tournament[]
+  tournamentEntries  TournamentEntry[]
 }
 
 model Account {
@@ -178,7 +181,53 @@ model Post {
   media MediaAsset[]
 }
 
-/// A pickup game posted by any member. The database tables below are created by prisma/additions.sql.
+/// Someone's profile picture, already cropped to a small square JPEG. Tables from here to
+/// ScrimmageAsk are created by prisma/additions.sql.
+model ProfilePhoto {
+  id        String   @id
+  userId    String   @unique
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A tournament a coach posted. Ones found on hosts' websites are in data/tournaments.json.
+model Tournament {
+  id        String   @id @default(cuid())
+  coachId   String
+  name      String
+  starts    String // YYYY-MM-DD, as are the other days
+  ends      String
+  youngest  String // U6 to U19
+  oldest    String
+  gender    String // Boys, Girls, Boys and girls
+  region    String
+  place     String
+  fee       String?
+  deadline  String?
+  url       String?
+  note      String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  coach User @relation(fields: [coachId], references: [id], onDelete: Cascade)
+
+  @@index([ends])
+}
+
+/// A coach taking a team to a tournament, or a player who can guest there.
+model TournamentEntry {
+  tournamentId String // A Tournament or an id in data/tournaments.json, so not a relation
+  userId       String
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([tournamentId, userId])
+}
+
+/// A pickup game posted by any member.
 model PickupGame {
   id          String    @id @default(cuid())
   hostId      String
@@ -314,4 +363,16 @@ model Activity {
   createdAt DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// How many times something happened in a day, and nothing about who did it.
+/// kind "page" counts opened pages, "from" counts visits by where they came from,
+/// and "device" counts visits by screen size.
+model Tally {
+  day   String // YYYY-MM-DD, Pacific
+  kind  String
+  name  String
+  count Int    @default(0)
+
+  @@id([day, kind, name])
 }

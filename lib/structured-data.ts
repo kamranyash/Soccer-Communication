@@ -77,3 +77,26 @@ export function tryoutEvent(post: {
     },
   };
 }
+
+export function tournamentEvent(t: {
+  id: string;
+  name: string;
+  host: string | null;
+  starts: string;
+  ends: string;
+  place: string | null;
+  region: string;
+  note: string | null;
+}) {
+  const url = `${SITE_URL}/tournaments/${t.id}`;
+  return {
+    ...event,
+    name: t.name,
+    description: t.note ?? `${t.name}, a youth soccer tournament in ${t.region}.`,
+    startDate: t.starts,
+    endDate: t.ends,
+    url,
+    location: place(t.place ?? `${t.region}, Southern California`),
+    ...(t.host && { organizer: { '@type': 'SportsOrganization', name: t.host } }),
+  };
+}

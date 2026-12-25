@@ -154,10 +154,26 @@ export const POSITION_ALIASES: Record<string, string[]> = {
 
 /** The shirt number that goes with a position, however it was written. */
 export function positionNumber(position?: string | null): number | null {
-  const text = position?.trim().toLowerCase();
+  // The first one is their main position.
+  const text = position?.split(',')[0].trim().toLowerCase();
   if (!text) return null;
   const name = POSITION_NAMES.find((n) => POSITION_ALIASES[n].some((alias) => (alias.length <= 3 ? text === alias : text.includes(alias))));
   return POSITIONS.find((p) => p.name === name)?.number ?? null;
+}
+
+export const MAX_POSITIONS = 3;
+
+/** "cm" from an older profile reads "Center mid". */
+export const positionText = (position?: string | null) => readPositions(position).join(', ') || position;
+
+/** The positions on a profile, main one first, or none if any part of it isn't a name we use. */
+export function readPositions(position?: string | null): string[] {
+  const parts = position?.split(',').map((part) => part.trim()).filter(Boolean) ?? [];
+  const names = parts.map((part) => {
+    const text = part.toLowerCase();
+    return POSITION_NAMES.find((n) => n.toLowerCase() === text || POSITION_ALIASES[n].some((a) => a.length <= 3 && a === text));
+  });
+  return names.every(Boolean) ? [...new Set(names as string[])].slice(0, MAX_POSITIONS) : [];
 }
 
 export const PICKUP_AGES = ['All ages', 'U10 and under', 'U11 to U13', 'U14 to U16', 'U17 to U19', 'Adults'];
@@ -170,6 +186,7 @@ export const PICKUP_LENGTHS = [
 ];
 
 export const TEAM_GENDERS = ['Boys', 'Girls', 'Coed'];
+export const TOURNAMENT_GENDERS = ['Boys and girls', 'Boys', 'Girls'];
 export const FIELD_CHOICES = [
   { value: 'yes', label: 'We have a field' },
   { value: 'no', label: 'We need a field' },

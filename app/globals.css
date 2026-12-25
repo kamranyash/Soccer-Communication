@@ -3,6 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --header: 4rem;
+  }
+  @screen lg {
+    :root {
+      --header: 4.75rem;
+    }
+  }
+
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
@@ -85,10 +94,10 @@
     @apply mt-11 text-heading;
   }
   .guide p {
-    @apply mt-3.5 max-w-[65ch];
+    @apply mt-3.5 max-w-[37rem];
   }
   .guide ul {
-    @apply mt-3.5 max-w-[65ch] list-disc space-y-2 pl-5 marker:text-socal-slate;
+    @apply mt-3.5 max-w-[37rem] list-disc space-y-2 pl-5 marker:text-socal-slate;
   }
   .guide table {
     @apply mt-5 w-full max-w-2xl border-b border-socal-line text-left leading-snug;
@@ -102,6 +111,9 @@
   }
   .guide thead th {
     @apply text-sm text-socal-slate;
+  }
+  .guide th > a {
+    @apply -my-1 inline-block min-w-6 py-1;
   }
   .guide tbody tr {
     @apply border-t border-socal-line;
@@ -177,5 +189,33 @@ a:hover .bear-eyes {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* The bear behind the big name at the bottom of every page. */
+.peek {
+  transform: translateY(24%);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+a:hover .peek,
+a:focus-visible .peek {
+  transform: none;
+}
+
+/* Members get their own menu as soon as the page wakes up, not the visitors' one first. */
+.member [data-menu='visitor'] {
+  visibility: hidden;
+}
+
+/* Shows only when a page takes longer than a moment to open. */
+.opening {
+  animation: opening 9s 0.18s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+@keyframes opening {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
   }
 }

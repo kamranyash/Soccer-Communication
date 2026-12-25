@@ -10,7 +10,7 @@ import { dateNote, DateTile, POST_LIST, PostType, SpotCard } from '@/components/
 import { Breadcrumbs } from '@/components/list-parts';
 import { excerpt, formatDay, formatFullDay, formatTime, joinParts } from '@/lib/format';
 import {
-  agesLabel,
+  LISTINGS,
   getListing,
   listingPath,
   listingTitle,
@@ -21,11 +21,16 @@ import {
   type Listing,
   type Session,
 } from '@/lib/listings';
-import { openGraph } from '@/lib/metadata';
+import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
-import { listSpots } from '@/lib/queries';
+import { listSpots, type Spot } from '@/lib/queries';
+import { birthRange, currentSeason, seasonName } from '@/lib/seasons';
 import { breadcrumbs, listingEvents } from '@/lib/structured-data';
+
+export const revalidate = 300;
+export const generateStaticParams = () =>
+  LISTINGS.map((l) => ({ region: regionByName(l.region)!.slug, id: l.id }));
 
 type Props = { params: { region: string; id: string } };
 
@@ -46,15 +51,24 @@ const summary = (l: Listing) => {
 };
 
 export function generateMetadata({ params }: Props): Metadata {
-  const { listing } = load(params);
+  const { listing, region } = load(params);
   const gender = listing.gender === 'Boys and girls' ? null : listing.gender;
-  const title = `${joinParts(listing.club, agesLabel(listing.ages), gender).join(' ')} Tryouts, ${listing.region}`;
+  const [first, last] = [listing.ages[0], listing.ages[listing.ages.length - 1]];
+  const ages = first === last ? first : `${first}-${last}`;
+  const year = nextSession(listing).date.slice(0, 4);
+  const name = `${joinParts(listing.club, ages, gender).join(' ')} Tryouts`;
+  const title = fitTitle(
+    `${name} ${year}, ${region.searchName.replace(/^the /, '')}`,
+    `${name}, ${region.searchName.replace(/^the /, '')}`,
+    `${name} ${year}`,
+    name
+  );
   const description = excerpt(
     joinParts(`${listing.club} ${listingTitle(listing)}: ${summary(listing)}.`, listing.note).join(' ')
   );
   const { images: _default, ...og } = openGraph({ title, description, url: listingPath(listing) });
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: listingPath(listing) },
     openGraph: og,
@@ -67,7 +81,14 @@ export default async function ListingPage({ params }: Props) {
   const sessions = upcomingSessions(listing);
   const next = nextSession(listing);
   const site = sourceName(listing);
-  const nearby = (await listSpots({ region: region.name })).items.filter((s) => s.id !== listing.id).slice(0, 3);
+  const season = currentSeason(sessionDate(next)) + 1;
+  // The club's other ages first, then other clubs with the same ages.
+  const fits = (s: Spot) =>
+    s.kind === 'listing' ? Number(s.club === listing.club) * 2 + Number(s.ages.some((age) => listing.ages.includes(age))) : 0;
+  const nearby = (await listSpots({ region: region.name }, 100)).items
+    .filter((s) => s.id !== listing.id)
+    .sort((a, b) => fits(b) - fits(a))
+    .slice(0, 3);
   const crumbs = [
     { name: 'Tryouts', href: '/posts' },
     { name: region.name, href: `/tryouts/${region.slug}` },
@@ -140,6 +161,25 @@ export default async function ListingPage({ params }: Props) {
           </ul>
 
           {listing.note && <p className="mt-7 max-w-[65ch] text-lg">{listing.note}</p>}
+
+          <h2 className="mt-9 text-heading">Which age group?</h2>
+          <p className="mt-3 max-w-[60ch] text-socal-slate">
+            Go by the group for next season, {seasonName(season)}. It runs from August to July.{' '}
+            <Link href="/guides/youth-soccer-age-groups" className="link">Look up a birth date</Link>
+          </p>
+          <dl className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {listing.ages.map((age) => (
+              <div key={age} className="flex gap-3">
+                <dt className="w-10 font-bold">{age}</dt>
+                <dd>Born {birthRange(age, season)}</dd>
+              </div>
+            ))}
+          </dl>
+          {listing.levels.includes('MLS Next') && (
+            <p className="mt-3 max-w-[60ch] text-socal-slate">
+              Teams in the MLS NEXT Homegrown Division go by calendar birth year instead, so ask the club about those.
+            </p>
+          )}
         </article>
 
         <aside className="self-start rounded-2xl bg-white p-5 shadow-card sm:p-6 lg:sticky lg:top-24">

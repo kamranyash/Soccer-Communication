@@ -16,14 +16,14 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json({ error: 'Choose player or coach.' }, { status: 400 });
     }
-    const { role, position, ...profile } = parsed.data;
+    const { role, position, club, ...profile } = parsed.data;
     const userId = session.user.id;
 
     const done = await prisma.$transaction(async (tx) => {
       const { count } = await tx.user.updateMany({ where: { id: userId, role: 'VISITOR' }, data: { role } });
       if (!count) return false;
       if (role === 'PLAYER') await tx.playerProfile.create({ data: { userId, position, ...profile } });
-      else await tx.coachProfile.create({ data: { userId, ...profile } });
+      else await tx.coachProfile.create({ data: { userId, club, ...profile } });
       return true;
     });
 

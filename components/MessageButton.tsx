@@ -37,7 +37,7 @@ export default function MessageButton({
     setBusy(true);
     try {
       const { id } = await sendJson<{ id: string }>('/api/conversations', 'POST', { otherUserId: userId });
-      router.push(`/messages/${id}`);
+      router.push(`/profile/messages/${id}`);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

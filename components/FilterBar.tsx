@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useTransition } from 'react';
+import { useLayoutEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 export type FilterField = {
@@ -12,6 +12,14 @@ export type FilterField = {
   any?: string;
   placeholder?: string;
 };
+
+/**
+ * The first filter swaps the page that was made ahead of time for a live one, which
+ * rebuilds this bar, sometimes in the middle of a word. This carries it across.
+ */
+let carried: { path: string; at: number; open: boolean; values: [string, string][]; focus: string; caret: number | null } | null = null;
+
+const carriedTo = (path: string) => (carried?.path === path && Date.now() - carried.at < 1000 ? carried : null);
 
 export default function FilterBar({
   path,
@@ -26,9 +34,48 @@ export default function FilterBar({
   const form = useRef<HTMLFormElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const [pending, startTransition] = useTransition();
+  const filtering = useRef(false);
+  filtering.current = pending;
   const active = fields.some((f) => values[f.name]);
   // On a phone the menus stay folded until asked for.
-  const [open, setOpen] = useState(() => fields.some((f) => f.options && values[f.name]));
+  const [open, setOpen] = useState(() => carriedTo(path)?.open || fields.some((f) => f.options && values[f.name]));
+
+  useLayoutEffect(() => {
+    const el = form.current!;
+    const was = carriedTo(path);
+    carried = null;
+    if (was) {
+      let changed = false;
+      for (const [name, value] of was.values) {
+        const field = el.elements.namedItem(name) as HTMLInputElement | null;
+        if (!field || field.value === value) continue;
+        field.value = value;
+        changed = true;
+      }
+      const focused = was.focus && document.getElementById(was.focus);
+      if (focused) {
+        focused.focus({ preventScroll: true });
+        if (was.caret !== null) (focused as HTMLInputElement).setSelectionRange(was.caret, was.caret);
+      }
+      if (changed) timer.current = setTimeout(apply, 250);
+    }
+    return () => {
+      clearTimeout(timer.current);
+      // Leaving another way, such as the Back button, should show what that page had.
+      if (!filtering.current) return;
+      const focused = el.contains(document.activeElement) ? (document.activeElement as HTMLInputElement) : null;
+      carried = {
+        path,
+        at: Date.now(),
+        open: !el.querySelector('[aria-expanded=false]'),
+        values: [...new FormData(el)].map(([name, value]) => [name, String(value)]),
+        focus: focused?.id ?? '',
+        caret: focused?.type === 'search' ? focused.selectionStart : null,
+      };
+    };
+    // Only when the bar itself is replaced.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const go = (url: string) => startTransition(() => router.replace(url, { scroll: false }));
 
@@ -103,7 +150,7 @@ export default function FilterBar({
         ))}
         {!open && (
           <button type="button" aria-expanded={false} onClick={() => setOpen(true)} className="btn-outline col-span-2 !py-2 sm:hidden">
-            Filter by {fields.filter((f) => f.options).slice(0, 2).map((f) => f.label.toLowerCase()).join(', ')} and more
+            Filter by {fields.find((f) => f.options)?.label.toLowerCase()} and more
           </button>
         )}
         <noscript>

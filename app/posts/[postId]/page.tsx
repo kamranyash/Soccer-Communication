@@ -11,7 +11,7 @@ import ShareButton from '@/components/ShareButton';
 import { Breadcrumbs } from '@/components/list-parts';
 import { DateTile, PostType } from '@/components/cards';
 import { excerpt, formatDay, formatDayTime, fullName, isPast, joinParts } from '@/lib/format';
-import { openGraph } from '@/lib/metadata';
+import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
 import { postTypeLabel, regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import { latestRecord } from '@/lib/record';
@@ -31,13 +31,18 @@ async function load(postId: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post } = await load(params.postId);
   const where = post.region ?? 'Southern California';
-  const title = excerpt(joinParts(post.title, post.coach.club, where).join(', '), 90);
+  const title = fitTitle(
+    joinParts(post.title, post.coach.club, where).join(', '),
+    joinParts(post.title, post.coach.club).join(', '),
+    `${post.title}, ${where}`,
+    post.title
+  );
   const lead = joinParts(postTypeLabel(post.type), post.date && formatDay(post.date), post.location).join(', ');
   const description = excerpt(`${lead}. ${post.description}`);
   // Drop the default image so opengraph-image.tsx in this folder is used.
   const { images: _default, ...og } = openGraph({ title, description, url: `/posts/${post.id}` });
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: `/posts/${post.id}` },
     openGraph: og,

@@ -35,7 +35,7 @@ export default function PostForm({ post, defaultRegion }: { post?: PostFormValue
       const values = formValues(e.currentTarget);
       if (post) {
         await sendJson(`/api/posts/${post.id}`, 'PUT', values);
-        router.push('/posts/my-posts');
+        router.push('/profile/posts');
       } else {
         const { id } = await sendJson<{ id: string }>('/api/posts', 'POST', values);
         router.push(`/posts/${id}`);
@@ -120,7 +120,7 @@ export default function PostForm({ post, defaultRegion }: { post?: PostFormValue
         <button type="submit" disabled={busy} className="btn-primary">
           {post ? (busy ? 'Saving' : 'Save changes') : busy ? 'Publishing' : 'Publish post'}
         </button>
-        <Link href={post ? '/posts/my-posts' : '/posts'} className="btn-outline">
+        <Link href={post ? '/profile/posts' : '/posts'} className="btn-outline">
           Cancel
         </Link>
       </div>

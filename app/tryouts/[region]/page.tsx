@@ -3,22 +3,31 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import JsonLd from '@/components/JsonLd';
+import KeepFresh from '@/components/KeepFresh';
 import PageHeader from '@/components/PageHeader';
 import TopicPage, { topicMetadata } from '@/components/TopicPage';
 import { EmptyState } from '@/components/list-parts';
-import { CoachCard, POST_LIST, SpotCard } from '@/components/cards';
-import { openGraph } from '@/lib/metadata';
-import { REGIONS, regionBySlug, type Region } from '@/lib/options';
+import SpotList from '@/components/SpotList';
+import { CoachCard } from '@/components/cards';
+import FirstDates from '@/components/FirstDates';
+import { WAITING_ON } from '@/lib/clubs';
+import { findListings, firstDate } from '@/lib/listings';
+import { openGraph, pageTitle } from '@/lib/metadata';
+import { REGIONS, TRYOUT_AGES, regionBySlug, type Region } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import { listCoaches, listSpots } from '@/lib/queries';
+import { currentSeason, seasonName } from '@/lib/seasons';
 import { breadcrumbs } from '@/lib/structured-data';
-import { topicBySlug } from '@/lib/topics';
+import { TOPICS, topicBySlug } from '@/lib/topics';
+
+export const revalidate = 300;
+export const generateStaticParams = () => [...REGIONS, ...TOPICS].map(({ slug }) => ({ region: slug }));
 
 /** A region, or a topic such as u13, girls or ecnl. */
 type Props = { params: { region: string } };
 
 const load = cache(async (region: string) => {
-  const [posts, coaches] = await Promise.all([listSpots({ region }), listCoaches({ region })]);
+  const [posts, coaches] = await Promise.all([listSpots({ region }, 100), listCoaches({ region })]);
   return { posts, coaches };
 });
 
@@ -31,12 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (topic) return topicMetadata(topic);
   const region = find(params);
   const { posts, coaches } = await load(region.name);
-  const title = `Club Soccer Tryouts in ${region.searchName}`;
-  const description = `Club soccer tryouts, guest player spots and coaches in ${region.inName}, including ${region.cities
-    .slice(0, 4)
-    .join(', ')}. Free to join and message.`;
+  const title = `Club Soccer Tryouts in ${region.searchName}, ${seasonName(currentSeason() + 1)}`;
+  const [a, b, c] = region.cities;
+  const description = `Club soccer tryouts in ${region.inName} with dates, ages and fields by club, plus guest player spots. Covers ${a}, ${b} and ${c}.`;
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: `/tryouts/${region.slug}` },
     openGraph: openGraph({ title, description, url: `/tryouts/${region.slug}` }),
@@ -48,13 +56,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RegionPage({ params }: Props) {
   const topic = topicBySlug(params.region);
-  if (topic) return <TopicPage topic={topic} />;
+  if (topic) {
+    return (
+      <>
+        <KeepFresh madeAt={Date.now()} />
+        <TopicPage topic={topic} />
+      </>
+    );
+  }
   const region = find(params);
   const { posts, coaches } = await load(region.name);
   const filterQuery = new URLSearchParams({ region: region.name });
+  const listings = findListings({ region: region.name });
+  const byAge = TRYOUT_AGES.flatMap((age) => {
+    const first = firstDate(listings.filter((l) => l.ages.includes(age)));
+    return first ? [{ ...first, label: age, href: `/posts?${new URLSearchParams({ ageGroup: age, region: region.name })}` }] : [];
+  });
+  const waiting = WAITING_ON.filter((club) => club.region === region.name && !listings.some((l) => l.club === club.name));
 
   return (
     <>
+      <KeepFresh madeAt={Date.now()} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -70,17 +92,13 @@ export default async function RegionPage({ params }: Props) {
 
       <div className="page grid gap-x-12 gap-y-12 pt-8 sm:pt-12 lg:grid-cols-[1fr_18rem]">
         <div className="min-w-0 space-y-14">
+          <FirstDates title="First tryout for each age" items={byAge} />
+
           <section>
-            <h2 className="sr-only">Open spots</h2>
+            <h2 className={byAge.length ? 'text-heading' : 'sr-only'}>Coming up</h2>
             {posts.total > 0 ? (
               <>
-                <ul className={POST_LIST}>
-                  {posts.items.map((spot) => (
-                    <li key={spot.id}>
-                      <SpotCard spot={spot} as="h3" />
-                    </li>
-                  ))}
-                </ul>
+                <SpotList items={posts.items} className={byAge.length ? 'mt-4' : ''} />
                 {posts.total > posts.items.length && (
                   <Link href={`/posts?${filterQuery}`} className="link mt-5 inline-block">
                     See all {posts.total}
@@ -101,6 +119,24 @@ export default async function RegionPage({ params }: Props) {
               </EmptyState>
             )}
           </section>
+
+          {waiting.length > 0 && (
+            <section>
+              <h2 className="text-heading">Still waiting on dates</h2>
+              <p className="mt-3 max-w-[60ch] text-socal-slate">
+                These clubs haven’t posted any more tryout days yet. We look at their sites every day and add dates as they go up.
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-x-5">
+                {waiting.map((club) => (
+                  <li key={club.name}>
+                    <a href={club.url} target="_blank" rel="noopener" className="link inline-block py-1">
+                      {club.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {coaches.total > 0 && (
             <section>
@@ -126,7 +162,7 @@ export default async function RegionPage({ params }: Props) {
             <ul className="mt-2 space-y-1.5">
               {REGIONS.filter((r) => r.slug !== region.slug).map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/tryouts/${r.slug}`} className="link">
+                  <Link href={`/tryouts/${r.slug}`} className="link inline-block py-0.5">
                     {r.name}
                   </Link>
                 </li>

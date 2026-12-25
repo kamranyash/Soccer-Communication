@@ -9,10 +9,32 @@ import bcrypt from 'bcryptjs';
 
 const secureCookies = process.env.NODE_ENV === 'production';
 
-const googleId = process.env.GOOGLE_CLIENT_ID;
+/** Not a secret: it's in the address of every "Continue with Google" page. */
+const googleId = process.env.GOOGLE_CLIENT_ID || '1087307337659-4tqds0e4220uesc1get24pur760nturh.apps.googleusercontent.com';
 const googleSecret = process.env.GOOGLE_CLIENT_SECRET;
-/** The Google button only shows once both keys are set. */
-export const googleReady = !!googleId && !!googleSecret;
+
+/**
+ * With no secret, Google posts a signed ID token straight back instead of a code to
+ * trade in. next-auth checks its signature, that it was made for this site, and that
+ * its nonce matches the one in this browser's cookie.
+ */
+const byIdToken = {
+  idToken: true,
+  checks: ['nonce', 'state'] as ('nonce' | 'state')[],
+  authorization: { params: { scope: 'openid email profile', response_type: 'id_token', response_mode: 'form_post' } },
+};
+
+/** That post comes from Google's site, and browsers leave "lax" cookies out of those. */
+const sentFromGoogle = (name: string, maxAge?: number) => ({
+  name: `${secureCookies ? '__Secure-' : ''}next-auth.${name}`,
+  options: {
+    httpOnly: true,
+    sameSite: (secureCookies ? 'none' : 'lax') as 'none' | 'lax',
+    path: '/',
+    secure: secureCookies,
+    ...(maxAge && { maxAge }),
+  },
+});
 
 const sameEmail = (email: string) => ({ email: { equals: email, mode: 'insensitive' as const } });
 
@@ -56,16 +78,13 @@ async function claimUnverified(email: string) {
 export const authOptions: NextAuthOptions = {
   adapter,
   providers: [
-    ...(googleReady
-      ? [
-          GoogleProvider({
-            clientId: googleId!,
-            clientSecret: googleSecret!,
-            // Safe because signIn below refuses addresses Google hasn't verified.
-            allowDangerousEmailAccountLinking: true,
-          }),
-        ]
-      : []),
+    GoogleProvider({
+      clientId: googleId,
+      clientSecret: googleSecret ?? '',
+      ...(!googleSecret && byIdToken),
+      // Safe because signIn below refuses addresses Google hasn't verified.
+      allowDangerousEmailAccountLinking: true,
+    }),
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
@@ -117,6 +136,11 @@ export const authOptions: NextAuthOptions = {
         secure: secureCookies,
       },
     },
+    ...(!googleSecret && {
+      state: sentFromGoogle('state', 15 * 60),
+      nonce: sentFromGoogle('nonce', 15 * 60),
+      callbackUrl: sentFromGoogle('callback-url'),
+    }),
   },
   callbacks: {
     async signIn({ account, profile }) {

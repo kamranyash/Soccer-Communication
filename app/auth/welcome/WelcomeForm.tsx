@@ -5,7 +5,7 @@ import AgreeNote from '@/components/AgreeNote';
 import AuthCard from '@/components/AuthCard';
 import { TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
-import RolePicker, { type Role } from '@/components/RolePicker';
+import RolePicker, { useAnswers, type Role } from '@/components/RolePicker';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function WelcomeForm({
@@ -21,6 +21,7 @@ export default function WelcomeForm({
   initialRole: Role;
   initialPosition: string;
 }) {
+  const { answers, setAnswers, card } = useAnswers(initialRole, initialPosition);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -39,10 +40,10 @@ export default function WelcomeForm({
   };
 
   return (
-    <AuthCard title="One more step" intro="Are you here as a player or a coach? You can’t switch later.">
+    <AuthCard title="One more step" {...card} intro="Are you here as a player or a coach? You can’t switch later.">
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
-        <RolePicker initialRole={initialRole} initialPosition={initialPosition} />
+        <RolePicker value={answers} onChange={setAnswers} />
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField label="First name" name="firstName" autoComplete="given-name" maxLength={60} defaultValue={firstName} />
           <TextField label="Last name" name="lastName" autoComplete="family-name" maxLength={60} defaultValue={lastName} />

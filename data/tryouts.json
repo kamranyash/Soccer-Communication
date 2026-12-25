@@ -66,6 +66,198 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "socal-elite-costa-mesa-u7-u14-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U7",
+      "U8",
+      "U9",
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Orange County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-11",
+        "start": "17:30",
+        "place": "Costa Mesa High School, Grass Field"
+      },
+      {
+        "date": "2027-01-13",
+        "start": "17:30",
+        "place": "Parson Field, behind Waldorf School"
+      },
+      {
+        "date": "2027-01-20",
+        "start": "17:30",
+        "place": "Parson Field, behind Waldorf School"
+      }
+    ],
+    "note": "For the Costa Mesa and Huntington Beach teams. The first date is at a different field from the other two.",
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "socal-elite-upland-u7-u14-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U7",
+      "U8",
+      "U9",
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-12",
+        "start": "18:30",
+        "place": "Cabrillo Park, Northeast Field, Upland"
+      },
+      {
+        "date": "2027-01-14",
+        "start": "18:30",
+        "place": "Cabrillo Park, Northeast Field, Upland"
+      }
+    ],
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "socal-elite-chino-u10-u12-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-19",
+        "start": "18:30",
+        "place": "Ayala Park, Field 13, Chino"
+      },
+      {
+        "date": "2027-01-21",
+        "start": "18:30",
+        "place": "Ayala Park, Field 13, Chino"
+      }
+    ],
+    "note": "For the club's Chino and Pomona teams.",
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "socal-elite-chino-u13-u14-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-19",
+        "start": "19:30",
+        "place": "Ayala Park, Field 13, Chino"
+      },
+      {
+        "date": "2027-01-21",
+        "start": "19:30",
+        "place": "Ayala Park, Field 13, Chino"
+      }
+    ],
+    "note": "For the club's Chino and Pomona teams.",
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "socal-elite-chino-u7-u9-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U7",
+      "U8",
+      "U9"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Inland Empire",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-19",
+        "start": "17:30",
+        "place": "Ayala Park, Field 13, Chino"
+      },
+      {
+        "date": "2027-01-21",
+        "start": "17:30",
+        "place": "Ayala Park, Field 13, Chino"
+      }
+    ],
+    "note": "For the club's Chino and Pomona teams.",
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "socal-elite-bell-gardens-u6-u14-january-2027",
+    "club": "SoCal Elite FC",
+    "ages": [
+      "U6",
+      "U7",
+      "U8",
+      "U9",
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-26",
+        "start": "18:00",
+        "place": "Bell Gardens Sports Center, Field 3"
+      },
+      {
+        "date": "2027-01-28",
+        "start": "18:00",
+        "place": "Bell Gardens Sports Center, Field 3"
+      }
+    ],
+    "url": "https://socalelitefc.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "cda-slammers-u10-u15-march-2027",
     "club": "CDA Slammers FC",
     "ages": [
@@ -114,6 +306,145 @@
     ],
     "note": "Free. The club emails times and fields to registered players before the tryout week.",
     "url": "https://www.cfaorangecounty.com/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u11-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U11"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u12-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U12"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "17:45",
+        "end": "19:15",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "17:45",
+        "end": "19:15",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u15-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U15"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-chula-vista-u10-u15-march-2027",
+    "club": "City SC Chula Vista",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      },
+      {
+        "date": "2027-03-02"
+      }
+    ],
+    "note": "Dates are set. The club has not posted the times or the field yet.",
+    "url": "https://cityscchulavista.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-south-bay-u10-u14-march-2027",
+    "club": "City SC South Bay",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "Register online first. The day for each age group comes later.",
+    "url": "https://cityscsouthbay.com/join/",
     "foundOn": "2026-12-24",
     "checkedOn": "2026-12-24"
   },
@@ -236,6 +567,64 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "la-breakers-u10-u14-march-2027",
+    "club": "LA Breakers FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "Fields are around Culver City, Santa Monica, El Segundo and West LA. Confirm the day for your age group with the club.",
+    "url": "https://labreakersfc.com/club/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "la-jolla-impact-boys-u10-u15-march-2027",
+    "club": "La Jolla Impact",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Allen Field, La Jolla"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Allen Field, La Jolla"
+      }
+    ],
+    "note": "New and returning players both need to sign up before the day.",
+    "url": "https://lajollasoccer.org/club/2027-28tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "lafc-so-cal-youth-u10-u14-march-2027",
     "club": "LAFC So Cal Youth",
     "ages": [
@@ -260,6 +649,36 @@
     ],
     "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
     "url": "https://www.realsocal.org/try-out-information",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "laguna-united-u10-u15-march-2027",
+    "club": "Laguna United FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": null,
+    "levels": [
+      "MLS Next",
+      "Elite Academy",
+      "National 1",
+      "SOCAL"
+    ],
+    "region": "Orange County",
+    "starts": "from",
+    "sessions": [
+      {
+        "date": "2027-03-01"
+      }
+    ],
+    "note": "The club has a form to sign up before the schedule comes out.",
+    "url": "https://www.lagunaunited.org/tryouts",
     "foundOn": "2026-12-24",
     "checkedOn": "2026-12-24"
   },
@@ -335,6 +754,148 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "san-diego-crusaders-girls-u10-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U10"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-05",
+        "start": "17:00",
+        "end": "18:30",
+        "place": "Santee Town Center Community Park East, Field 3, 550 Park Center Dr, Santee"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-girls-u11-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U11"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-05",
+        "start": "18:30",
+        "end": "20:00",
+        "place": "Santee Town Center Community Park East, Field 3, 550 Park Center Dr, Santee"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-girls-u12-u13-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U12",
+      "U13"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "18:15",
+        "end": "19:30",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "18:15",
+        "end": "19:30",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-05",
+        "start": "17:00",
+        "end": "18:30",
+        "place": "Santee Town Center Community Park East, Field 4, 550 Park Center Dr, Santee"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-girls-u14-u15-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U14",
+      "U15"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "start": "19:30",
+        "end": "20:45",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-03",
+        "start": "19:30",
+        "end": "20:45",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-05",
+        "start": "18:30",
+        "end": "20:00",
+        "place": "Santee Town Center Community Park East, Field 4, 550 Park Center Dr, Santee"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "sdsc-surf-u10-u14-march-2027",
     "club": "SDSC Surf",
     "ages": [
@@ -355,6 +916,119 @@
     ],
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sdscsurf.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "vaqueros-fc-poway-u10-u15-march-2027",
+    "club": "Vaqueros FC",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": null,
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "place": "Arbolitos Sports Fields and Meadowbrook Middle School, Poway"
+      }
+    ],
+    "note": "The club has not posted the days and times yet. Check-in opens 30 minutes before.",
+    "url": "https://www.vaquerosfc.org/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u10-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U10"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u13-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U13"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "17:45",
+        "end": "19:15",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "17:45",
+        "end": "19:15",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-carlsbad-boys-u14-march-2027",
+    "club": "City SC Carlsbad",
+    "ages": [
+      "U14"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "Aviara Community Park, Carlsbad"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "19:30",
+        "end": "21:00",
+        "place": "Aviara Community Park, Carlsbad"
+      }
+    ],
+    "note": "Register online first. The club has not posted girls dates yet.",
+    "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
     "checkedOn": "2026-12-24"
   },
@@ -515,6 +1189,148 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "la-jolla-impact-girls-u10-u15-march-2027",
+    "club": "La Jolla Impact",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Allen Field, La Jolla"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "16:00",
+        "end": "17:30",
+        "place": "Allen Field, La Jolla"
+      }
+    ],
+    "note": "New and returning players both need to sign up before the day.",
+    "url": "https://lajollasoccer.org/club/2027-28tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-boys-u10-u11-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U10",
+      "U11"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "17:00",
+        "end": "18:15",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-06",
+        "start": "09:00",
+        "end": "10:30",
+        "place": "Pershing Middle School, 8204 San Carlos Dr, San Diego"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U10 is on Field 1 and U11 is on Field 2.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-boys-u12-u13-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U12",
+      "U13"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "18:15",
+        "end": "19:30",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "18:15",
+        "end": "19:30",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-06",
+        "start": "11:00",
+        "end": "12:30",
+        "place": "Pershing Middle School, 8204 San Carlos Dr, San Diego"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U12 is on Field 1 and U13 is on Field 2.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-crusaders-boys-u14-u15-march-2027",
+    "club": "San Diego Crusaders",
+    "ages": [
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "start": "19:30",
+        "end": "20:45",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-04",
+        "start": "19:30",
+        "end": "20:45",
+        "place": "Skunk Hollow Field, 5155 Greenbrier Ave, San Diego"
+      },
+      {
+        "date": "2027-03-06",
+        "start": "13:00",
+        "end": "14:30",
+        "place": "Pershing Middle School, 8204 San Carlos Dr, San Diego"
+      }
+    ],
+    "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U14 is on Field 1 and U15 is on Field 2.",
+    "url": "https://crusaderssoccer.org/events/tryouts/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "cda-slammers-u16-u19-april-2027",
     "club": "CDA Slammers FC",
     "ages": [
@@ -563,6 +1379,54 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "city-sc-chula-vista-u16-u19-april-2027",
+    "club": "City SC Chula Vista",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      },
+      {
+        "date": "2027-04-27"
+      }
+    ],
+    "note": "Dates are set. The club has not posted the times or the field yet.",
+    "url": "https://cityscchulavista.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "city-sc-south-bay-u15-u17-april-2027",
+    "club": "City SC South Bay",
+    "ages": [
+      "U15",
+      "U16",
+      "U17"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "Register online first. The club's U19 group tries out the same week.",
+    "url": "https://cityscsouthbay.com/join/",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "city-sc-southwest-u16-u19-april-2027",
     "club": "City SC Southwest",
     "ages": [
@@ -595,6 +1459,63 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "la-breakers-u14-u19-april-2027",
+    "club": "LA Breakers FC",
+    "ages": [
+      "U14",
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "levels": [],
+    "region": "Los Angeles Area",
+    "starts": "week",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "Fields are around Culver City, Santa Monica, El Segundo and West LA. Confirm the day for your age group with the club.",
+    "url": "https://labreakersfc.com/club/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "la-jolla-impact-boys-u16-u19-april-2027",
+    "club": "La Jolla Impact",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26",
+        "start": "17:30",
+        "end": "19:00",
+        "place": "Allen Field, La Jolla"
+      },
+      {
+        "date": "2027-04-28",
+        "start": "17:30",
+        "end": "19:00",
+        "place": "Allen Field, La Jolla"
+      }
+    ],
+    "note": "New and returning players both need to sign up before the day.",
+    "url": "https://lajollasoccer.org/club/2027-28tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
     "id": "lafc-so-cal-youth-u14-u19-april-2027",
     "club": "LAFC So Cal Youth",
     "ages": [
@@ -620,6 +1541,34 @@
     ],
     "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
     "url": "https://www.realsocal.org/try-out-information",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "laguna-united-u16-u19-april-2027",
+    "club": "Laguna United FC",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": null,
+    "levels": [
+      "MLS Next",
+      "Elite Academy",
+      "National 1",
+      "SOCAL"
+    ],
+    "region": "Orange County",
+    "starts": "from",
+    "sessions": [
+      {
+        "date": "2027-04-26"
+      }
+    ],
+    "note": "The club has a form to sign up before the schedule comes out.",
+    "url": "https://www.lagunaunited.org/tryouts",
     "foundOn": "2026-12-24",
     "checkedOn": "2026-12-24"
   },
@@ -713,6 +1662,65 @@
     ],
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sdscsurf.com/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "vaqueros-fc-poway-u16-u18-april-2027",
+    "club": "Vaqueros FC",
+    "ages": [
+      "U16",
+      "U17",
+      "U18"
+    ],
+    "gender": null,
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-26",
+        "place": "Arbolitos Sports Fields and Meadowbrook Middle School, Poway"
+      },
+      {
+        "date": "2027-04-27",
+        "place": "Arbolitos Sports Fields and Meadowbrook Middle School, Poway"
+      }
+    ],
+    "note": "The club has not posted the times yet. Check-in opens 30 minutes before.",
+    "url": "https://www.vaquerosfc.org/tryouts",
+    "foundOn": "2026-12-24",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "la-jolla-impact-girls-u16-u19-april-2027",
+    "club": "La Jolla Impact",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Girls",
+    "levels": [],
+    "region": "San Diego County",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-04-27",
+        "start": "17:30",
+        "end": "19:00",
+        "place": "Allen Field, La Jolla"
+      },
+      {
+        "date": "2027-04-29",
+        "start": "17:30",
+        "end": "19:00",
+        "place": "Allen Field, La Jolla"
+      }
+    ],
+    "note": "New and returning players both need to sign up before the day.",
+    "url": "https://lajollasoccer.org/club/2027-28tryouts",
     "foundOn": "2026-12-24",
     "checkedOn": "2026-12-24"
   }

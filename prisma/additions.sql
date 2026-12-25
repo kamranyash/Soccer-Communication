@@ -1,5 +1,5 @@
--- Tables for pickup games and scrimmages. Runs before every build (see package.json),
--- so every statement only adds what is missing and never changes or removes anything.
+-- Tables for pickup games, scrimmages, tournaments, profile photos and the visitor counter.
+-- Runs before every build (see package.json), so every statement only adds what is missing and never changes or removes anything.
 -- Keep it matched to schema.prisma.
 
 CREATE TABLE IF NOT EXISTS "PickupGame" (
@@ -58,4 +58,52 @@ CREATE TABLE IF NOT EXISTS "ScrimmageAsk" (
     CONSTRAINT "ScrimmageAsk_pkey" PRIMARY KEY ("scrimmageId","coachId"),
     CONSTRAINT "ScrimmageAsk_scrimmageId_fkey" FOREIGN KEY ("scrimmageId") REFERENCES "Scrimmage"("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "ScrimmageAsk_coachId_fkey" FOREIGN KEY ("coachId") REFERENCES "CoachProfile"("userId") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS "ProfilePhoto" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "data" BYTEA NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ProfilePhoto_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "ProfilePhoto_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE UNIQUE INDEX IF NOT EXISTS "ProfilePhoto_userId_key" ON "ProfilePhoto"("userId");
+
+CREATE TABLE IF NOT EXISTS "Tournament" (
+    "id" TEXT NOT NULL,
+    "coachId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "starts" TEXT NOT NULL,
+    "ends" TEXT NOT NULL,
+    "youngest" TEXT NOT NULL,
+    "oldest" TEXT NOT NULL,
+    "gender" TEXT NOT NULL,
+    "region" TEXT NOT NULL,
+    "place" TEXT NOT NULL,
+    "fee" TEXT,
+    "deadline" TEXT,
+    "url" TEXT,
+    "note" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    CONSTRAINT "Tournament_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "Tournament_coachId_fkey" FOREIGN KEY ("coachId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "Tournament_ends_idx" ON "Tournament"("ends");
+
+CREATE TABLE IF NOT EXISTS "TournamentEntry" (
+    "tournamentId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "TournamentEntry_pkey" PRIMARY KEY ("tournamentId","userId"),
+    CONSTRAINT "TournamentEntry_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS "Tally" (
+    "day" TEXT NOT NULL,
+    "kind" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "count" INTEGER NOT NULL DEFAULT 0,
+    CONSTRAINT "Tally_pkey" PRIMARY KEY ("day","kind","name")
 );

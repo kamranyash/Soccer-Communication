@@ -4,7 +4,7 @@ import { ogImage, ogSize } from '@/lib/og-image';
 import { regionByName } from '@/lib/options';
 
 export const size = ogSize;
-export const contentType = 'image/png';
+export const contentType = 'image/jpeg';
 export const alt = 'Details of a club soccer tryout on SoCal Open Roster';
 
 export default function Image({ params }: { params: { id: string } }) {

@@ -83,7 +83,7 @@ export default function TermsPage() {
           </p>
           <p>If someone posted your work without asking, write to {email} with a link to it and we’ll look into it.</p>
 
-          <h2>Tryouts, pickup games and scrimmages</h2>
+          <h2>Tryouts, tournaments, pickup games and scrimmages</h2>
           <p>
             Soccer has a risk of injury, sometimes a serious one. You decide whether you or your child is fit to play, and
             you take on the normal risks of playing. We don’t provide insurance, medical help, referees or field permits.
@@ -99,7 +99,7 @@ export default function TermsPage() {
           </p>
           <p>
             As far as the law allows, we aren’t responsible for injuries, losses or disputes that come from using the site or
-            from a tryout, game, scrimmage, message or meeting with someone you found here. Some laws don’t let us limit
+            from a tryout, tournament, game, scrimmage, message or meeting with someone you found here. Some laws don’t let us limit
             certain responsibilities, and these terms don’t change those.
           </p>
 

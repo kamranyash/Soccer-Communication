@@ -34,6 +34,10 @@ export type Game = Prisma.PickupGameGetPayload<{ select: typeof publicGame }> & 
   joined: boolean;
 };
 
+/** Whether there is a pickup game to show yet. */
+export const anyGames = async () =>
+  !!(await prisma.pickupGame.findFirst({ where: { endsAt: { gt: new Date() }, cancelledAt: null }, select: { id: true } }));
+
 export async function listGames(f: Filters, viewer: { id: string } | null): Promise<{ items: Game[]; total: number }> {
   const mine: Prisma.PickupGameWhereInput[] = viewer
     ? [{ hostId: viewer.id }, { going: { some: { userId: viewer.id } } }]
@@ -68,6 +72,16 @@ export async function listGames(f: Filters, viewer: { id: string } | null): Prom
     })),
     total,
   };
+}
+
+/** Games someone is hosting or in, soonest first. */
+export async function listOwnGames(userId: string): Promise<Game[]> {
+  const games = await prisma.pickupGame.findMany({
+    where: { endsAt: { gt: new Date() }, OR: [{ hostId: userId }, { going: { some: { userId } } }] },
+    select: { ...publicGame, place: true },
+    orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+  });
+  return games.map((game) => ({ ...game, joined: game.hostId !== userId }));
 }
 
 const person = {

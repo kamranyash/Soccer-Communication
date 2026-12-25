@@ -125,6 +125,8 @@ export function PasswordField({ label, hint, wrapperClassName, ...props }: Base 
         />
         <button
           type="button"
+          // Keeps the cursor, and a phone's keyboard, where they were.
+          onMouseDown={(e) => e.preventDefault()}
           onClick={() => setShown(!shown)}
           aria-label={shown ? 'Hide password' : 'Show password'}
           className="absolute inset-y-0 right-1 my-1 rounded-md px-3 text-sm font-semibold text-socal-blue"

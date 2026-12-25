@@ -3,134 +3,123 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { signOut, useSession } from 'next-auth/react';
-import useUnread from '@/hooks/useUnread';
+import useMe from '@/hooks/useMe';
+import Disc from './Disc';
 import Logo from './Logo';
 
 const TRYOUTS = { href: '/posts', label: 'Tryouts' };
+const TOURNAMENTS = { href: '/tournaments', label: 'Tournaments' };
+const SCRIMMAGES = { href: '/scrimmages', label: 'Scrimmages' };
 const PICKUP = { href: '/pickup', label: 'Pickup' };
 const PLAYERS = { href: '/players', label: 'Players' };
 const COACHES = { href: '/coaches', label: 'Coaches' };
-const MINE = [
-  { href: '/messages', label: 'Messages' },
-  { href: '/profile', label: 'Profile' },
-];
 
 /** Coaches look for players and players look for coaches, so each only gets the other. */
 function linksFor(role?: string) {
-  if (role === 'COACH') return [TRYOUTS, { href: '/scrimmages', label: 'Scrimmages' }, PICKUP, PLAYERS, ...MINE];
-  if (role === 'PLAYER') return [TRYOUTS, PICKUP, COACHES, ...MINE];
+  if (role === 'COACH') return [TRYOUTS, TOURNAMENTS, SCRIMMAGES, PICKUP, PLAYERS];
+  if (role === 'PLAYER') return [TRYOUTS, TOURNAMENTS, PICKUP, COACHES];
   // Came in with Google and hasn't said which yet.
-  if (role === 'VISITOR') return [TRYOUTS, PICKUP, { href: '/auth/welcome', label: 'Finish signing up' }];
-  return [TRYOUTS, PICKUP, PLAYERS, COACHES];
-}
-
-function UnreadBadge({ count }: { count: number }) {
-  if (count < 1) return null;
-  return (
-    <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-socal-red px-1.5 text-xs font-semibold text-white">
-      {count > 99 ? '99+' : count}
-      <span className="sr-only"> unread</span>
-    </span>
-  );
+  if (role === 'VISITOR') return [TRYOUTS, TOURNAMENTS, PICKUP, { href: '/auth/welcome', label: 'Finish signing up' }];
+  return [TRYOUTS, TOURNAMENTS, PICKUP, PLAYERS, COACHES];
 }
 
 export default function Navbar() {
-  const { data: session, status } = useSession();
-  const unread = useUnread(status === 'authenticated');
-  const pathname = usePathname();
+  const { me, waiting, unread } = useMe();
+  // The ready-made pages under /open are the same pages.
+  const pathname = usePathname().replace(/^\/open\//, '/');
   const [open, setOpen] = useState(false);
-
   useEffect(() => setOpen(false), [pathname]);
 
-  const links = linksFor(session?.user.role);
+  const links = linksFor(me?.role);
+  const menu = waiting ? 'visitor' : undefined;
 
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) || (href === '/posts' && pathname.startsWith('/tryouts/'));
 
   const renderLink = (link: { href: string; label: string }, className: string) => (
-    <Link
-      key={link.href}
-      href={link.href}
-      aria-current={isCurrent(link.href) ? 'page' : undefined}
-      className={className}
-    >
+    <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} className={className}>
       {link.label}
-      {link.href === '/messages' && <UnreadBadge count={unread} />}
     </Link>
   );
 
+  const label = me ? 'Your profile' : 'Sign in';
+
   return (
     <header className="on-dark sticky top-0 z-30 bg-socal-night text-white">
-      <nav aria-label="Main" className="page">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <Link href="/" className="shrink-0">
+      <nav aria-label="Main" className="px-5 sm:px-8 lg:px-10">
+        <div className="flex h-[var(--header)] items-center">
+          <Link href="/" className="mr-auto shrink-0 origin-left scale-[0.92] lg:scale-100">
             <Logo />
           </Link>
 
-          {/* Hidden while the session loads, so nobody sees the other side's links first. */}
-          <div className={`hidden items-center gap-1 lg:flex ${status === 'loading' ? 'invisible' : ''}`}>
+          <div data-menu={menu} className="hidden h-full items-center gap-7 lg:flex xl:gap-10">
             {links.map((link) =>
               renderLink(
                 link,
-                'inline-flex items-center rounded-md px-3 py-2 font-medium text-white/85 hover:text-white aria-[current=page]:text-socal-bib'
+                'relative flex h-full items-center font-medium text-white/85 after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-socal-bib after:transition-transform hover:text-white aria-[current=page]:text-white aria-[current=page]:after:scale-x-100'
               )
             )}
-            <div className="ml-3 flex items-center gap-2">
-              {session ? (
-                <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="btn-ghost">
-                  Sign out
-                </button>
-              ) : (
-                <>
-                  <Link href="/auth/signin" className="btn-ghost">
-                    Sign in
-                  </Link>
-                  <Link href="/auth/signup" className="btn-bib">
-                    Sign up free
-                  </Link>
-                </>
-              )}
-            </div>
+            {!me && (
+              <Link href="/auth/signup" className="btn-bib">
+                Sign up free
+              </Link>
+            )}
           </div>
+
+          <Link
+            data-menu={menu}
+            href={!me ? '/auth/signin' : me.role === 'VISITOR' ? '/auth/welcome' : '/profile'}
+            aria-label={unread > 0 ? `${label}, ${unread} unread ${unread === 1 ? 'message' : 'messages'}` : label}
+            title={label}
+            aria-current={me && isCurrent('/profile') ? 'page' : undefined}
+            className="relative ml-4 shrink-0 rounded-full ring-2 ring-white/35 transition hover:ring-socal-bib aria-[current=page]:ring-socal-bib lg:ml-7 xl:ml-8"
+          >
+            {me ? <Disc size="nav" photoUrl={me.photoUrl} initials={me.initials} /> : <Nobody />}
+            {unread > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-socal-night bg-socal-red px-1 text-[0.6875rem] font-bold leading-none text-white"
+              >
+                {unread > 9 ? '9+' : unread}
+              </span>
+            )}
+          </Link>
 
           <button
             type="button"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="relative -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
+            className="-mr-2 ml-2 inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
           >
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d={open ? 'M6 18 18 6M6 6l12 12' : 'M4 7h16M4 12h16M4 17h16'} />
             </svg>
-            {!open && unread > 0 && (
-              <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-socal-night bg-socal-red" />
-            )}
           </button>
         </div>
 
-        <div id="mobile-menu" hidden={!open} className="border-t border-white/15 pb-5 pt-2 lg:hidden">
+        <div id="mobile-menu" hidden={!open} className="border-t border-white/15 pb-6 pt-3 lg:hidden">
           {links.map((link) =>
-            renderLink(link, 'flex items-center py-3 text-lg font-medium aria-[current=page]:text-socal-bib')
+            renderLink(link, 'flex min-h-[3.25rem] items-center text-lg font-medium aria-[current=page]:text-socal-bib')
           )}
-          {session ? (
-            <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="btn-ghost mt-3 w-full">
-              Sign out
-            </button>
-          ) : (
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <Link href="/auth/signin" className="btn-ghost">
-                Sign in
-              </Link>
-              <Link href="/auth/signup" className="btn-bib">
-                Sign up free
-              </Link>
-            </div>
+          {!me && (
+            <Link href="/auth/signup" className="btn-bib mt-4 w-full">
+              Sign up free
+            </Link>
           )}
         </div>
       </nav>
     </header>
+  );
+}
+
+/** Where a face goes once someone signs in. */
+function Nobody() {
+  return (
+    <svg viewBox="0 0 44 44" className="block h-10 w-10 rounded-full bg-[#24376F] lg:h-11 lg:w-11" fill="#fff" aria-hidden="true">
+      <circle cx="22" cy="17" r="7" />
+      <path d="M22 27c-8 0-13.5 4.6-15 11.5A22 22 0 0 0 22 44a22 22 0 0 0 15-5.5C35.5 31.6 30 27 22 27Z" />
+    </svg>
   );
 }

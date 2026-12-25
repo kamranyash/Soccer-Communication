@@ -19,7 +19,7 @@ export default function VerifiedPage({ searchParams }: { searchParams: { status?
   }
   return (
     <AuthCard title="Email verified" intro="Your profile is in the directory. Fill in the rest so people can find you.">
-      <Link href="/auth/signin?next=/profile/edit" className="btn-primary w-full">
+      <Link href="/auth/signin?next=/profile" className="btn-primary w-full">
         Finish your profile
       </Link>
     </AuthCard>

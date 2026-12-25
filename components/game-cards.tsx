@@ -15,10 +15,11 @@ export function headcount(game: Pick<Game, 'needed' | '_count'>) {
   return going >= game.needed ? 'Full' : `${game.needed - going} more needed`;
 }
 
-export function GameRow({ game, viewerId }: { game: Game; viewerId?: string }) {
+export function GameRow({ game, viewerId, as }: { game: Game; viewerId?: string; as?: 'h2' | 'h3' }) {
   const on = isOn(game);
   return (
     <Row
+      as={as}
       href={`/pickup/${game.id}`}
       lead={
         on ? (

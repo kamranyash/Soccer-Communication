@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GuidePage from '@/components/GuidePage';
+import KeepFresh from '@/components/KeepFresh';
 import TryoutLinks from '@/components/TryoutLinks';
 import { POST_LIST, SpotCard } from '@/components/cards';
 import { guideMetadata } from '@/lib/guides';
@@ -7,7 +8,7 @@ import { TRYOUT_AGES } from '@/lib/options';
 import { listSpots } from '@/lib/queries';
 import { FIRST_TRYOUTS, birthRange, firstTryout, seasonName } from '@/lib/seasons';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 export const metadata = guideMetadata('club-soccer-tryout-dates');
 
 export default async function TryoutDatesPage() {
@@ -37,6 +38,7 @@ export default async function TryoutDatesPage() {
             </section>
           )}
           <TryoutLinks />
+          <KeepFresh madeAt={Date.now()} />
         </>
       }
     >

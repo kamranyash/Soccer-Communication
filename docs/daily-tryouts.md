@@ -79,14 +79,21 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | LA Surf SC | Los Angeles | https://wearelasurf.com/tryout-faqs/ |
 | PSG Academy LA | Los Angeles | https://www.psgacademyla.com/tryouts/ |
 | City SC Santa Clarita | Los Angeles | https://cityscsantaclarita.com/join/ |
+| City SC South Bay | Los Angeles | https://cityscsouthbay.com/join/ |
+| LA Breakers FC (ignore its April and February dates, they are last year's) | Los Angeles | https://labreakersfc.com/club/tryouts |
+| SoCal Elite FC (every branch) | LA, OC, IE | https://socalelitefc.com/tryouts/ |
+| SoCal Reds FC Gateway Cities (no dates yet) | Los Angeles | https://www.socalredsfc.com/gateway-cities-tryouts |
 | CDA Slammers FC | Orange County | https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/ |
 | CFA Orange County | Orange County | https://www.cfaorangecounty.com/tryouts/ |
 | Strikers FC Irvine | Orange County | https://www.strikersfc.com/ |
 | Pateadores | Orange County | https://pateadores.org/south-orange-county/ |
 | Chelsea OC | Orange County | https://www.jusa.org/page/show/4914204-tryouts |
+| Laguna United FC | Orange County | https://www.lagunaunited.org/tryouts |
 | City SC Southwest | Inland Empire | https://cityscsouthwest.com/join/ |
 | Southwest SC | Inland Empire | https://www.southwestsc.org/register |
 | FC Premier Elite Temecula | Inland Empire | https://fcpremierelite.org/temecula |
+| Inland Surf | Inland Empire | https://www.inlandsurfsoccer.com/ |
+| SoCal Reds FC Inland Empire (no dates yet) | Inland Empire | https://www.socalredsfc.com/inland-empire-tryouts |
 | Nomads Soccer Club | San Diego | https://nomadssoccer.org/tryouts |
 | SDSC Surf | San Diego | https://www.sdscsurf.com/tryouts |
 | Legends FC San Diego (Del Mar) | San Diego | https://www.legendsfcsd.com/tryouts |
@@ -94,4 +101,15 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | San Diego Surf | San Diego | https://surfsoccer.com/join-surf-soccer/ |
 | Chula Vista FC | San Diego | https://www.chulavistafc.com/evaluations |
 | Coronado Youth Soccer | San Diego | https://coronadoyouthsoccerleague.com/club/tryouts |
+| San Diego Crusaders | San Diego | https://crusaderssoccer.org/events/tryouts/ |
+| La Jolla Impact | San Diego | https://lajollasoccer.org/club/2027-28tryouts |
+| City SC Carlsbad (girls dates still to come) | San Diego | https://ourcitysc.com/join/ |
+| City SC Chula Vista | San Diego | https://cityscchulavista.com/join/ |
+| Vaqueros FC | San Diego | https://www.vaquerosfc.org/tryouts |
+| Villa FC, Fallbrook (March and April dates still to come) | San Diego | https://www.fysl.org/tryouts |
+| Eli7e FC (page gives no year) | San Diego | https://eli7efc.com/tryouts/ |
 | Ventura County Fusion | Ventura | https://www.vcfusion.com/team-3 |
+| Central Coast Surf (March to May, days still to come) | Santa Barbara | https://www.centralcoastsurfsoccer.com/tryouts |
+| Santa Barbara Soccer Club | Santa Barbara | https://santabarbarasc.org/competitive-teams/evaluations/ |
+
+The City SC sites keep each age group's dates inside tabs, and some refuse plain downloads. Read those in a browser.

@@ -2,14 +2,21 @@ import type { MetadataRoute } from 'next';
 import { GUIDES } from '@/lib/guides';
 import { findListings, listingPath } from '@/lib/listings';
 import { REGIONS } from '@/lib/options';
-import { listIndexable } from '@/lib/queries';
+import { anyGames } from '@/lib/games';
+import { anyPlayers, listIndexable } from '@/lib/queries';
 import { SITE_URL } from '@/lib/site';
 import { TOPICS } from '@/lib/topics';
+import { listIndexableTournaments } from '@/lib/tournaments';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { posts, coaches, listings } = await listIndexable();
+  const [{ posts, coaches, listings }, tournaments, players, games] = await Promise.all([
+    listIndexable(),
+    listIndexableTournaments(),
+    anyPlayers(),
+    anyGames(),
+  ]);
   const found = listings.map((l) => ({ path: listingPath(l), region: l.region, updatedAt: new Date(l.checkedOn) }));
   const newest = (dates: Date[]) =>
     dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : undefined;
@@ -18,9 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL },
     { url: `${SITE_URL}/posts`, lastModified: newest([...posts, ...found].map((p) => p.updatedAt)) },
     { url: `${SITE_URL}/coaches`, lastModified: newest(coaches.map((c) => c.updatedAt)) },
-    { url: `${SITE_URL}/players` },
-    { url: `${SITE_URL}/pickup` },
-    { url: `${SITE_URL}/scrimmages` },
+    ...(players ? [{ url: `${SITE_URL}/players` }] : []),
+    ...(games ? [{ url: `${SITE_URL}/pickup` }] : []),
+    { url: `${SITE_URL}/tournaments` },
     { url: `${SITE_URL}/guides` },
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.checked) })),
     { url: `${SITE_URL}/contact` },
@@ -42,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     ...posts.map((p) => ({ url: `${SITE_URL}/posts/${p.id}`, lastModified: p.updatedAt })),
     ...found.map((l) => ({ url: `${SITE_URL}${l.path}`, lastModified: l.updatedAt })),
+    ...tournaments.map((t) => ({ url: `${SITE_URL}/tournaments/${t.id}`, ...(t.checkedOn && { lastModified: new Date(t.checkedOn) }) })),
     ...coaches.map((c) => ({ url: `${SITE_URL}/coaches/${c.userId}`, lastModified: c.updatedAt })),
   ];
 }

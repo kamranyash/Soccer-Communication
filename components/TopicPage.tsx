@@ -1,23 +1,27 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cache } from 'react';
-import { openGraph } from '@/lib/metadata';
+import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
+import { currentSeason, seasonName } from '@/lib/seasons';
+import { findListings, firstDate } from '@/lib/listings';
+import { REGIONS } from '@/lib/options';
 import { listSpots } from '@/lib/queries';
 import { breadcrumbs } from '@/lib/structured-data';
 import { topicBySlug, type Topic } from '@/lib/topics';
 import JsonLd from './JsonLd';
 import PageHeader from './PageHeader';
 import TryoutLinks from './TryoutLinks';
-import { POST_LIST, SpotCard } from './cards';
+import FirstDates from './FirstDates';
+import SpotList from './SpotList';
 import { EmptyState } from './list-parts';
 
-const load = cache((slug: string) => listSpots(topicBySlug(slug)!.filters, 30));
+const load = cache((slug: string) => listSpots(topicBySlug(slug)!.filters, 100));
 
 export async function topicMetadata({ slug, title, description }: Topic): Promise<Metadata> {
   const { total } = await load(slug);
   const url = `/tryouts/${slug}`;
   return {
-    title,
+    title: pageTitle(fitTitle(`${title}, ${seasonName(currentSeason() + 1)}`, title)),
     description,
     alternates: { canonical: url },
     openGraph: openGraph({ title, description, url }),
@@ -28,6 +32,15 @@ export async function topicMetadata({ slug, title, description }: Topic): Promis
 
 export default async function TopicPage({ topic }: { topic: Topic }) {
   const { items, total } = await load(topic.slug);
+  const listings = findListings(topic.filters);
+  const { ageGroup, level, gender } = topic.filters;
+  const byRegion = REGIONS.flatMap((region) => {
+    const first = firstDate(listings.filter((l) => l.region === region.name));
+    const query = new URLSearchParams({ ...(ageGroup && { ageGroup }), ...(level && { level }), region: region.name });
+    // The tryout list has no filter for boys or girls, so those go to the region's own page.
+    const href = gender ? `/tryouts/${region.slug}` : `/posts?${query}`;
+    return first ? [{ ...first, label: region.name, href }] : [];
+  });
   const guide = topic.group === 'league' ? 'southern-california-soccer-leagues' : 'youth-soccer-age-groups';
 
   return (
@@ -71,16 +84,11 @@ export default async function TopicPage({ topic }: { topic: Topic }) {
             </p>
           </div>
         )}
+        <FirstDates title="First tryout in each region" items={byRegion} wide />
         <section>
           <h2 className="text-heading">{total > 0 ? 'Coming up' : 'No dates yet'}</h2>
           {total > 0 ? (
-            <ul className={`mt-4 ${POST_LIST}`}>
-              {items.map((spot) => (
-                <li key={spot.id}>
-                  <SpotCard spot={spot} as="h3" />
-                </li>
-              ))}
-            </ul>
+            <SpotList items={items} className="mt-4" />
           ) : (
             <EmptyState
               title={`No ${topic.label} tryouts found yet`}

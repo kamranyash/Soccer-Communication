@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BallField from '@/components/BallField';
 import JsonLd from '@/components/JsonLd';
+import KeepFresh from '@/components/KeepFresh';
 import Lineup from '@/components/Lineup';
 import Photo from '@/components/Photo';
 import Shootout from '@/components/Shootout';
@@ -15,7 +16,7 @@ import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SUPPORT_EMAIL } f
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: `SoCal Club Soccer Tryouts, Players and Coaches | ${SITE_NAME}` },
+  title: { absolute: `SoCal Club Soccer Tryouts and Players | ${SITE_NAME}` },
   alternates: { canonical: '/' },
   openGraph: openGraph({ title: 'Find your spot in SoCal club soccer', description: SITE_DESCRIPTION, url: '/' }),
 };
@@ -108,6 +109,7 @@ export default async function Home() {
 
   return (
     <>
+      <KeepFresh madeAt={Date.now()} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -137,9 +139,9 @@ export default async function Home() {
       />
 
       <BallField>
-        <section className="on-dark relative flex min-h-[33rem] items-start pb-44 overflow-hidden bg-[#04141c] text-white sm:min-h-[min(46rem,calc(100svh-4rem))]">
+        <section className="on-dark relative flex min-h-[33rem] items-start pb-44 overflow-hidden bg-[#04141c] text-white sm:min-h-[min(46rem,calc(100svh-var(--header)))]">
           <picture className="absolute inset-0">
-            <source media="(max-width: 639px)" srcSet="/photos/hero-phone-1000.webp" />
+            <source media="(max-width: 639px)" srcSet="/photos/hero-phone-720.webp 720w, /photos/hero-phone-1080.webp 1080w" sizes="100vw" />
             <img
               src={photoSrc('hero', 1400)}
               srcSet={PHOTOS.hero.widths.map((w) => `${photoSrc('hero', w)} ${w}w`).join(', ')}

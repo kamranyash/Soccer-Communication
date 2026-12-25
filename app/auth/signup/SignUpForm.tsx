@@ -8,20 +8,18 @@ import AuthCard from '@/components/AuthCard';
 import { PasswordField, TextField } from '@/components/Field';
 import GoogleButton from '@/components/GoogleButton';
 import Notice from '@/components/Notice';
-import RolePicker, { type Role } from '@/components/RolePicker';
+import RolePicker, { useAnswers, type Role } from '@/components/RolePicker';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function SignUpForm({
   initialRole,
   initialPosition,
-  google,
 }: {
   initialRole: Role;
   initialPosition: string;
-  google: boolean;
 }) {
   const router = useRouter();
-  const [role, setRole] = useState<Role>(initialRole);
+  const { answers, setAnswers, card } = useAnswers(initialRole, initialPosition);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -39,15 +37,13 @@ export default function SignUpForm({
   };
 
   return (
-    <AuthCard title="Create your profile" intro="Free for players and coaches.">
-      {google && (
-        <GoogleButton
-          callbackUrl={`/auth/welcome?${new URLSearchParams({ role: role.toLowerCase(), position: initialPosition })}`}
-        />
-      )}
+    <AuthCard title="Create your profile" {...card}>
+      <GoogleButton
+        callbackUrl={`/auth/welcome?${new URLSearchParams({ role: answers.role.toLowerCase(), position: answers.position })}`}
+      />
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
-        <RolePicker initialRole={initialRole} initialPosition={initialPosition} onRole={setRole} />
+        <RolePicker value={answers} onChange={setAnswers} />
         <TextField label="Email" name="email" type="email" autoComplete="email" required />
         <PasswordField
           label="Password"

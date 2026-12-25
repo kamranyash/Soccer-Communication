@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import ActionButton from '@/components/ActionButton';
 import AskToPlay from '@/components/AskToPlay';
 import Banner from '@/components/Banner';
+import CoachesOnly from '@/components/CoachesOnly';
 import Crest from '@/components/Crest';
 import Disc from '@/components/Disc';
 import MessageButton from '@/components/MessageButton';
@@ -25,14 +26,16 @@ type Props = { params: { id: string } };
 
 async function load(id: string) {
   const session = await getSession();
-  const coach = session?.user.role === 'COACH' && isMember(session);
-  const scrimmage = await getScrimmage(id, session?.user.id ?? null, coach);
+  if (session?.user.role !== 'COACH') return { session, scrimmage: null, coach: false };
+  const coach = isMember(session);
+  const scrimmage = await getScrimmage(id, session.user.id, coach);
   if (!scrimmage) notFound();
   return { scrimmage, session, coach };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { scrimmage } = await load(params.id);
+  if (!scrimmage) return { title: 'Scrimmages are for coaches', robots: { index: false, follow: true } };
   const title = `${scrimmageTitle(scrimmage)} scrimmage`;
   const description = joinParts(
     scrimmage.coach.club,
@@ -72,6 +75,7 @@ const red = 'btn w-full border border-socal-line text-socal-red hover:border-soc
 
 export default async function ScrimmagePage({ params }: Props) {
   const { scrimmage, session, coach } = await load(params.id);
+  if (!scrimmage) return <CoachesOnly next={`/scrimmages/${params.id}`} isPlayer={session?.user.role === 'PLAYER'} />;
   const { isOwner, isOpponent, asked, opponentId } = scrimmage;
   const url = `/api/scrimmages/${scrimmage.id}`;
   const region = regionByName(scrimmage.region);
@@ -80,7 +84,7 @@ export default async function ScrimmagePage({ params }: Props) {
   const taken = !!opponentId && !confirmed;
 
   const canAsk = coach && !isOwner && !asked && !opponentId && !past;
-  const me = canAsk ? await getOwnCoach(session!.user.id) : null;
+  const me = canAsk ? await getOwnCoach(session.user.id) : null;
   const team = joinParts(me?.club, me?.teamName, me?.level).join(', ');
   const draft = `Hi${scrimmage.coach.firstName ? ` ${scrimmage.coach.firstName}` : ''}, ${
     team ? `this is ${joinParts(me?.firstName, me?.lastName).join(' ') || 'a coach'} with ${team}. We’d` : 'we’d'
@@ -231,13 +235,7 @@ export default async function ScrimmagePage({ params }: Props) {
             <>
               <h2 className="sr-only">Coach</h2>
               <Team coach={scrimmage.coach} region={scrimmage.region} />
-              {!session ? (
-                <Link href={`/auth/signin?next=/scrimmages/${scrimmage.id}`} className="btn-primary w-full">
-                  Sign in as a coach to play
-                </Link>
-              ) : session.user.role !== 'COACH' ? (
-                <Notice>Only coaches can set up scrimmages.</Notice>
-              ) : !coach ? (
+              {!coach ? (
                 <VerifyNotice>Verify your email to ask to play.</VerifyNotice>
               ) : isOpponent ? (
                 <>

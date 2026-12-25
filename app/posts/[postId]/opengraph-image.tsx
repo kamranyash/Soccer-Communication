@@ -4,7 +4,7 @@ import { postTypeLabel, regionByName } from '@/lib/options';
 import { getPost } from '@/lib/queries';
 
 export const size = ogSize;
-export const contentType = 'image/png';
+export const contentType = 'image/jpeg';
 export const alt = 'Details of an open spot on SoCal Open Roster';
 
 export default async function Image({ params }: { params: { postId: string } }) {

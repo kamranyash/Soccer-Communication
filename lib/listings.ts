@@ -35,7 +35,7 @@ export type Listing = {
   checkedOn: string;
 };
 
-const LISTINGS = data as Listing[];
+export const LISTINGS = data as Listing[];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Without a time, noon stands in. Check `start` before showing one. */
@@ -64,6 +64,17 @@ export const sourceName = (l: Listing) => new URL(l.url).hostname.replace(/^www\
 export const listingPath = (l: Listing) => `/tryouts/${regionByName(l.region)!.slug}/${l.id}`;
 
 export const getListing = (id: string) => LISTINGS.find((l) => l.id === id);
+
+export type FirstDate = { date: Date; clubs: number };
+
+/** The first day among these tryouts, and how many clubs hold them. */
+export const firstDate = (listings: Listing[]): FirstDate | null =>
+  listings.length
+    ? {
+        date: new Date(Math.min(...listings.map((l) => sessionDate(nextSession(l)).getTime()))),
+        clubs: new Set(listings.map((l) => l.club)).size,
+      }
+    : null;
 
 export function findListings(f: Filters): Listing[] {
   const words = f.search?.toLowerCase().split(/\s+/) ?? [];

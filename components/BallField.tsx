@@ -292,7 +292,7 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
       off.y += vy * dt;
       const at = current();
       const box = root.getBoundingClientRect();
-      const [low, high] = [Math.max(64, box.top) - box.top + at.r, Math.min(window.innerHeight, box.bottom) - box.top - at.r];
+      const [low, high] = [Math.max(76, box.top) - box.top + at.r, Math.min(window.innerHeight, box.bottom) - box.top - at.r];
       if ((at.x < at.r && vx < 0) || (at.x > width - at.r && vx > 0)) {
         off.x += clamp(at.x, at.r, width - at.r) - at.x;
         vx *= -0.78;

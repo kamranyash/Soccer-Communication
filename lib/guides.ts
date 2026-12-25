@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { openGraph } from './metadata';
+import { openGraph, pageTitle } from './metadata';
 import type { PhotoId } from './photos';
 
 export type Guide = {
@@ -26,7 +26,7 @@ export const GUIDES = [
   {
     slug: 'youth-soccer-age-groups',
     title: 'Youth soccer age groups by birth date',
-    short: 'Age groups by birth date',
+    short: 'Age group chart',
     description:
       'Find your U6 to U19 soccer age group for 2026/27 and 2027/28. Birth date chart for the new August 1 cutoff, plus field, ball and game sizes for each age.',
     photo: 'corner',
@@ -37,7 +37,7 @@ export const GUIDES = [
     title: 'Southern California club soccer leagues explained',
     short: 'Leagues explained',
     description:
-      'MLS NEXT, ECNL, ECNL Regional League, Girls Academy, Elite Academy, National 1 League, SOCAL and Coast Soccer League: who plays in each, and how they fit together.',
+      'MLS NEXT, ECNL, Girls Academy, Elite Academy, National 1 League, SOCAL and Coast Soccer League: who plays in each one, and how they fit together.',
     photo: 'lineup',
     checked: '2026-12-24',
   },
@@ -67,5 +67,5 @@ export const getGuide = (slug: GuideSlug): Guide => GUIDES.find((g) => g.slug ==
 export function guideMetadata(slug: GuideSlug): Metadata {
   const { title, description } = getGuide(slug);
   const url = `/guides/${slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: openGraph({ title, description, url }) };
+  return { title: pageTitle(title), description, alternates: { canonical: url }, openGraph: openGraph({ title, description, url }) };
 }

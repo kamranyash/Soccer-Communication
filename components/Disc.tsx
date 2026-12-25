@@ -1,6 +1,7 @@
 import { thumb } from '@/lib/format';
 
 const SIZES = {
+  nav: { box: 'h-10 w-10 text-lg lg:h-11 lg:w-11', px: 44 },
   sm: { box: 'h-12 w-12 text-xl', px: 48 },
   lg: { box: 'h-28 w-28 border-4 border-white text-5xl shadow-card sm:h-32 sm:w-32', px: 128 },
 };
@@ -24,7 +25,7 @@ export default function Disc({
         width={px}
         height={px}
         loading="lazy"
-        className={`${box} shrink-0 rounded-full bg-socal-mist object-cover`}
+        className={`${box} block shrink-0 rounded-full bg-socal-mist object-cover`}
       />
     );
   }

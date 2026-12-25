@@ -5,7 +5,7 @@ import { guideMetadata } from '@/lib/guides';
 import { TRYOUT_AGES } from '@/lib/options';
 import { FORMATS, birthRange, currentSeason, seasonName } from '@/lib/seasons';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 export const metadata = guideMetadata('youth-soccer-age-groups');
 
 export default function AgeGroupsPage() {

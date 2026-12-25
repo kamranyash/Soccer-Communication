@@ -19,9 +19,9 @@ export default function Crest({ name, region, className }: { name: string; regio
       <path d="M15 48V18.2C26 18.5 38 16 50 10v80.5C28 81 15 68 15 48Z" fill="#0B1636" opacity=".12" />
       <text
         x="50"
-        y={letters.length > 2 ? 60 : 62}
+        y={letters.length > 2 ? 59 : 62}
         textAnchor="middle"
-        fontSize={letters.length > 2 ? 34 : 42}
+        fontSize={letters.length > 2 ? 29 : 42}
         fontWeight="800"
         fill={kit?.number ?? '#fff'}
         style={{ fontFamily: 'var(--font-franklin), sans-serif' }}

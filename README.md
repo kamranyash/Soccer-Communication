@@ -62,7 +62,7 @@ A web platform that connects Southern California club players and coaches. Playe
    NEXTAUTH_URL="http://localhost:3000"
    NEXTAUTH_SECRET="your-secret-key-here"
    
-   # Google sign-in (optional - the button stays hidden without both)
+   # Google sign-in works on socal-or.org without either. Set your own to try it elsewhere.
    GOOGLE_CLIENT_ID=""
    GOOGLE_CLIENT_SECRET=""
    
@@ -92,8 +92,8 @@ A web platform that connects Southern California club players and coaches. Playe
    npx prisma db push
    ```
 
-   `npm run build` also runs `prisma/additions.sql`, which adds the pickup and scrimmage tables to a live
-   database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
+   `npm run build` also runs `prisma/additions.sql`, which adds the pickup, scrimmage, tournament,
+   profile photo and visitor counter tables to a live database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
 
 5. **Run the development server**
    ```bash
@@ -134,16 +134,39 @@ The application uses Prisma with PostgreSQL. Key models:
 - `CoachProfile`: Coach information, posts, and media
 - `Post`: Tryout and guest player announcements
 - `Conversation` & `Message`: In-site messaging
-- `MediaAsset`: Uploaded photos, videos, and links
+- `MediaAsset`: Uploaded videos and links
+- `ProfilePhoto`: Profile pictures, served from `/api/photo/<id>`. Players' are only for signed-in members
+- `PickupGame` & `PickupPlayer`: Pickup games and who's in
+- `Scrimmage` & `ScrimmageAsk`: Scrimmages between coaches, hidden from everyone else
+- `Tournament` & `TournamentEntry`: Tournaments coaches post, and who's going to any tournament
+- `Tally`: Daily totals for the visitor counter
 - `Favorite`: Saved profiles/posts
 - `Report`: User reporting system
 - `Activity`: Activity tracking for sorting
+
+Tournaments found on hosts' own websites live in `data/tournaments.json`. After editing it, run
+`node scripts/check-tournaments.mjs`.
+
+## Visitor Counter
+
+`components/Counter.tsx` tells `/api/count` when a page is opened, and `lib/tally.ts` adds one to that day's totals.
+There are no cookies, IDs or IP addresses, and `/privacy` promises that, so change both together. Search engines and
+automated browsers aren't counted.
+
+The totals are on a private page at `/numbers/<key>`. Only the key's SHA-256 is in the code. If the link is lost, make a
+new random key and replace `KEY_SHA256` in `lib/tally.ts`. Opening the page also stops that device from being counted.
+
+## Search
+
+- `public/googled867807e5e13d90b.html` proves to Google Search Console who owns the site. Leave it there.
+- Lists with nothing on them (`/players`, `/pickup`, a region) are kept out of search results and the sitemap until
+  something is posted. `/scrimmages` always is, because only coaches can open it.
+- Photos are made at the widths listed in `lib/photos.ts`. Browsers keep them for a month, so a changed photo needs a new name.
 
 ## Future Enhancements (Phase 2)
 
 - Save/favorite profiles
 - Export contact CSV
-- Basic analytics for post views
 - Optional coach references/reviews
 - Map view for tryouts
 - Enhanced media upload with video processing

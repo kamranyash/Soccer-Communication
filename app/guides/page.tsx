@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
 import TryoutLinks from '@/components/TryoutLinks';
 import { GUIDES } from '@/lib/guides';
-import { openGraph } from '@/lib/metadata';
+import { openGraph, pageTitle } from '@/lib/metadata';
 import { breadcrumbs } from '@/lib/structured-data';
 
 const title = 'Guides to Southern California Club Soccer';
@@ -12,7 +12,7 @@ const description =
   'Plain answers for players and parents: tryout dates, age groups by birth date, what each league is, guest playing and how to get ready for a tryout.';
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: '/guides' },
   openGraph: openGraph({ title, description, url: '/guides' }),

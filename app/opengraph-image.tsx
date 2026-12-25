@@ -1,8 +1,8 @@
 import { ogImage, ogSize } from '@/lib/og-image';
 
 export const size = ogSize;
-export const contentType = 'image/png';
-export const alt = 'SoCal Open Roster: an empty shirt lit up on a field at dusk';
+export const contentType = 'image/jpeg';
+export const alt = 'SoCal Open Roster over a photo of a team training at night';
 
 export default function Image() {
   return ogImage({

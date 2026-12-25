@@ -7,8 +7,10 @@ import {
   POSITION_NAMES,
   REGION_NAMES,
   TEAM_GENDERS,
+  TOURNAMENT_GENDERS,
   TRYOUT_AGES,
 } from './options';
+import { readLink } from './links';
 import { formatRecord, parseRecord } from './record';
 
 const optionalText = (max: number) =>
@@ -64,6 +66,7 @@ export const roleSchema = z.object({
   firstName: optionalText(60),
   lastName: optionalText(60),
   position: chosenLater(POSITION_NAMES),
+  club: optionalText(120),
   region: chosenLater(REGION_NAMES),
 });
 
@@ -99,6 +102,39 @@ export const scrimmageSchema = z
     note: optionalText(1500),
   })
   .refine((s) => !s.hasField || s.place, { message: 'Add the field and city.' });
+
+const day = (message: string) =>
+  z
+    .string({ message })
+    .regex(/^20\d\d-\d\d-\d\d$/, message)
+    .refine((d) => !isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d), message);
+
+export const tournamentSchema = z
+  .object({
+    name: z.string().trim().min(3, 'Add the tournament’s name.').max(100, 'Keep the name under 100 characters.'),
+    starts: day('Choose the first day.'),
+    ends: day('Choose the last day.'),
+    youngest: oneOf(TRYOUT_AGES, 'Choose the youngest age group.'),
+    oldest: oneOf(TRYOUT_AGES, 'Choose the oldest age group.'),
+    gender: oneOf(TOURNAMENT_GENDERS, 'Choose boys, girls or both.'),
+    region,
+    place: z.string().trim().min(1, 'Add the fields and city.').max(160, 'Keep the place under 160 characters.'),
+    fee: optionalText(80),
+    deadline: z.union([z.literal(''), day('Choose the day sign-ups close.')]).nullish().transform((v) => v || null),
+    url: optionalText(600).transform((v, ctx) => {
+      if (!v) return null;
+      const link = readLink(v, { videoOnly: false });
+      if ('url' in link) return link.url;
+      ctx.addIssue({ code: 'custom', message: link.error });
+      return z.NEVER;
+    }),
+    note: optionalText(1500),
+  })
+  .refine((t) => t.ends >= t.starts, { message: 'The last day is before the first day.' })
+  .refine((t) => Date.parse(t.ends) - Date.parse(t.starts) <= 14 * 864e5, { message: 'Keep it to two weeks. Post longer events in parts.' })
+  .refine((t) => Date.parse(t.starts) < Date.now() + 550 * 864e5, { message: 'Pick a day in the next year and a half.' })
+  .refine((t) => TRYOUT_AGES.indexOf(t.oldest) >= TRYOUT_AGES.indexOf(t.youngest), { message: 'The oldest age group is younger than the youngest.' })
+  .refine((t) => !t.deadline || t.deadline <= t.starts, { message: 'Sign-ups have to close before it starts.' });
 
 export const askSchema = z.object({
   message: z.string().trim().min(1, 'Write a message first.').max(2000, 'Keep the message under 2,000 characters.'),

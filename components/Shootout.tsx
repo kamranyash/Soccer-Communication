@@ -137,7 +137,7 @@ export default function Shootout() {
       <div className="relative left-1/2 -mt-10 aspect-[3/2] w-[165%] -translate-x-1/2 overflow-hidden sm:-mt-24 sm:aspect-[16/9] sm:w-full">
         {/* The photo keeps its shape, so the goal in it is always at the same percentages. */}
         <div className="absolute inset-x-0 top-0 aspect-[3/2]">
-          <Photo id="goal" sizes="(max-width: 639px) 165vw, 100vw" described />
+          <Photo id="goal" sizes="100vw" described />
           <div className="absolute inset-x-0 top-0 h-[16%] bg-gradient-to-b from-[#0c1311] to-transparent" />
 
           <div ref={goal} data-goal className="absolute bottom-[52.2%] left-[23.1%] right-[23.4%] top-[21.3%]">

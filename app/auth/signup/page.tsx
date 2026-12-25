@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { openGraph } from '@/lib/metadata';
 import { POSITION_NAMES } from '@/lib/options';
-import { googleReady } from '@/lib/auth';
 import { getSession } from '@/lib/session';
 import SignUpForm from './SignUpForm';
 
@@ -26,7 +25,6 @@ export default async function SignUpPage({ searchParams }: Props) {
     <SignUpForm
       initialRole={searchParams.role === 'coach' ? 'COACH' : 'PLAYER'}
       initialPosition={position}
-      google={googleReady}
     />
   );
 }

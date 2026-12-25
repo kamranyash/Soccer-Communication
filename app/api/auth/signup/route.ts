@@ -11,6 +11,7 @@ const signupSchema = z.object({
   role: z.enum(['PLAYER', 'COACH']),
   region: z.enum(REGION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
   position: z.enum(POSITION_NAMES as [string, ...string[]]).optional().or(z.literal('')),
+  club: z.string().trim().max(120).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    const { email, password, role, region, position } = parsed.data;
+    const { email, password, role, region, position, club } = parsed.data;
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
       });
     } else if (role === 'COACH') {
       await prisma.coachProfile.create({
-        data: { userId: user.id, region: region || null },
+        data: { userId: user.id, region: region || null, club: club || null },
       });
     }
 

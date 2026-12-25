@@ -27,7 +27,7 @@ export default function TryoutLinks({ current }: { current?: string }) {
                   key={link.href}
                   href={link.href}
                   aria-current={link.href === `/tryouts/${current}` ? 'page' : undefined}
-                  className="link inline-block py-1 aria-[current=page]:font-bold aria-[current=page]:text-socal-ink aria-[current=page]:no-underline sm:py-0"
+                  className="link inline-block min-w-6 py-1 aria-[current=page]:font-bold aria-[current=page]:text-socal-ink aria-[current=page]:no-underline"
                 >
                   {link.label}
                 </Link>

@@ -1,11 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import useMe from '@/hooks/useMe';
 import Notice from './Notice';
 
 export default function VerifyNotice({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<{ text: string; done: boolean } | null>(null);
   const [sending, setSending] = useState(false);
+  const { me } = useMe();
+  const pathname = usePathname();
 
   const resend = async () => {
     setSending(true);
@@ -19,6 +24,18 @@ export default function VerifyNotice({ children }: { children: React.ReactNode }
       setSending(false);
     }
   };
+
+  // Google has already verified this one. What's missing is player or coach.
+  if (me?.role === 'VISITOR') {
+    return (
+      <Notice>
+        <p className="font-medium">Tell us if you’re a player or a coach to see everything here.</p>
+        <Link href={`/auth/welcome?next=${encodeURIComponent(pathname)}`} className="link mt-1 inline-block">
+          Finish signing up
+        </Link>
+      </Notice>
+    );
+  }
 
   return (
     <Notice>

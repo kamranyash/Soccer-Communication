@@ -9,7 +9,7 @@ import { ContactDetails, Facts, Seasons, TeamLinks } from '@/components/ProfileP
 import { Breadcrumbs } from '@/components/list-parts';
 import { POST_LIST, PostCard } from '@/components/cards';
 import { excerpt, fullName, joinParts } from '@/lib/format';
-import { openGraph } from '@/lib/metadata';
+import { fitTitle, openGraph, pageTitle } from '@/lib/metadata';
 import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import { getCoach } from '@/lib/queries';
@@ -30,7 +30,11 @@ async function load(userId: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { coach } = await load(params.userId);
   const name = fullName(coach, 'Coach');
-  const title = joinParts(name, coach.club && `${coach.club} Soccer Coach`.replace(/soccer soccer/i, 'Soccer')).join(', ');
+  const title = fitTitle(
+    joinParts(name, coach.club && `${coach.club} Soccer Coach`.replace(/soccer soccer/i, 'Soccer')).join(', '),
+    joinParts(name, coach.club).join(', '),
+    name
+  );
   const about = `${name} coaches ${joinParts(coach.teamName, coach.level, coach.club).join(', ') || 'club soccer'} in ${
     regionByName(coach.region)?.inName ?? 'Southern California'
   }.`;
@@ -41,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : joinParts(about, coach.bio, 'See open tryouts and guest player spots and send a message.').join(' ')
   );
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: `/coaches/${coach.userId}` },
     openGraph: openGraph({ title, description, url: `/coaches/${coach.userId}` }),
@@ -74,7 +78,7 @@ export default async function CoachPage({ params }: Props) {
                 '@id': url,
                 name,
                 jobTitle: 'Soccer coach',
-                ...(coach.photoUrl && { image: coach.photoUrl }),
+                ...(coach.photoUrl && { image: new URL(coach.photoUrl, SITE_URL).href }),
                 ...(coach.bio && { description: excerpt(coach.bio, 300) }),
                 ...(coach.club && { worksFor: { '@type': 'SportsOrganization', name: coach.club, sport: 'Soccer' } }),
               },
