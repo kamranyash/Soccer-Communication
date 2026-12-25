@@ -1,6 +1,7 @@
 import { prisma } from './db';
 import crypto from 'crypto';
 import { Resend } from 'resend';
+import { resetEmail, verifyEmail } from './account-emails';
 import { appUrl } from './site';
 
 export async function generateVerificationToken(userId: string) {
@@ -41,20 +42,7 @@ export async function sendVerificationEmail(email: string, token: string) {
     const result = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
       to: email,
-      subject: 'Verify your email - SoCal Open Roster',
-      html: `
-        <div style="font-family: Arial, sans-serif; line-height: 1.5;">
-          <h2>Verify your email</h2>
-          <p>Thanks for signing up for SoCal Open Roster. Click the button below to verify your email address.</p>
-          <p>
-            <a href="${verificationUrl}" style="display:inline-block;background:#1A56DB;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;">
-              Verify Email
-            </a>
-          </p>
-          <p>Or copy and paste this link into your browser:<br>
-          <a href="${verificationUrl}">${verificationUrl}</a></p>
-        </div>
-      `,
+      ...verifyEmail(verificationUrl),
     });
 
     if (result.error) throw result.error;
@@ -118,21 +106,7 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
     const result = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
       to: email,
-      subject: 'Reset your password - SoCal Open Roster',
-      html: `
-        <div style="font-family: Arial, sans-serif; line-height: 1.5;">
-          <h2>Reset your password</h2>
-          <p>You requested to reset your password for SoCal Open Roster. Click the button below to set a new password.</p>
-          <p>
-            <a href="${resetUrl}" style="display:inline-block;background:#1A56DB;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;">
-              Reset Password
-            </a>
-          </p>
-          <p>Or copy and paste this link into your browser:<br>
-          <a href="${resetUrl}">${resetUrl}</a></p>
-          <p style="color:#666;font-size:12px;margin-top:20px;">This link will expire in 1 hour. If you didn't request this, you can safely ignore this email.</p>
-        </div>
-      `,
+      ...resetEmail(resetUrl),
     });
 
     if (result.error) throw result.error;
