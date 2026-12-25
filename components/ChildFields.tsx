@@ -1,9 +1,9 @@
 'use client';
 
 import { SelectField, TextField } from './Field';
-import { AGE_GROUPS, POSITION_NAMES, REGION_NAMES, regionByName } from '@/lib/options';
+import { AGE_GROUPS, POSITION_NAMES, REGION_NAMES, SIDE_CHOICES, regionByName } from '@/lib/options';
 
-export type ChildAnswers = { child: string; ageGroup: string; position: string; region: string };
+export type ChildAnswers = { child: string; ageGroup: string; gender: string; position: string; region: string };
 
 /** What a parent says about a child to sign them up. */
 export default function ChildFields({ value, onChange }: { value: ChildAnswers; onChange: (changes: Partial<ChildAnswers>) => void }) {
@@ -29,14 +29,24 @@ export default function ChildFields({ value, onChange }: { value: ChildAnswers; 
           onChange={(e) => onChange({ ageGroup: e.target.value })}
         />
       </div>
-      <SelectField
-        label="Position"
-        name="position"
-        options={POSITION_NAMES}
-        placeholder="Choose later"
-        value={value.position}
-        onChange={(e) => onChange({ position: e.target.value })}
-      />
+      <div className="grid grid-cols-2 gap-3">
+        <SelectField
+          label="Looking for"
+          name="gender"
+          options={SIDE_CHOICES}
+          placeholder="Later"
+          value={value.gender}
+          onChange={(e) => onChange({ gender: e.target.value })}
+        />
+        <SelectField
+          label="Position"
+          name="position"
+          options={POSITION_NAMES}
+          placeholder="Later"
+          value={value.position}
+          onChange={(e) => onChange({ position: e.target.value })}
+        />
+      </div>
       <SelectField
         label="Region"
         name="region"

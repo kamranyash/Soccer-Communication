@@ -10,7 +10,7 @@ import VerifyNotice from '@/components/VerifyNotice';
 import { formValues, sendJson } from '@/lib/submit';
 
 export default function AddChildForm({ next, verified, region, first }: { next: string; verified: boolean; region: string; first: boolean }) {
-  const [answers, setAnswers] = useState<ChildAnswers>({ child: '', ageGroup: '', position: '', region });
+  const [answers, setAnswers] = useState<ChildAnswers>({ child: '', ageGroup: '', gender: '', position: '', region });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -36,7 +36,7 @@ export default function AddChildForm({ next, verified, region, first }: { next: 
       face={<Face isCoach={false} region={answers.region} position={answers.position} className="h-full w-full" />}
     >
       {verified ? (
-        <form onSubmit={submit} className="space-y-5">
+        <form method="post" onSubmit={submit} className="space-y-5">
           {error && <Notice tone="error">{error}</Notice>}
           <ChildFields value={answers} onChange={(changes) => setAnswers({ ...answers, ...changes })} />
           <button type="submit" disabled={busy} className="btn-primary w-full">

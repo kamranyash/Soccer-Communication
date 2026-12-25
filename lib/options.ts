@@ -186,6 +186,10 @@ export const PICKUP_LENGTHS = [
 ];
 
 export const TEAM_GENDERS = ['Boys', 'Girls', 'Coed'];
+/** The teams a player looks for. */
+export const SIDES = ['Boys', 'Girls'] as const;
+export type Side = (typeof SIDES)[number];
+export const SIDE_CHOICES = SIDES.map((side) => ({ value: side, label: `${side} teams` }));
 export const TOURNAMENT_GENDERS = ['Boys and girls', 'Boys', 'Girls'];
 export const FIELD_CHOICES = [
   { value: 'yes', label: 'We have a field' },

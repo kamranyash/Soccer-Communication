@@ -67,19 +67,23 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Your profile.</strong> Only what you fill in, such as your name, photo, team, age group, position,
-              contact details and game footage.
+              whether you look for boys or girls teams, contact details and game footage.
             </li>
             <li>
               <strong>What you do here.</strong> Tryouts, guest spots, tournaments, pickup games and scrimmages you post or join, and
               messages you send to other members. If you’re signed in, we also save when you were last here.
             </li>
             <li>
+              <strong>Tryout emails, if you turn them on.</strong> The age group, region and boys or girls teams you ask about.
+              They go to the address you sign in with, so a child’s go to their parent. Every one has a link that stops them.
+            </li>
+            <li>
               <strong>What you send us.</strong> Your name, email address and message when you use the contact form.
             </li>
           </ul>
           <p>
-            We use it to run your account, show your profile and posts, pass on messages and answer you. We don’t sell it, and
-            we don’t show ads.
+            We use it to run your account, show your profile and posts, pass on messages, send the tryout emails you ask
+            for and answer you. We don’t sell it, and we don’t show ads.
           </p>
           <p>
             We also count how many times each page is opened, which site or app visitors came from, and how many were on a
@@ -120,12 +124,12 @@ export default function PrivacyPage() {
             </tbody>
           </table>
           <p>
-            The email address you sign in with isn’t shown to other members. Only the two people in a conversation can open its
-            messages on the site. Search engines can show anything in the first column.
+            The email address you sign in with isn’t shown to other members, and neither is whether you look for boys or girls teams
+            or what your tryout emails are about. Only the two people in a conversation can open its messages on the site. Search engines can show anything in the first column.
           </p>
           <p>
             The person who runs the site can see every account: its email address, the children on it, when and how it was made, when it was last
-            used, what’s on the profile, what it posted and joined, and how many messages it sent. They use it to help members
+            used, what’s on the profile, what its tryout emails are about, what it posted and joined, and how many messages it sent. They use it to help members
             and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to.
           </p>
           <p>
@@ -154,7 +158,7 @@ export default function PrivacyPage() {
             <li>Vercel runs the website. Its records can include your IP address and browser.</li>
             <li>Our database provider stores accounts, profiles, posts and messages.</li>
             <li>Cloudinary stores the clips you upload.</li>
-            <li>Resend delivers our emails and what you write in the contact form.</li>
+            <li>Resend delivers our emails, including what a tryout email is about, and what you write in the contact form.</li>
           </ul>
           <p>
             Videos from sites like YouTube load only after you press play. That site’s own privacy policy covers what happens

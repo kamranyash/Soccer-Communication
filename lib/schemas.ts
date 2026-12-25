@@ -7,6 +7,7 @@ import {
   PICKUP_LEVELS,
   POSITION_NAMES,
   REGION_NAMES,
+  SIDES,
   TEAM_GENDERS,
   TOURNAMENT_GENDERS,
   TRYOUT_AGES,
@@ -21,6 +22,10 @@ const optionalText = (max: number) =>
     .max(max)
     .nullish()
     .transform((v) => v || null);
+
+const oneOf = (values: readonly string[], message: string) => z.enum(values as [string, ...string[]], { message });
+const chosenLater = (values: readonly string[]) =>
+  z.enum(['', ...values] as [string, ...string[]]).nullish().transform((v) => v || null);
 
 export const postSchema = z.object({
   type: z.enum(['TRYOUT', 'GUEST_PLAYER']),
@@ -49,6 +54,7 @@ export const playerSchema = z.object({
   team: optionalText(120),
   position: optionalText(60),
   ageGroup: optionalText(20),
+  gender: chosenLater(SIDES),
 });
 
 export const coachSchema = z.object({
@@ -58,16 +64,19 @@ export const coachSchema = z.object({
   record: optionalText(1500).transform((v) => formatRecord(parseRecord(v)) || null),
 });
 
-const oneOf = (values: readonly string[], message: string) => z.enum(values as [string, ...string[]], { message });
-const chosenLater = (values: readonly string[]) =>
-  z.enum(['', ...values] as [string, ...string[]]).nullish().transform((v) => v || null);
-
 /** What a parent says about a child to sign them up. The rest goes on the profile. */
 export const childSchema = z.object({
   firstName: z.string({ message: 'Add your child’s first name.' }).trim().min(1, 'Add your child’s first name.').max(60, 'That name is too long.'),
   ageGroup: chosenLater(AGE_GROUPS),
+  gender: chosenLater(SIDES),
   position: chosenLater(POSITION_NAMES),
   region: chosenLater(REGION_NAMES),
+});
+
+export const alertSchema = z.object({
+  ageGroup: oneOf(TRYOUT_AGES, 'Choose an age group.'),
+  gender: oneOf(SIDES, 'Choose boys or girls teams.'),
+  region: oneOf(REGION_NAMES, 'Choose a region.'),
 });
 
 /** A parent's answers are about their child, so childSchema reads those. */

@@ -1,5 +1,5 @@
 import data from '@/data/tryouts.json';
-import { PAST_AFTER_MS, parsePacific } from './format';
+import { formatTime, joinParts, PAST_AFTER_MS, parsePacific } from './format';
 import { regionByName } from './options';
 import type { Filters } from './queries';
 
@@ -59,6 +59,11 @@ export function agesLabel(ages: string[]) {
 export const listingTitle = (l: Listing) =>
   [agesLabel(l.ages), l.gender?.toLowerCase(), 'tryouts'].filter(Boolean).join(' ');
 
+/** Goes before the date. */
+export const WHEN = { on: '', from: 'Starting ', week: 'Week of ' };
+export const timeOf = (s: Session) =>
+  s.start && joinParts(formatTime(sessionDate(s)), s.end && formatTime(sessionDate({ ...s, start: s.end }))).join(' to ');
+
 export const sourceName = (l: Listing) => new URL(l.url).hostname.replace(/^www\./, '');
 
 export const listingPath = (l: Listing) => `/tryouts/${regionByName(l.region)!.slug}/${l.id}`;
@@ -84,6 +89,7 @@ export function findListings(f: Filters): Listing[] {
     if (f.region && l.region !== f.region) return false;
     if (f.level && !l.levels.includes(f.level)) return false;
     if (f.gender && !l.gender?.toLowerCase().includes(f.gender.toLowerCase())) return false;
+    if (f.suits && l.gender && l.gender !== 'Boys and girls' && l.gender !== f.suits) return false;
     if (f.ageGroup && !l.ages.includes(f.ageGroup)) return false;
     const text = [l.club, listingTitle(l), ...l.ages, ...l.levels, l.region, ...l.sessions.map((s) => s.place), l.note]
       .join(' ')

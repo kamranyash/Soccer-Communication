@@ -4,7 +4,7 @@ import type { Prisma } from '@prisma/client';
 import { prisma } from './db';
 import { PAST_AFTER_MS } from './format';
 import { findListings, nextSession, sessionDate, type Listing } from './listings';
-import { POSITION_ALIASES } from './options';
+import { POSITION_ALIASES, type Side } from './options';
 
 export const PAGE_SIZE = 24;
 
@@ -80,7 +80,9 @@ export type Filters = {
   level?: string;
   region?: string;
   ageGroup?: string;
-  gender?: 'Boys' | 'Girls';
+  gender?: Side;
+  /** Leaves out only what's clearly for the other side, so a tryout that doesn't say stays in. */
+  suits?: Side;
   position?: string;
   type?: string;
   /** Scrimmages: the posting team has one, or needs one. */
@@ -183,6 +185,16 @@ export async function listSpots(f: Filters, pageSize = PAGE_SIZE): Promise<{ ite
   }
   // Nor one for boys or girls.
   if (f.gender) and.push({ OR: mentions(f.gender) });
+  if (f.suits) {
+    const other = like(f.suits === 'Boys' ? 'Girls' : 'Boys');
+    and.push({
+      OR: [
+        ...mentions(f.suits),
+        // Needs can be empty, and nothing is ever "not like" an empty field.
+        { NOT: [{ title: other }, { description: other }], OR: [{ needs: null }, { NOT: { needs: other } }] },
+      ],
+    });
+  }
   const where: Prisma.PostWhereInput = {
     status: 'active',
     ...((f.type === 'TRYOUT' || f.type === 'GUEST_PLAYER') && { type: f.type }),
@@ -291,6 +303,7 @@ export const getOwnPlayer = cache((userId: string) =>
       team: true,
       position: true,
       ageGroup: true,
+      gender: true,
       media,
     },
   })

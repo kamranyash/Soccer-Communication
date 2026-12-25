@@ -6,7 +6,7 @@ import { mutate } from 'swr';
 import { SelectField, TextArea, TextField } from '@/components/Field';
 import Notice from '@/components/Notice';
 import { ME_URL } from '@/hooks/useMe';
-import { AGE_GROUPS, LEVELS, REGION_NAMES } from '@/lib/options';
+import { AGE_GROUPS, LEVELS, REGION_NAMES, SIDE_CHOICES } from '@/lib/options';
 import type { OwnCoach, OwnPlayer } from '@/lib/queries';
 import { formValues, sendJson } from '@/lib/submit';
 import PositionPicker from './PositionPicker';
@@ -114,6 +114,14 @@ export default function ProfileForm({
           {player && (
             <>
               <SelectField label="Age group" name="ageGroup" options={AGE_GROUPS} placeholder="Choose one" defaultValue={player.ageGroup ?? ''} />
+              <SelectField
+                label="Looking for"
+                name="gender"
+                options={SIDE_CHOICES}
+                placeholder="Choose one"
+                defaultValue={player.gender ?? ''}
+                hint="Picks the tryouts on the home page. Other members don’t see it."
+              />
               <TextField label="Team" name="team" maxLength={120} defaultValue={player.team ?? ''} />
             </>
           )}

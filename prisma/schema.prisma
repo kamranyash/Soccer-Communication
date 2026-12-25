@@ -62,6 +62,7 @@ model User {
   photo              ProfilePhoto?
   tournaments        Tournament[]
   tournamentEntries  TournamentEntry[]
+  tryoutAlert        TryoutAlert?
   admin              Admin?
 
   @@index([parentId])
@@ -123,6 +124,7 @@ model PlayerProfile {
   level        String? // ECNL, MLS Next, E64, NPL, AYSO, etc.
   ageGroup     String? // U12, U14, U16, U18, etc.
   region       String? // Los Angeles Area, Orange County, Inland Empire, San Diego County, Central Coast / Ventura
+  gender       String? // Boys or Girls: the teams they look for. Not shown to other members.
   contactEmail String?
   contactPhone String?
   bio          String?  @db.Text
@@ -314,6 +316,25 @@ model ScrimmageAsk {
   coach     CoachProfile @relation(fields: [coachId], references: [userId], onDelete: Cascade)
 
   @@id([scrimmageId, coachId])
+}
+
+/// Emails about new tryouts, for one player. Having a row means they're on. For a child, they go to the parent.
+model TryoutAlert {
+  userId   String   @id
+  /// What to look for. Clubs go by next season's age group, so this can differ from the profile.
+  ageGroup String
+  gender   String // Boys or Girls
+  region   String
+  /// Only tryouts that came after this are new to them.
+  since    DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// When each tryout in data/tryouts.json was first seen on the live site, so alerts know what's new.
+model FoundListing {
+  id      String   @id
+  foundAt DateTime
 }
 
 model Conversation {

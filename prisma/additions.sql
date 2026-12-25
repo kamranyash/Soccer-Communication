@@ -1,4 +1,4 @@
--- Tables for pickup games, scrimmages, tournaments, profile photos and the visitor counter, and what parents' accounts need.
+-- Tables for pickup games, scrimmages, tournaments, profile photos, the visitor counter and tryout alerts, and what parents' accounts need.
 -- Runs before every build (see package.json), so every statement only adds or allows what is missing and never touches what is saved.
 -- Keep it matched to schema.prisma.
 
@@ -124,3 +124,20 @@ ALTER TABLE "User" ALTER COLUMN "email" DROP NOT NULL;
 ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "parentId" TEXT
     CONSTRAINT "User_parentId_fkey" REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 CREATE INDEX IF NOT EXISTS "User_parentId_idx" ON "User"("parentId");
+
+-- Emails about new tryouts.
+ALTER TABLE "PlayerProfile" ADD COLUMN IF NOT EXISTS "gender" TEXT;
+CREATE TABLE IF NOT EXISTS "TryoutAlert" (
+    "userId" TEXT NOT NULL,
+    "ageGroup" TEXT NOT NULL,
+    "gender" TEXT NOT NULL,
+    "region" TEXT NOT NULL,
+    "since" TIMESTAMP(3) NOT NULL,
+    CONSTRAINT "TryoutAlert_pkey" PRIMARY KEY ("userId"),
+    CONSTRAINT "TryoutAlert_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE IF NOT EXISTS "FoundListing" (
+    "id" TEXT NOT NULL,
+    "foundAt" TIMESTAMP(3) NOT NULL,
+    CONSTRAINT "FoundListing_pkey" PRIMARY KEY ("id")
+);

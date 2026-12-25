@@ -3,13 +3,15 @@ import Link from 'next/link';
 import ChildSwitch from '@/components/ChildSwitch';
 import ConversationList, { isUnread } from '@/components/ConversationList';
 import PageHeader from '@/components/PageHeader';
+import TryoutAlerts from '@/components/TryoutAlerts';
 import VerifyNotice from '@/components/VerifyNotice';
 import { DateTile, PlayerCard, POST_LIST, Row, SpotCard } from '@/components/cards';
 import { TournamentRow } from '@/components/lists/TournamentsList';
+import { getAlert } from '@/lib/alerts';
 import { listFixtures, type Fixture } from '@/lib/fixtures';
 import { daysAway, formatDate, formatMonth, formatWeekday } from '@/lib/format';
 import { missingFrom } from '@/lib/missing';
-import { regionByName } from '@/lib/options';
+import { regionByName, SIDES } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import {
   getOwnCoach,
@@ -20,6 +22,7 @@ import {
   type Filters,
   type OwnPlayer,
 } from '@/lib/queries';
+import { currentSeason } from '@/lib/seasons';
 import { requireUser } from '@/lib/session';
 import { listTournaments } from '@/lib/tournaments';
 
@@ -116,22 +119,27 @@ async function firstFound<T>(searches: Filters[], find: (f: Filters) => Promise<
 }
 
 /** Tryouts for a player's age where they live, or as close to that as there is. */
-async function Tryouts({ player }: { player: OwnPlayer | null }) {
+async function Tryouts({ player, alerts }: { player: OwnPlayer | null; alerts: React.ReactNode }) {
   const region = regionByName(player?.region)?.name;
   const ageGroup = player?.ageGroup || undefined;
+  const suits = SIDES.find((side) => side === player?.gender);
   const found = await firstFound(
     [...(region && ageGroup ? [{ ageGroup, region }] : []), ...(ageGroup ? [{ ageGroup }] : []), ...(region ? [{ region }] : []), {}],
-    (f) => listSpots(f, 4)
+    (f) => listSpots({ ...f, suits }, 4)
   );
-  if (!found) return null;
+  if (!found) return <>{alerts}</>;
   const { ageGroup: age, region: area } = found.filters;
-  const wanted = [ageGroup, region].filter(Boolean).join(' in ');
+  const wanted = [ageGroup && [ageGroup, suits?.toLowerCase()].filter(Boolean).join(' '), region].filter(Boolean).join(' in ');
   const others = [ageGroup && !age && 'for other ages', region && !area && 'in other areas'].filter(Boolean).join(' and ');
   return (
     <Section
-      title={`${age ? `${age} tryouts` : 'Tryouts'} in ${area ?? 'Southern California'}`}
+      title={`${[age, suits?.toLowerCase(), 'tryouts'].filter(Boolean).join(' ').replace(/^./, (c) => c.toUpperCase())} in ${area ?? 'Southern California'}`}
       note={others ? `Nothing listed for ${wanted} yet. These are ${others}.` : undefined}
-      more={{ href: listUrl('/posts', found.filters), label: found.total > found.items.length ? `See all ${found.total}` : 'Search tryouts' }}
+      more={{
+        href: listUrl('/posts', found.filters),
+        // The list it opens has boys and girls together, so the number would be off.
+        label: found.total <= found.items.length ? 'Search tryouts' : suits ? `See all${age ? ` ${age}` : ''} tryouts` : `See all ${found.total}`,
+      }}
     >
       <ul className={POST_LIST}>
         {found.items.map((spot) => (
@@ -140,6 +148,7 @@ async function Tryouts({ player }: { player: OwnPlayer | null }) {
           </li>
         ))}
       </ul>
+      {alerts && <div className="mt-6">{alerts}</div>}
     </Section>
   );
 }
@@ -217,9 +226,10 @@ export default async function MemberHome() {
   const verified = !!user.emailVerified;
   // For a parent, everything here is about the child they have open.
   const child = user.children?.find((c) => c.id === user.id)?.name;
-  const [coach, player, fixtures, conversations] = await Promise.all([
+  const [coach, player, alert, fixtures, conversations] = await Promise.all([
     isCoach ? getOwnCoach(user.id) : null,
     isCoach ? null : getOwnPlayer(user.id),
+    isCoach ? null : getAlert(user.id),
     listFixtures(user, child),
     listConversations(user.id),
   ]);
@@ -298,7 +308,21 @@ export default async function MemberHome() {
                 <Tournaments region={region?.name} going={new Set(fixtures.map((f) => f.id))} />
               </>
             ) : (
-              <Tryouts player={player} />
+              <Tryouts
+                player={player}
+                alerts={
+                  verified && (
+                    <TryoutAlerts
+                      // Starts over when a parent opens another child, or once it's saved.
+                      key={[user.id, alert?.ageGroup, alert?.gender, alert?.region].join()}
+                      saved={alert}
+                      start={{ ageGroup: player?.ageGroup ?? '', gender: player?.gender ?? '', region: region?.name ?? '' }}
+                      email={user.email}
+                      season={currentSeason() + 1}
+                    />
+                  )
+                }
+              />
             )}
           </div>
 

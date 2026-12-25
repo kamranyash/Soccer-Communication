@@ -11,12 +11,14 @@ import { Breadcrumbs } from '@/components/list-parts';
 import { excerpt, formatDay, formatFullDay, formatTime, joinParts } from '@/lib/format';
 import {
   LISTINGS,
+  WHEN,
   getListing,
   listingPath,
   listingTitle,
   nextSession,
   sessionDate,
   sourceName,
+  timeOf,
   upcomingSessions,
   type Listing,
   type Session,
@@ -40,10 +42,6 @@ function load(params: Props['params']) {
   if (!listing || region?.slug !== params.region) notFound();
   return { listing, region };
 }
-
-const WHEN = { on: '', from: 'Starting ', week: 'Week of ' };
-const timeOf = (s: Session) =>
-  s.start && joinParts(formatTime(sessionDate(s)), s.end && formatTime(sessionDate({ ...s, start: s.end }))).join(' to ');
 
 const summary = (l: Listing) => {
   const next = nextSession(l);

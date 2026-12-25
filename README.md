@@ -96,7 +96,7 @@ A web platform that connects Southern California club players and coaches. Playe
    ```
 
    `npm run build` also runs `prisma/additions.sql`, which adds the pickup, scrimmage, tournament,
-   profile photo, visitor counter and admin tables to a live database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
+   profile photo, visitor counter, tryout alert and admin tables to a live database that doesn’t have them yet. It only ever adds, so it’s safe to repeat.
 
 5. **Run the development server**
    ```bash
@@ -178,6 +178,17 @@ automated browsers aren't counted.
 
 The totals are on a private page at `/numbers/<key>`. Only the key's SHA-256 is in the code. If the link is lost, make a
 new random key and replace `KEY_SHA256` in `lib/tally.ts`. Opening the page also stops that device from being counted.
+
+## Tryout Emails
+
+Players and parents can ask for an email when a new tryout fits an age group, region and boys or girls teams.
+
+- `vercel.json` runs `app/api/alerts/run` every day at 4 PM Pacific, after the morning's tryout search. It has no public address.
+  To send right away, open the project on Vercel, then Schedules, then `tryout-alerts`, then Run.
+- `lib/alerts.ts` decides what's new for each person. A tryout from `data/tryouts.json` is new from the first time the live
+  site has it, and a coach's post from when it was posted.
+- At most 60 emails go out a day, because Resend's free plan stops at 100 and sign-ups need some. The rest go the next day.
+  Raise `EMAILS_A_DAY` in `lib/alerts.ts` on a bigger plan.
 
 ## Search
 

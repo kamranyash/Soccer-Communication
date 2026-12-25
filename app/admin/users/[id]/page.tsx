@@ -5,6 +5,7 @@ import DeleteUser from '@/components/admin/DeleteUser';
 import { daysAgo, lastHere, Panel, PostedRows, reach, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { getMember, KINDS, postCount } from '@/lib/admin-data';
+import { wantedText } from '@/lib/alert-email';
 import { formatStamp, fullName } from '@/lib/format';
 import { siteName } from '@/lib/links';
 import { positionText } from '@/lib/options';
@@ -48,8 +49,10 @@ export default async function UserPage({ params }: { params: { id: string } }) {
     ...(player
       ? ([
           ['Age group', player.ageGroup],
+          ['Looking for', player.gender && `${player.gender} teams`],
           ['Position', positionText(player.position)],
           ['Team', player.team],
+          ['Tryout emails', user.tryoutAlert ? wantedText(user.tryoutAlert) : 'Off'],
         ] as [string, React.ReactNode][])
       : []),
     ...(coach

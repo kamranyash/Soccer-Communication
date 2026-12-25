@@ -86,7 +86,7 @@ const CARDS = {
 
 /** The circle and photo change with the answers. */
 export function useAnswers(role: Role, position: string) {
-  const [answers, setAnswers] = useState<Answers>({ role, position, region: '', club: '', child: '', ageGroup: '' });
+  const [answers, setAnswers] = useState<Answers>({ role, position, region: '', club: '', child: '', ageGroup: '', gender: '' });
   return {
     answers,
     setAnswers,

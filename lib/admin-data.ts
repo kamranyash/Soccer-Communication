@@ -324,8 +324,9 @@ export const getMember = cache(async (id: string) => {
       ...row,
       parent: { select: { id: true, email: true, lastSeenAt: true, createdAt: true, accounts: { where: { provider: 'google' }, select: { id: true } } } },
       admin: { select: { userId: true } },
+      tryoutAlert: { select: { ageGroup: true, gender: true, region: true } },
       accounts: { where: { provider: 'google' }, select: { id: true } },
-      playerProfile: { select: { ...profile, team: true, position: true, ageGroup: true, media } },
+      playerProfile: { select: { ...profile, team: true, position: true, ageGroup: true, gender: true, media } },
       coachProfile: { select: { ...profile, club: true, teamName: true, record: true, media, _count: { select: { posts: true, scrimmages: true } } } },
       joinedGames: {
         orderBy: { createdAt: 'desc' },
