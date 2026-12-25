@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Metadata } from 'next';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
+import { Refusal } from './api';
 import { prisma } from './db';
 import { getSession } from './session';
 
@@ -32,6 +33,24 @@ export const isAdmin = cache(async () => {
   if (!id) return false;
   return !!(await prisma.admin.findFirst({ where: { userId: id, user: { emailVerified: { not: null } } }, select: { userId: true } }));
 });
+
+/**
+ * An admin adding or removing another one. Nobody can remove themselves, so a slip can't lock everyone out.
+ * Asks for a verified email because until then anyone could have signed up with that address.
+ */
+export async function setAdmin(id: string, admin: boolean) {
+  if (!(await isAdmin())) throw new Refusal(404, 'Not found.');
+  if (id === (await getSession())?.user?.accountId) throw new Refusal(403, 'You can’t change this for your own account.');
+  if (!admin) {
+    await prisma.admin.deleteMany({ where: { userId: id } });
+    return;
+  }
+  const user = await prisma.user.findUnique({ where: { id }, select: { email: true, emailVerified: true } });
+  if (!user) throw new Refusal(404, 'That account is gone.');
+  if (!user.email) throw new Refusal(400, 'A child’s profile can’t be an admin.');
+  if (!user.emailVerified) throw new Refusal(400, 'They have to verify their email first.');
+  await prisma.admin.upsert({ where: { userId: id }, create: { userId: id }, update: {} });
+}
 
 /** Every admin page starts with this. Everyone else gets "page not found", signed in or not. */
 export async function requireAdmin() {

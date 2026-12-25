@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdminPage from '@/components/admin/AdminPage';
+import AdminSwitch from '@/components/admin/AdminSwitch';
 import DeleteUser from '@/components/admin/DeleteUser';
 import { daysAgo, lastHere, Panel, PostedRows, reach, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
@@ -10,6 +11,7 @@ import { formatStamp, fullName } from '@/lib/format';
 import { siteName } from '@/lib/links';
 import { positionText } from '@/lib/options';
 import { parseRecord, score } from '@/lib/record';
+import { getSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +23,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
   const member = await getMember(params.id);
   if (!member) notFound();
   const { user, posted, joined } = member;
+  const isMe = user.id === (await getSession())?.user?.accountId;
   const { coachProfile: coach, playerProfile: player } = user;
   const profile = coach ?? player;
   const seasons = parseRecord(coach?.record);
@@ -95,6 +98,7 @@ export default async function UserPage({ params }: { params: { id: string } }) {
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
             <RoleChip role={user.role} />
+            {user.admin && <span className="chip bg-socal-night text-white">Admin</span>}
             {user.emailVerified ? (
               <span className="chip bg-[#E0F2E8] text-socal-turfdeep">Email verified</span>
             ) : (
@@ -207,6 +211,14 @@ export default async function UserPage({ params }: { params: { id: string } }) {
             ))}
           </ul>
         </Panel>
+
+        {!parent && !isMe && (
+          <Panel title="Admin access">
+            <div className="mt-2">
+              <AdminSwitch id={user.id} email={email} isAdmin={!!user.admin} isVerified={!!user.emailVerified} />
+            </div>
+          </Panel>
+        )}
 
         {!user.admin && (
           <Panel title={parent ? 'Delete this child’s profile' : 'Delete this account'}>

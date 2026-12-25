@@ -68,7 +68,7 @@ model User {
   @@index([parentId])
 }
 
-/// Whoever may open /admin. Only lib/admin.ts adds anyone.
+/// Whoever may open /admin. Only lib/admin.ts adds or removes anyone.
 model Admin {
   userId    String   @id
   createdAt DateTime @default(now())

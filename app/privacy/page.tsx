@@ -128,7 +128,7 @@ export default function PrivacyPage() {
             or what your tryout emails are about. Only the two people in a conversation can open its messages on the site. Search engines can show anything in the first column.
           </p>
           <p>
-            The person who runs the site can see every account: its email address, the children on it, when and how it was made, when it was last
+            The people who run the site can see every account: its email address, the children on it, when and how it was made, when it was last
             used, what’s on the profile, what its tryout emails are about, what it posted and joined, and how many messages it sent. They use it to help members
             and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to.
           </p>
