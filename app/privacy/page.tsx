@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>What you do here.</strong> Tryouts, guest spots, tournaments, pickup games and scrimmages you post or join, and
-              messages you send to other members.
+              messages you send to other members. If you’re signed in, we also save when you were last here.
             </li>
             <li>
               <strong>What you send us.</strong> Your name, email address and message when you use the contact form.
@@ -120,9 +120,9 @@ export default function PrivacyPage() {
             messages on the site. Search engines can show anything in the first column.
           </p>
           <p>
-            The person who runs the site can see every account: its email address, when and how it was made, what’s on the
-            profile, and how many posts, games and messages it has. They use it to help members and keep the site safe. That page
-            doesn’t show what messages say.
+            The person who runs the site can see every account: its email address, when and how it was made, when it was last
+            used, what’s on the profile, what it posted and joined, and how many messages it sent. They use it to help members
+            and keep the site safe. Those pages don’t show what messages say or who they went to.
           </p>
           <p>
             To hide your profile, edit it and turn off “Show my profile in the directory”.

@@ -150,8 +150,16 @@ Tournaments found on hosts' own websites live in `data/tournaments.json`. After 
 
 ## Admin
 
-`/admin` shows how many people signed up and what each of them gave us, with visitor numbers on a second tab. Signed-out
-people are sent to sign in, and anyone else gets "page not found". Every admin page has to start with `requireAdmin`.
+- `/admin`: totals, who came back, what's on the site, charts for the last 30 days, newest sign-ups and posts
+- `/admin/users`: everyone with an account, with search, filters and sorting. Each opens a page with all they gave us,
+  posted and joined.
+- `/admin/posts`: everything members posted
+- `/admin/visitors`: visitor numbers
+
+Signed-out people are sent to sign in, and anyone else gets "page not found". Every admin page has to start with
+`requireAdmin`. The queries are in `lib/admin-data.ts`, which must never return what a message says or who it went to.
+
+`User.lastSeenAt` is when a member last opened a page while signed in. `/api/me` saves it, at most every ten minutes.
 
 Only the owner's account can unlock it, by opening the private `/numbers/<key>` link while signed in with the owner's
 verified email address. `OWNER` in `lib/admin.ts` is the HMAC-SHA256 of that address in lower case, made with the link's

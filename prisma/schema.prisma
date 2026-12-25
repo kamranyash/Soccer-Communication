@@ -35,6 +35,8 @@ model User {
   emailVerified DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+  /// The last time they opened a page while signed in, to within ten minutes. /privacy says so.
+  lastSeenAt    DateTime?
 
   // Relations
   playerProfile      PlayerProfile?

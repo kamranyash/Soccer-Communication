@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from './db';
+import { parsePacific } from './format';
 import { GUIDES } from './guides';
 import { getListing, listingPath } from './listings';
 import { REGIONS } from './options';
@@ -110,12 +111,10 @@ export function lastDays(length: number) {
 export async function readNumbers(length: number) {
   const days = lastDays(length);
   const since = new Date(Date.now() - length * DAY_MS);
-  const [rows, first, joined, players, coaches] = await Promise.all([
+  const [rows, first, joined] = await Promise.all([
     prisma.tally.findMany({ where: { day: { gte: days[0] } } }),
     prisma.tally.findFirst({ orderBy: { day: 'asc' }, select: { day: true } }),
-    prisma.user.count({ where: { createdAt: { gte: since } } }),
-    prisma.user.count({ where: { role: 'PLAYER' } }),
-    prisma.user.count({ where: { role: 'COACH' } }),
+    prisma.user.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true } }),
   ]);
   const sum = (kind: string, day?: string) =>
     rows.filter((r) => r.kind === kind && (!day || r.day === day)).reduce((total, r) => total + r.count, 0);
@@ -131,9 +130,9 @@ export async function readNumbers(length: number) {
     sources: top('from'),
     devices: top('device'),
     pages: top('page').slice(0, 15).map((p) => ({ ...p, url: p.name.includes('*') ? null : `${SITE_URL}${p.name}` })),
-    joined,
-    players,
-    coaches,
+    joined: joined.length,
+    /** Sign-ups for every 100 visits, leaving out any from before visits were counted. */
+    joinedPer100: first && sum('from') ? (joined.filter((u) => u.createdAt >= parsePacific(`${first.day}T00:00`)!).length / sum('from')) * 100 : null,
     /** Null until the first visit is counted. */
     since: first?.day ?? null,
   };

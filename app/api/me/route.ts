@@ -5,6 +5,11 @@ import { getSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
+/** Menus ask for this every half minute, so it only writes down a visit every ten. */
+const saveVisit = (id: string) => prisma.$executeRaw`
+  UPDATE "User" SET "lastSeenAt" = (now() AT TIME ZONE 'UTC')
+  WHERE "id" = ${id} AND ("lastSeenAt" IS NULL OR "lastSeenAt" < (now() AT TIME ZONE 'UTC') - interval '10 minutes')`;
+
 const face = { select: { photoUrl: true, firstName: true, lastName: true } };
 
 /** What the menu shows about the signed-in person: their picture and how many conversations are unread. */
@@ -25,6 +30,7 @@ export const GET = () =>
           },
         },
       }),
+      saveVisit(id),
     ]);
     const profile = user?.coachProfile ?? user?.playerProfile;
     // Unread when the newest message is someone else's and came after the last look.

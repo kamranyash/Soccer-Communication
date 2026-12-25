@@ -12,11 +12,19 @@ function roundUp(n: number) {
 }
 
 /** One bar a day, oldest first. Point at a bar or tab to it for its number. */
-export default function DayChart({ days, unit }: { days: { day: string; value: number; note?: string }[]; unit: string }) {
+export default function DayChart({
+  days,
+  unit,
+  className = 'mt-5 h-60',
+}: {
+  days: { day: string; value: number; note?: string }[];
+  unit: string;
+  className?: string;
+}) {
   const top = roundUp(Math.max(...days.map((d) => d.value)));
   const every = Math.ceil(days.length / 4);
   return (
-    <div className="relative mt-5 h-60 pb-7 pl-9">
+    <div className={`relative pb-7 pl-9 ${className}`}>
       {[top, top / 2, 0].map((value) => (
         <div key={value} className="absolute left-0 right-0" style={{ bottom: `calc(1.75rem + (100% - 1.75rem) * ${value / top})` }}>
           <span className="absolute bottom-0 left-0 w-7 translate-y-1/2 text-right text-sm leading-none text-socal-slate">{value}</span>
@@ -31,7 +39,9 @@ export default function DayChart({ days, unit }: { days: { day: string; value: n
               style={{ height: d.value ? `max(${(d.value / top) * 100}%, 3px)` : 0 }}
             />
             {(days.length - 1 - i) % every === 0 && (
-              <span className={`absolute top-full mt-2 whitespace-nowrap text-sm leading-none text-socal-slate ${i === days.length - 1 ? 'right-0' : ''}`}>
+              <span className={`absolute top-full mt-2 whitespace-nowrap text-sm leading-none text-socal-slate ${
+                  i === days.length - 1 ? 'right-0' : i === days.length - 1 - every ? 'max-sm:hidden' : ''
+                }`}>
                 {shortDay(d.day)}
               </span>
             )}
