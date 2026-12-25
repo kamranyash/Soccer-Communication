@@ -152,7 +152,7 @@ Tournaments found on hosts' own websites live in `data/tournaments.json`. After 
 
 - `/admin`: totals, who came back, what's on the site, charts for the last 30 days, newest sign-ups and posts
 - `/admin/users`: everyone with an account, with search, filters and sorting. Each opens a page with all they gave us,
-  posted and joined.
+  posted and joined, where the owner can also delete the account.
 - `/admin/posts`: everything members posted
 - `/admin/visitors`: visitor numbers
 

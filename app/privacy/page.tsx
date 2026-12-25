@@ -122,7 +122,7 @@ export default function PrivacyPage() {
           <p>
             The person who runs the site can see every account: its email address, when and how it was made, when it was last
             used, what’s on the profile, what it posted and joined, and how many messages it sent. They use it to help members
-            and keep the site safe. Those pages don’t show what messages say or who they went to.
+            and keep the site safe, and can delete an account. Those pages don’t show what messages say or who they went to.
           </p>
           <p>
             To hide your profile, edit it and turn off “Show my profile in the directory”.

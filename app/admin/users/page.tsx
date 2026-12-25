@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AdminPage from '@/components/admin/AdminPage';
+import Notice from '@/components/Notice';
 import { Choices, Pages, readList, UserRows } from '@/components/admin/parts';
 import SortSelect from '@/components/admin/SortSelect';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
@@ -32,6 +33,11 @@ export default async function UsersPage({ searchParams }: { searchParams: Record
 
   return (
     <AdminPage tab="/admin/users">
+      {searchParams.deleted === '1' && (
+        <div className="mb-4">
+          <Notice tone="success">Account deleted.</Notice>
+        </div>
+      )}
       <form action="/admin/users" role="search" className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_auto_12rem]">
         {now.show !== 'all' && <input type="hidden" name="show" value={now.show} />}
         <label htmlFor="search" className="sr-only">

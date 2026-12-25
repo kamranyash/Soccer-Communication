@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdminPage from '@/components/admin/AdminPage';
+import DeleteUser from '@/components/admin/DeleteUser';
 import { daysAgo, lastHere, Panel, PostedRows, RoleChip, UserFace, userName, whenText } from '@/components/admin/parts';
 import { adminMetadata, requireAdmin } from '@/lib/admin';
 import { getMember, KINDS, postCount } from '@/lib/admin-data';
@@ -173,6 +174,14 @@ export default async function UserPage({ params }: { params: { id: string } }) {
             ))}
           </ul>
         </Panel>
+
+        {!user.admin && (
+          <Panel title="Delete this account">
+            <div className="mt-2">
+              <DeleteUser id={user.id} email={user.email} />
+            </div>
+          </Panel>
+        )}
       </div>
     </AdminPage>
   );

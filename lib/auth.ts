@@ -150,6 +150,8 @@ export const authOptions: NextAuthOptions = {
       return true;
     },
     async session({ session, token }) {
+      // An empty answer means signed out.
+      if (!(token as any)?.id) return {} as typeof session;
       if (token && session.user) {
         (session.user as any).id = (token as any).id;
         (session.user as any).emailVerified = (token as any).emailVerified;
@@ -163,15 +165,23 @@ export const authOptions: NextAuthOptions = {
         (token as any).id = user.id;
         (token as any).emailVerified = (user as any).emailVerified;
         (token as any).role = (user as any).role;
-      } else if ((token as any).id && (!(token as any).emailVerified || (token as any).role === 'VISITOR')) {
-        // Pick up a verification or a chosen role that happened after this session
-        // started, so people don't have to sign out and back in.
-        const fresh = await prisma.user.findUnique({
-          where: { id: (token as any).id },
-          select: { emailVerified: true, role: true },
+        return token;
+      }
+      // A sign-in lasts for weeks, so ask every time. The account may be gone, which has to end it on every
+      // device, or its email verified or role chosen since, without signing out and back in.
+      const id = (token as any).id;
+      if (!id) return {} as typeof token;
+      const fresh = await prisma.user
+        .findUnique({ where: { id }, select: { emailVerified: true, role: true } })
+        .catch((error) => {
+          // A database hiccup shouldn't sign anyone out.
+          console.error('Could not check a sign-in:', error);
+          return undefined;
         });
-        (token as any).emailVerified = fresh?.emailVerified ?? null;
-        if (fresh) (token as any).role = fresh.role;
+      if (fresh === null) return {} as typeof token;
+      if (fresh) {
+        (token as any).emailVerified = fresh.emailVerified;
+        (token as any).role = fresh.role;
       }
       return token;
     },
