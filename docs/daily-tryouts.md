@@ -90,8 +90,10 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | Strikers FC Irvine | Orange County | https://www.strikersfc.com/ |
 | Pateadores | Orange County | https://pateadores.org/south-orange-county/ |
 | Chelsea OC | Orange County | https://www.jusa.org/page/show/4914204-tryouts |
+| SoCal Reds FC Irvine (open it in a browser, plain downloads are refused) | Orange County | https://go.socalredsfc.com/tryout |
 | Laguna United FC | Orange County | https://www.lagunaunited.org/tryouts |
 | City SC Southwest | Inland Empire | https://cityscsouthwest.com/join/ |
+| Lake SC, Lake Elsinore | Inland Empire | https://lakesc.com/tryouts/ |
 | Southwest SC | Inland Empire | https://www.southwestsc.org/register |
 | FC Premier Elite Temecula | Inland Empire | https://fcpremierelite.org/temecula |
 | Inland Surf | Inland Empire | https://www.inlandsurfsoccer.com/ |
@@ -113,6 +115,8 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | Villa FC, Fallbrook (March and April dates still to come) | San Diego | https://www.fysl.org/tryouts |
 | Eli7e FC (page gives no year) | San Diego | https://eli7efc.com/tryouts/ |
 | Ventura County Fusion | Ventura | https://www.vcfusion.com/team-3 |
+| Ventura Surf (no dates on its site yet) | Ventura | https://venturasurfsoccer.com/join/ |
+| Valley United SC (no dates on its site yet, adding Thousand Oaks in March) | LA, Ventura | https://valleyunitedsoccerclub.com/tryouts/ |
 | Central Coast Surf (March to May, days still to come) | Santa Barbara | https://www.centralcoastsurfsoccer.com/tryouts |
 | Santa Barbara Soccer Club | Santa Barbara | https://santabarbarasc.org/competitive-teams/evaluations/ |
 
