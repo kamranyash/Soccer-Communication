@@ -19,6 +19,9 @@ const LIMITS = {
   messageFast: [20, 1],
   messageDay: [300, 24 * 60],
   report: [10, 24 * 60],
+  /** Emails to the admins. Counted apart, so a pile of one kind can't hide the other. */
+  coachEmail: [10, 24 * 60],
+  reportEmail: [10, 24 * 60],
 } as const;
 
 type What = keyof typeof LIMITS;

@@ -174,7 +174,11 @@ export default function PrivacyPage() {
             <li>Vercel runs the website. Its records can include your IP address and browser.</li>
             <li>Our database provider stores accounts, profiles, posts and messages.</li>
             <li>Cloudinary stores the clips you upload.</li>
-            <li>Resend delivers our emails, including what a tryout email is about, and what you write in the contact form.</li>
+            <li>
+              Resend delivers our emails, including what a tryout email is about, and what you write in the contact form. We also
+              email ourselves when a new coach needs checking, with their name, club, region and email address, and when someone is
+              reported, with who and why. What you wrote in a report isn’t in that email.
+            </li>
           </ul>
           <p>
             Videos from sites like YouTube load only after you press play. That site’s own privacy policy covers what happens

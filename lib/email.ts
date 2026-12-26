@@ -2,6 +2,7 @@ import { prisma } from './db';
 import crypto from 'crypto';
 import { Resend } from 'resend';
 import { resetEmail, verifyEmail } from './account-emails';
+import { tellAboutCoach } from './admin-email';
 import { appUrl } from './site';
 
 export async function generateVerificationToken(userId: string) {
@@ -77,8 +78,8 @@ export async function verifyToken(token: string) {
 
   // A parent's children are verified with them.
   const { userId } = verificationToken;
-  await prisma.user.updateMany({
-    where: { OR: [{ id: userId }, { parentId: userId }] },
+  const { count } = await prisma.user.updateMany({
+    where: { emailVerified: null, OR: [{ id: userId }, { parentId: userId }] },
     data: { emailVerified: new Date() },
   });
 
@@ -86,6 +87,8 @@ export async function verifyToken(token: string) {
   await prisma.verificationToken.delete({
     where: { token },
   });
+  // Only the first time, not for someone who was verified already.
+  if (count) await tellAboutCoach(userId);
 
   return verificationToken.user;
 }

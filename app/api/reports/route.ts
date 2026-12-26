@@ -1,11 +1,12 @@
 import { NextRequest } from 'next/server';
+import { tellAboutReport } from '@/lib/admin-email';
 import { Refusal, readBody, requireMember, respond } from '@/lib/api';
 import { accountOf } from '@/lib/conversations';
 import { prisma } from '@/lib/db';
 import { limit } from '@/lib/rate-limit';
 import { reportSchema } from '@/lib/schemas';
 
-/** Tells the owner about someone. It shows up on /admin/reports, and the other person isn't told. */
+/** Tells the owner about someone. It shows up on /admin/reports and in an email to the admins, and the other person isn't told. */
 export const POST = (req: NextRequest) =>
   respond(async () => {
     const user = await requireMember();
@@ -18,7 +19,7 @@ export const POST = (req: NextRequest) =>
       ? await prisma.conversationParticipant.count({ where: { conversationId, userId: { in: [user.id, userId] } } })
       : 0;
     await limit('report', user.accountId, 'You’ve sent a lot of reports today. Write to us on the contact page instead.');
-    await prisma.report.create({
+    const { id } = await prisma.report.create({
       data: {
         reporterUserId: user.accountId,
         targetType: target.role === 'COACH' ? 'coach' : 'player',
@@ -26,5 +27,7 @@ export const POST = (req: NextRequest) =>
         reason: [why, details].filter(Boolean).join('\n'),
         conversationId: together === 2 ? conversationId : null,
       },
+      select: { id: true },
     });
+    await tellAboutReport(id);
   });

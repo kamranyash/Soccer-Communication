@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
+import { tellAboutCoach } from '@/lib/admin-email';
 import { checkAge } from '@/lib/age';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
@@ -41,6 +42,7 @@ export async function POST(req: NextRequest) {
       return true;
     });
 
+    if (done && role === 'COACH') await tellAboutCoach(userId);
     return done
       ? NextResponse.json({ ok: true })
       : NextResponse.json({ error: 'This account already has a profile.' }, { status: 409 });
