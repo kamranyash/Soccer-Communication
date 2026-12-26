@@ -1,0 +1,65 @@
+{
+  "title": "When can kids head the ball? Heading rules by age",
+  "description": "Heading is banned for the youngest soccer players and limited in practice for the next ages up. The rules for US Club Soccer, AYSO and US Youth Soccer.",
+  "intro": "Not at U11 or younger in US Club Soccer and AYSO. For the next two years, games are fine but practice is limited. The exact line depends on who runs the league.",
+  "topic": "Parents",
+  "photo": "ball",
+  "published": "2026-12-25",
+  "body": [
+    "U.S. Soccer brought in heading limits for young players in January 2016, as part of its work on concussions. Each organization then wrote its own version, so two kids the same age can be under different rules on the same weekend.",
+    { "h2": "The rules side by side" },
+    {
+      "table": {
+        "head": ["Who runs it", "No heading at all", "Limited in practice"],
+        "rows": [
+          [
+            "US Club Soccer",
+            "U11 and younger",
+            "U12 and U13: 30 minutes a week, and no more than 15 to 20 headers each"
+          ],
+          [
+            "AYSO",
+            "U11 and younger, or U12 and younger where ages are combined",
+            "U14: 30 minutes a week, and no more than 15 to 20 headers each"
+          ],
+          ["US Youth Soccer", "Age 10 and younger", "Ages 11 and 12: 25 headers a week"]
+        ]
+      }
+    },
+    "None of them limits heading in games once a player is past the first column.",
+    "[SOCAL Soccer League](/tryouts/socal-soccer-league) is part of US Club Soccer. US Youth Soccer’s rule is required at its own national and regional events, and state associations are asked to follow it but don’t have to. If you aren’t sure which applies, ask who issued the player card.",
+    { "h2": "What the referee does" },
+    "If a player in a no-heading age group heads the ball on purpose, the other team gets an indirect free kick, which means someone else has to touch the ball before a goal counts. A ball that hits a player’s head by accident isn’t a foul.",
+    "In US Club Soccer games, referees go by the age group on the schedule, not by each child’s birthday.",
+    { "h2": "Playing up changes things" },
+    "US Club Soccer tells clubs to look at the child as well as the team:",
+    {
+      "list": [
+        "A 10-year-old on a U12 or older team shouldn’t head the ball at all, even though teammates can.",
+        "An 11 or 12-year-old on a U14 or older team should keep to the practice limits."
+      ]
+    },
+    "The referee won’t know, so that one is up to the coach and the parents.",
+    { "h2": "After a knock to the head" },
+    "Take the player out. This part isn’t up to the coach. California law says a youth athlete who may have a concussion has to stop for the rest of the day, and can’t come back until a licensed healthcare provider has checked them and cleared them in writing. If it was a concussion, the return takes at least seven days.",
+    "US Club Soccer also lets a team take a player off to be checked without using up a substitution, so there’s no reason to wait and see.",
+    { "h2": "Questions for a new coach" },
+    {
+      "list": [
+        "When do you start teaching heading, and with what ball?",
+        "Who counts headers in practice?",
+        "What happens at a tournament that uses different rules?"
+      ]
+    },
+    "Not sure which age group your child is in? [Look it up by birth date](/guides/youth-soccer-age-groups)."
+  ],
+  "sources": [
+    { "name": "US Club Soccer: head injuries and heading", "url": "https://usclubsoccer.org/headinjuries/" },
+    {
+      "name": "US Youth Soccer policy on players and playing rules, Rule 305 (June 2026, PDF)",
+      "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2026/06/Policy-on-Players-and-Playing-Rules_APP-06.23.2026.pdf"
+    },
+    { "name": "AYSO referee guideline (PDF)", "url": "https://wiki.ayso.org/w/images/Referee_Guideline.pdf" },
+    { "name": "California Health and Safety Code section 124235", "url": "https://california.public.law/codes/health_and_safety_code_section_124235" }
+  ]
+}

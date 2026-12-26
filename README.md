@@ -171,6 +171,9 @@ key. For a new key or a new owner, replace it, and delete old rows from the `Adm
 To add another admin, have them sign up and verify their email, then open them in `/admin/users` and choose Make admin.
 The same place removes them. Never put an admin's address in the code, which is public.
 
+Every admin gets an email when a new coach has verified their email and needs approving, and when someone sends a report
+(`lib/admin-email.ts`). At most 10 of each go out a day. They leave out what the person wrote in the report.
+
 `/privacy` tells members what this page shows. Change both together.
 
 ## Visitor Counter

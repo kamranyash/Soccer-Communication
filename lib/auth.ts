@@ -4,6 +4,7 @@ import type { Adapter } from 'next-auth/adapters';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import { PrismaAdapter } from '@auth/prisma-adapter';
+import { tellAboutCoach } from './admin-email';
 import { prisma } from './db';
 import { APPROVAL, isApproved } from './approval';
 import { openChild } from './family';
@@ -76,7 +77,7 @@ async function claimUnverified(email: string) {
   if (!user) return;
   await prisma.verificationToken.deleteMany({ where: { userId: user.id } });
   const emailVerified = new Date();
-  await prisma.user.update({
+  const { id } = await prisma.user.update({
     where: { id: user.id },
     data: {
       id: randomUUID(),
@@ -85,6 +86,7 @@ async function claimUnverified(email: string) {
       children: { updateMany: { where: {}, data: { emailVerified } } },
     },
   });
+  await tellAboutCoach(id);
 }
 
 export const authOptions: NextAuthOptions = {

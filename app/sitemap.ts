@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { ARTICLES, articlePath, lastChanged } from '@/lib/articles';
 import { GUIDES } from '@/lib/guides';
 import { findListings, listingPath } from '@/lib/listings';
 import { REGIONS } from '@/lib/options';
@@ -30,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/tournaments` },
     { url: `${SITE_URL}/guides` },
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.checked) })),
+    { url: `${SITE_URL}/articles`, lastModified: newest(ARTICLES.map((a) => new Date(lastChanged(a)))) },
+    ...ARTICLES.map((a) => ({ url: `${SITE_URL}${articlePath(a)}`, lastModified: new Date(lastChanged(a)) })),
     { url: `${SITE_URL}/contact` },
     { url: `${SITE_URL}/privacy` },
     { url: `${SITE_URL}/terms` },

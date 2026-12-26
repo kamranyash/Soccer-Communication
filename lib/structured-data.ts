@@ -11,6 +11,20 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   })),
 });
 
+export const articleData = (page: { title: string; description: string; path: string; image?: string; published?: string; updated: string }) => ({
+  '@type': 'Article',
+  headline: page.title,
+  description: page.description,
+  url: `${SITE_URL}${page.path}`,
+  mainEntityOfPage: `${SITE_URL}${page.path}`,
+  image: `${SITE_URL}${page.image ?? '/opengraph-image'}`,
+  ...(page.published && { datePublished: page.published }),
+  dateModified: page.updated,
+  inLanguage: 'en-US',
+  author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: { '@id': `${SITE_URL}/#organization`, '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+});
+
 const place = (location: string) => ({
   '@type': 'Place',
   name: location.split(',')[0],
