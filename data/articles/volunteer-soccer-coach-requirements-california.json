@@ -1,0 +1,61 @@
+{
+  "title": "What you need to volunteer as a youth soccer coach in California",
+  "description": "Fingerprints, SafeSport, concussion training and a free U.S. Soccer course. What California law, AYSO and US Club Soccer ask of a volunteer coach.",
+  "intro": "Health training before you supervise players, a background check and usually SafeSport. In California, regular adult volunteers get fingerprinted too.",
+  "topic": "Coaching",
+  "photo": "field",
+  "published": "2026-12-26",
+  "body": [
+    "Most of the work before your first practice is paperwork, and some of it takes days to come back. Start it as soon as you say yes. Two sets of rules apply: state law, and the rules of the organization your team plays in.",
+    { "h2": "What California law asks for" },
+    {
+      "list": [
+        "**Concussion and cardiac arrest training.** Every coach in a youth sports organization has to finish it at least once before supervising players, online or in person. Your club or league has to offer it every year.",
+        "**Child abuse training.** You learn how to spot abuse and neglect, and how to report it. The state’s online course for mandated reporters counts.",
+        "**A fingerprint background check.** It’s called Live Scan, and the results come from the California Department of Justice."
+      ]
+    },
+    "The last two cover “regular volunteers” of youth organizations. The law says that’s anyone 18 or older who is with kids for more than 16 hours a month or 32 hours a year. Two practices and a game every week will get you there quickly.",
+    { "h2": "What your organization adds" },
+    {
+      "table": {
+        "head": ["What", "AYSO", "US Club Soccer (2026/27)"],
+        "rows": [
+          ["Background check", "Yes, at 18 and older", "Every other season, $27.55"],
+          ["SafeSport course", "Yes, at 18 and older. About 90 minutes", "Every year"],
+          ["Its own extra step", "Safe Haven, AYSO’s child safety course", "Staff registration, bought by the club each year"],
+          ["Live Scan in California", "Yes, $20 to $25", "Not on its national list. Ask your club"]
+        ]
+      }
+    },
+    "That last row is easy to miss. US Club Soccer’s list is written for the whole country, so it doesn’t mention California’s fingerprint law. Its background check is a separate thing.",
+    "US Club Soccer’s rules cover team managers as well as coaches, paid or not. They start with practice, not with the first game. If you aren’t sure which organization your team is in, ask who issues the player cards.",
+    { "h2": "Fingerprints don’t transfer" },
+    "AYSO says a Live Scan done for one organization can’t be used by another. If you coach for two, expect to do it twice. AYSO only asks once, unless you stop volunteering for five years or more, and results can take up to two weeks to reach its office.",
+    "Use the form or sign-up link your own organization gives you, so the results go to the right place. Bring government photo ID with the same legal name you signed up with.",
+    { "h2": "Do you need a coaching license" },
+    "The state laws above don’t ask for one, but your club or league might. U.S. Soccer’s Introduction to Grassroots Coaching is free and online, and you take it before any of the other courses. After that, pick the one that matches the size of game your team plays: 4v4, 7v7, 9v9 or 11v11. Each comes online or in person. [Check which size goes with which age](/guides/youth-soccer-age-groups).",
+    "The next step up is the D license. For that, U.S. Soccer wants at least two in-person grassroots courses and one online.",
+    { "h2": "A good order to do it in" },
+    {
+      "steps": [
+        "Ask the club or region for its list, and who pays for each item.",
+        "Book Live Scan and start the background check. These are the ones you wait for.",
+        "Do SafeSport and the health training at home.",
+        "Take the free U.S. Soccer introduction.",
+        "Check that everything shows as complete before you run a practice."
+      ]
+    },
+    { "h2": "One rule to know on day one" },
+    "If a player may have a concussion, or faints, they’re done for the day. California law says they can’t come back until a licensed healthcare provider clears them in writing. For more on heads and headers, see [the heading rules by age](/articles/youth-soccer-heading-rules-by-age)."
+  ],
+  "sources": [
+    { "name": "California Business and Professions Code section 18975: youth service organizations", "url": "https://california.public.law/codes/business_and_professions_code_section_18975" },
+    { "name": "California Health and Safety Code section 124235: concussion and cardiac arrest", "url": "https://california.public.law/codes/health_and_safety_code_section_124235" },
+    { "name": "AYSO: requirements for volunteers", "url": "https://wiki.ayso.org/wiki/Requirements_for_AYSO_Volunteers" },
+    { "name": "AYSO: Safe Haven training", "url": "https://wiki.ayso.org/wiki/Safe_Haven" },
+    { "name": "AYSO: California AB 506 and Live Scan", "url": "https://wiki.ayso.org/wiki/California_AB_506" },
+    { "name": "US Club Soccer: staff registration", "url": "https://usclubsoccer.org/staffregistration" },
+    { "name": "U.S. Soccer: coaching license pathway", "url": "https://www.ussoccer.com/coaching" }
+  ]
+}
