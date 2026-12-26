@@ -34,7 +34,14 @@ export default async function ProfilePage() {
           on under “Who can find {child ?? 'you'}”.
         </Notice>
       ) : (
-        missing.length > 0 && <Notice>Still missing: {missing.join(', ')}. Filled-in profiles are easier to find.</Notice>
+        missing.length > 0 && (
+          <Notice>
+            Still missing: {missing.join(', ')}.{' '}
+            {coach && !coach.club && !coach.bio
+              ? 'You’ll show up in the list of coaches once you add your club.'
+              : 'Filled-in profiles are easier to find.'}
+          </Notice>
+        )
       )}
       <ProfileForm player={player} coach={coach} child={child} />
       <Links media={profile.media} isCoach={isCoach} />

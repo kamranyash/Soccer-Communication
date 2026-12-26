@@ -71,6 +71,8 @@ export type CoachCard = Prisma.CoachProfileGetPayload<{ select: typeof coachCard
 export type PostCard = Prisma.PostGetPayload<{ select: typeof postCard }>;
 
 export const listed = { isPublic: true, user: { emailVerified: { not: null } } };
+/** Coaches join the coach lists once their profile says something. Before that the card would be blank. */
+const listedCoach = { ...listed, OR: [{ club: { not: null } }, { bio: { not: null } }] } satisfies Prisma.CoachProfileWhereInput;
 export const like = (value: string) => ({ contains: value, mode: 'insensitive' as const });
 const upcoming = () => ({
   OR: [{ date: null }, { date: { gte: new Date(Date.now() - PAST_AFTER_MS) } }],
@@ -141,16 +143,18 @@ export async function listPlayers(
 
 export async function listCoaches(f: Filters) {
   const where: Prisma.CoachProfileWhereInput = {
-    ...listed,
+    ...listedCoach,
     ...(f.level && { level: f.level }),
     ...(f.region && { region: f.region }),
     ...(f.search && {
-      OR: [
-        { firstName: like(f.search) },
-        { lastName: like(f.search) },
-        { club: like(f.search) },
-        { teamName: like(f.search) },
-      ],
+      AND: {
+        OR: [
+          { firstName: like(f.search) },
+          { lastName: like(f.search) },
+          { club: like(f.search) },
+          { teamName: like(f.search) },
+        ],
+      },
     }),
   };
   const [items, total] = await Promise.all([
@@ -325,6 +329,8 @@ export type OwnCoach = NonNullable<Awaited<ReturnType<typeof getOwnCoach>>>;
 
 /** Whether the player directory has anyone in it yet. */
 export const anyPlayers = async () => !!(await prisma.playerProfile.findFirst({ where: listed, select: { id: true } }));
+/** The same for the coach directory. */
+export const anyCoaches = async () => !!(await prisma.coachProfile.findFirst({ where: listedCoach, select: { id: true } }));
 
 /** Everything a search engine should know about. Players are never included. */
 export async function listIndexable() {
@@ -336,7 +342,7 @@ export async function listIndexable() {
       take: 20000,
     }),
     prisma.coachProfile.findMany({
-      where: { ...listed, OR: [{ club: { not: null } }, { bio: { not: null } }] },
+      where: listedCoach,
       select: { userId: true, updatedAt: true, region: true },
       orderBy: { updatedAt: 'desc' },
       take: 20000,

@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL },
     { url: `${SITE_URL}/posts`, lastModified: newest([...posts, ...found].map((p) => p.updatedAt)) },
-    { url: `${SITE_URL}/coaches`, lastModified: newest(coaches.map((c) => c.updatedAt)) },
+    ...(coaches.length ? [{ url: `${SITE_URL}/coaches`, lastModified: newest(coaches.map((c) => c.updatedAt)) }] : []),
     ...(players ? [{ url: `${SITE_URL}/players` }] : []),
     ...(games ? [{ url: `${SITE_URL}/pickup` }] : []),
     { url: `${SITE_URL}/tournaments` },

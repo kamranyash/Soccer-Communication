@@ -9,14 +9,20 @@ import { LEVELS, REGION_NAMES } from '@/lib/options';
 import { listCoaches } from '@/lib/queries';
 
 
-export const coachesMetadata = (at: ReturnType<typeof readFilters>): Metadata =>
-  listMetadata('/coaches', at, {
-    title: 'SoCal Club Soccer Coaches',
-    description:
-      'Find club soccer coaches in Los Angeles, Orange County, the Inland Empire, San Diego and Ventura by club, level and region, then message them directly.',
-  });
+export const coachesMetadata = (at: ReturnType<typeof readFilters>, empty = false): Metadata =>
+  listMetadata(
+    '/coaches',
+    at,
+    {
+      title: 'SoCal Club Soccer Coaches',
+      description:
+        'Find club soccer coaches in Los Angeles, Orange County, the Inland Empire, San Diego and Ventura by club, level and region, then message them directly.',
+    },
+    empty
+  );
 
 export default async function CoachesList({ filters, page }: Omit<ListProps, 'session'>) {
+  const filtered = Object.keys(filters).length > 0;
   const { items, total } = await listCoaches({ ...filters, page });
 
   return (
@@ -49,15 +55,17 @@ export default async function CoachesList({ filters, page }: Omit<ListProps, 'se
           </>
         ) : (
           <EmptyState
-            title="No coaches match"
+            title={filtered ? 'No coaches match' : 'Be the first coach here'}
             action={
               <>
-                <Link href="/coaches" className="btn-outline">Show every coach</Link>
+                {filtered && <Link href="/coaches" className="btn-outline">Show every coach</Link>}
                 <Link href="/auth/signup?role=coach" className="btn-primary">Add your team</Link>
               </>
             }
           >
-            Try a wider region or any level. If you coach here, add your team so players can find you.
+            {filtered
+              ? 'Try a wider region or any level. If you coach here, add your team so players can find you.'
+              : 'If you coach here, a free profile puts your team at the top of this list, so players can find you and write to you.'}
           </EmptyState>
         )}
       </div>
