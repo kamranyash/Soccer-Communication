@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { GUIDES, getGuide, type GuideSlug } from '@/lib/guides';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { breadcrumbs } from '@/lib/structured-data';
+import { articleData, breadcrumbs } from '@/lib/structured-data';
 import JsonLd from './JsonLd';
 import PageHeader from './PageHeader';
 
@@ -17,7 +16,6 @@ type Props = {
 
 export default function GuidePage({ slug, answer, sources, children, after }: Props) {
   const guide = getGuide(slug);
-  const url = `${SITE_URL}/guides/${slug}`;
   const checked = new Date(`${guide.checked}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
   return (
     <>
@@ -29,18 +27,7 @@ export default function GuidePage({ slug, answer, sources, children, after }: Pr
               { name: 'Guides', path: '/guides' },
               { name: guide.short, path: `/guides/${slug}` },
             ]),
-            {
-              '@type': 'Article',
-              headline: guide.title,
-              description: guide.description,
-              url,
-              mainEntityOfPage: url,
-              image: `${SITE_URL}/opengraph-image`,
-              dateModified: guide.checked,
-              inLanguage: 'en-US',
-              author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-              publisher: { '@id': `${SITE_URL}/#organization`, '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-            },
+            articleData({ title: guide.title, description: guide.description, path: `/guides/${slug}`, updated: guide.checked }),
           ],
         }}
       />

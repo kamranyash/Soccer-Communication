@@ -99,6 +99,9 @@
   .guide ul {
     @apply mt-3.5 max-w-[37rem] list-disc space-y-2 pl-5 marker:text-socal-slate;
   }
+  .guide ol {
+    @apply mt-3.5 max-w-[37rem] list-decimal space-y-2 pl-6 marker:font-bold marker:text-socal-slate;
+  }
   .guide table {
     @apply mt-5 w-full max-w-2xl border-b border-socal-line text-left leading-snug;
   }

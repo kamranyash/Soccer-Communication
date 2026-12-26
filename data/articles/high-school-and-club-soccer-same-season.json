@@ -1,0 +1,57 @@
+{
+  "title": "Can you play high school and club soccer at the same time?",
+  "description": "In California, a winter high school soccer player can’t play games for a club in the same season. What CIF Bylaw 600 allows, and what a mistake costs.",
+  "intro": "Not in games. Once your high school season starts, one club game can make you ineligible. Club practice, futsal and indoor are different.",
+  "topic": "Playing",
+  "photo": "lineup",
+  "published": "2026-12-25",
+  "body": [
+    "It feels like it should be fine. Your club has a game on Saturday, your school doesn’t, and you’re free. But a rule called CIF Bylaw 600 covers every school in the California Interscholastic Federation, and it can cost you and your team.",
+    { "h2": "What the rule says" },
+    "A student on a high school team can’t compete for an outside team in the same sport during their high school season. An outside team is anything a school doesn’t run: a club, a rec team, a city league, even a national team unless it has an exception.",
+    "For soccer, the rule only counts for schools that play in winter. That is the season in Southern California.",
+    { "h2": "When your season starts and ends" },
+    "It’s about you, not the calendar. In the CIF Southern Section, your season runs from your first high school game to your last one, playoffs included. For 2026/27, boys and girls could start games on November 16. The last league games are on February 3, and the section finals are on February 26 and 27.",
+    "So a player whose team misses the playoffs is done weeks before a player whose team reaches a final. If your school is in the San Diego or Los Angeles City section, check that section’s own dates.",
+    { "h2": "What you can and can’t do in season" },
+    {
+      "table": {
+        "head": ["During your high school season", "Allowed?"],
+        "rows": [
+          ["A club league or tournament game", "No"],
+          ["Guest playing for another club", "No"],
+          [
+            "Club practice, or a camp or clinic you go to on your own",
+            "Yes, unless your school or section is stricter"
+          ],
+          ["Futsal or indoor soccer", "Yes. CIF doesn’t count them as the same sport"],
+          ["A pickup game nobody planned", "Yes, if sides are picked on the spot"],
+          ["A tryout for a professional team, or its invitation-only camp", "No"]
+        ]
+      }
+    },
+    { "h2": "What it costs" },
+    {
+      "list": [
+        "**First time:** you sit out twice as many high school games as the outside games you played. Play two club games and you miss four.",
+        "**Second time, in any sport:** you’re out of all high school sports for a year, though you can appeal.",
+        "**Your team:** it forfeits any game you played in after you broke the rule."
+      ]
+    },
+    "That last one matters most to your teammates. A game you won together can turn into a loss weeks later.",
+    { "h2": "Before you say yes to anything" },
+    {
+      "steps": [
+        "Ask your high school coach or athletic director first, and get the answer in writing.",
+        "Tell your club coach the date of your first and last school game, so nobody puts you on a roster by mistake.",
+        "Turn down [guest spots](/guides/guest-player) until your school season is over."
+      ]
+    },
+    "Clubs know the calendar. SOCAL Soccer League clubs can’t start tryouts for U16 to U19 until April 26, well after the high school season. See [tryout dates for every age group](/guides/club-soccer-tryout-dates)."
+  ],
+  "sources": [
+    { "name": "CIF Bylaws, 600 series: outside competition (2026-27)", "url": "https://www.cifstate.org/governance/constitution/600_Series.pdf" },
+    { "name": "CIF Southern Section soccer rules, 2026-27 (PDF)", "url": "https://cifss.org/wp-content/uploads/2026/07/Soccer-2026-27-Blue-Book.pdf" },
+    { "name": "CIF Southern Section soccer calendar", "url": "https://cifss.org/sports/boys-soccer/" }
+  ]
+}

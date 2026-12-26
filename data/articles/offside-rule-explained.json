@@ -1,0 +1,49 @@
+{
+  "title": "The offside rule, explained for the sideline",
+  "description": "What offside means in soccer, when it can’t be called, and how the build-out line changes it at U9 and U10. A plain guide for new soccer parents.",
+  "intro": "You’re offside if you’re ahead of the ball and the second-last defender when a teammate plays it to you, and you then get involved.",
+  "topic": "Rules",
+  "photo": "drone",
+  "published": "2026-12-25",
+  "body": [
+    "Few calls get more shouting from the sideline. It helps to watch the right moment: where the player was when the ball was kicked, not where they were when they got it.",
+    { "h2": "The three things that make it offside" },
+    {
+      "steps": [
+        "**They’re in the other team’s half.** Nobody can be offside in their own half when the ball is played.",
+        "**They’re closer to the goal line than the ball and the second-last defender.** The goalkeeper usually counts as the last one, so in practice you’re looking at the last field player.",
+        "**They get involved.** They play the ball, get in an opponent’s way or block the keeper’s view."
+      ]
+    },
+    "All three have to be true. Standing in an offside position isn’t a foul, which is why the flag sometimes stays down while a player is clearly past everyone.",
+    { "h2": "Level is onside" },
+    "A player who is even with the second-last defender is onside. Only the head, body and feet count. Arms and hands don’t, for either team.",
+    { "h2": "When it can’t be called" },
+    "There’s no offside when the ball comes straight from:",
+    {
+      "list": ["a throw-in", "a goal kick", "a corner kick"]
+    },
+    "It’s also usually off if a defender had control and played the ball badly to the attacker. A deflection or a save doesn’t count as playing it.",
+    { "h2": "What changes for younger players" },
+    {
+      "table": {
+        "head": ["Age", "Offside?"],
+        "rows": [
+          ["U6 to U8", "No offside in 4v4"],
+          ["U9 and U10", "Yes, but only past the build-out line"],
+          ["U11 and older", "Yes, from the halfway line"]
+        ]
+      }
+    },
+    "The build-out line runs across the field between the penalty area and the halfway line. At U9 and U10, an attacker between halfway and that line can’t be called offside, so a pass that would be flagged at U12 is fine. [See field and team sizes for each age](/guides/youth-soccer-age-groups).",
+    { "h2": "What happens after the call" },
+    "The other team gets an indirect free kick from where the offside player got involved. It can even be in that player’s own half, if they ran back to get the ball.",
+    { "h2": "Try it at home" },
+    "Put two cups on a table for the last two defenders and a third for the attacker, and use a coin as the ball. Slide the coin forward and say “now” the moment it leaves the passer. Then ask where the attacker’s cup was when you said it."
+  ],
+  "sources": [
+    { "name": "IFAB Laws of the Game, Law 11: Offside", "url": "https://www.theifab.com/laws/latest/offside/" },
+    { "name": "AYSO referee guideline: build-out line (PDF)", "url": "https://wiki.ayso.org/w/images/Referee_Guideline.pdf" },
+    { "name": "U.S. Soccer player development standards of play (PDF)", "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2023/09/Player-Development-Initiatives-2017.pdf" }
+  ]
+}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ARTICLES, articlePath } from '@/lib/articles';
 import { BEAR_INK, BEAR_YELLOW } from '@/lib/bear';
 import { GUIDES } from '@/lib/guides';
 import { REGIONS } from '@/lib/options';
@@ -28,6 +29,13 @@ const COLUMNS = [
       { href: '/guides', label: 'All guides' },
     ],
   },
+  {
+    title: 'New articles',
+    links: [
+      ...ARTICLES.slice(0, 3).map((a) => ({ href: articlePath(a), label: a.title })),
+      { href: '/articles', label: 'All articles' },
+    ],
+  },
 ];
 
 const SMALL_PRINT = [
@@ -46,7 +54,7 @@ export default function Footer() {
   return (
     <footer className="on-dark relative overflow-hidden bg-socal-night text-white">
       <div className="page pt-12 lg:pt-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[2fr_1fr_1.25fr_1.25fr] lg:gap-x-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.7fr_0.8fr_1.15fr_1.1fr_1.6fr] lg:gap-x-10">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block">
               <Logo />
@@ -73,7 +81,7 @@ export default function Footer() {
             </div>
           </div>
           {COLUMNS.map(({ title, links }) => (
-            <nav key={title} aria-label={title} className={title === 'Guides' ? 'col-span-2 lg:col-span-1' : ''}>
+            <nav key={title} aria-label={title} className={title === 'Guides' || title === 'New articles' ? 'col-span-2 lg:col-span-1' : ''}>
               <h2 className="font-sans text-base font-bold">{title}</h2>
               <ul className={`mt-3 ${title === 'Guides' ? 'grid grid-cols-2 gap-x-6 lg:block' : ''}`}>
                 {links.map(({ href, label }) => (

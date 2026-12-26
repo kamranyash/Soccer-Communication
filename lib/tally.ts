@@ -1,6 +1,7 @@
 import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '@prisma/client';
+import { ARTICLES, articlePath } from './articles';
 import { prisma } from './db';
 import { parsePacific } from './format';
 import { GUIDES } from './guides';
@@ -16,9 +17,10 @@ import { today } from './tournament-dates';
  */
 
 const PAGES = new Set([
-  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/guides', '/contact',
+  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/guides', '/articles', '/contact',
   '/privacy', '/terms', '/photo-credits', '/auth/signin', '/auth/signup',
   ...GUIDES.map((g) => `/guides/${g.slug}`),
+  ...ARTICLES.map(articlePath),
   ...[...REGIONS, ...TOPICS].map(({ slug }) => `/tryouts/${slug}`),
 ]);
 const LISTS = ['posts', 'players', 'coaches', 'pickup', 'tournaments', 'scrimmages'];
