@@ -94,6 +94,9 @@ export const formatMonth = (d: Date | string) => fmt({ month: 'short' }).format(
 export const formatDate = (d: Date | string) => fmt({ day: 'numeric' }).format(new Date(d));
 export const formatWeekday = (d: Date | string) => fmt({ weekday: 'short' }).format(new Date(d));
 
+/** The hour it is in Southern California, 0 to 23. */
+export const pacificHour = (at = new Date()) => Number(fmt({ hour: 'numeric', hourCycle: 'h23' }).format(at));
+
 /** "Today", "Tomorrow" or "In 5 days", going by the date in Southern California. */
 export function daysAway(d: Date) {
   const day = (at: Date) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(at));

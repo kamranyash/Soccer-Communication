@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /** Keep this true: change it in the same commit as anything that changes what we collect or show. */
-const UPDATED = 'December 25, 2026';
+const UPDATED = 'December 26, 2026';
 
 const VISIBLE = [
   {
@@ -72,6 +72,7 @@ export default function PrivacyPage() {
             <li>
               <strong>What you do here.</strong> Tryouts, guest spots, tournaments, pickup games and scrimmages you post or join, and
               messages you send to other members. If you’re signed in, we also save when you were last here.
+              We keep each day’s score from the game on your home page too, and only you see it.
             </li>
             <li>
               <strong>Tryout emails, if you turn them on.</strong> The age group, region and boys or girls teams you ask about.

@@ -1,52 +1,42 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import ChildSwitch from '@/components/ChildSwitch';
 import ConversationList, { isUnread } from '@/components/ConversationList';
-import PageHeader from '@/components/PageHeader';
 import TryoutAlerts from '@/components/TryoutAlerts';
 import VerifyNotice from '@/components/VerifyNotice';
 import WaitingNotice from '@/components/WaitingNotice';
-import { DateTile, PlayerCard, POST_LIST, Row, SpotCard } from '@/components/cards';
-import { TournamentRow } from '@/components/lists/TournamentsList';
+import { DateTile, PlayerCard, POST_LIST, Row } from '@/components/cards';
+import Album, { NewSticker } from '@/components/home/Album';
+import Kickoff from '@/components/home/Kickoff';
+import PlayProvider from '@/components/home/PlayProvider';
+import Posters from '@/components/home/Posters';
+import Streak from '@/components/home/Streak';
+import { ProfileTile, StickerTile, UnreadTile } from '@/components/home/ThirdTile';
+import { BlankTicket, Ticket } from '@/components/home/Ticket';
 import { getAlert } from '@/lib/alerts';
+import { prisma } from '@/lib/db';
 import { listFixtures, type Fixture } from '@/lib/fixtures';
-import { daysAway, formatDate, formatMonth, formatWeekday } from '@/lib/format';
+import { memberName, pacificHour } from '@/lib/format';
+import { getWall } from '@/lib/home-posters';
 import { missingFrom } from '@/lib/missing';
-import { regionByName, SIDES } from '@/lib/options';
+import { regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
-import {
-  getOwnCoach,
-  getOwnPlayer,
-  listConversations,
-  listPlayers,
-  listSpots,
-  type Filters,
-  type OwnPlayer,
-} from '@/lib/queries';
+import { getPlay } from '@/lib/play';
+import { getOwnCoach, getOwnPlayer, listConversations, listPlayers, type Filters } from '@/lib/queries';
 import { currentSeason } from '@/lib/seasons';
-import { requireUser, seesPlayers } from '@/lib/session';
-import { listTournaments } from '@/lib/tournaments';
+import { getSession, requireUser, seesPlayers } from '@/lib/session';
+import type { Done } from '@/lib/stickers';
 
 export const metadata: Metadata = { title: 'Home', robots: { index: false } };
 
 /** Phones get the first two of a list. The rest are behind its link. */
 const SHORT = 'max-sm:[&>li:nth-child(n+3)]:hidden';
 
-function Section({
-  title,
-  more,
-  note,
-  className = '',
-  children,
-}: {
-  title: string;
-  more?: { href: string; label: string };
-  note?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+function Section({ title, more, children }: { title: string; more?: { href: string; label: string }; children: React.ReactNode }) {
   return (
-    <section className={className}>
+    <section>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-4">
         <h2 className="text-heading">{title}</h2>
         {more && (
@@ -54,38 +44,9 @@ function Section({
             {more.label}
           </Link>
         )}
-        {note && <p className="w-full text-socal-slate">{note}</p>}
       </div>
       {children}
     </section>
-  );
-}
-
-/** The next thing on the calendar, with its day on a yellow bib. */
-function NextUp({ fixture: f, at }: { fixture: Fixture; at: Date }) {
-  return (
-    <Link href={f.href} className="group mt-6 flex items-center gap-5 sm:mt-8 sm:gap-7">
-      <time
-        dateTime={at.toISOString()}
-        className="flex h-[7.25rem] w-[6.25rem] shrink-0 flex-col items-center justify-center rounded-2xl bg-socal-bib leading-none text-socal-ink sm:h-36 sm:w-32"
-      >
-        <span className="font-semibold">{formatWeekday(at)}</span>
-        <span className="mt-1 font-display text-[3.25rem] font-extrabold leading-[0.95] tracking-[-0.05em] sm:text-[4.25rem]">{formatDate(at)}</span>
-        <span className="mt-1 font-semibold">{formatMonth(at)}</span>
-      </time>
-      <span className="min-w-0 leading-snug">
-        <span className="block font-semibold text-socal-bib">{f.onNow ? 'On now' : daysAway(at)}</span>
-        <span className="mt-1 block font-display text-heading font-extrabold text-white [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
-          {f.title}
-        </span>
-        <span className="mt-1.5 block text-base sm:text-lg">{f.time}</span>
-        <span className="block text-base sm:text-lg">{f.place}</span>
-        <span className="mt-1.5 block text-base">
-          {f.line}
-          {f.state && <strong className="font-semibold">. {f.state}</strong>}
-        </span>
-      </span>
-    </Link>
   );
 }
 
@@ -105,201 +66,155 @@ function FixtureRow({ fixture: f }: { fixture: Fixture }) {
   );
 }
 
-const listUrl = (path: string, filters: Filters) => {
-  const query = new URLSearchParams(filters as Record<string, string>);
-  return query.size ? `${path}?${query}` : path;
-};
-
-/** The first of these searches that finds anything, so a quiet area doesn't leave a gap. */
-async function firstFound<T>(searches: Filters[], find: (f: Filters) => Promise<{ items: T[]; total: number }>) {
+/** New players where a coach is, or anywhere if there are none yet. */
+async function Players({ region, sees }: { region?: string; sees: boolean }) {
+  const searches: Filters[] = [...(region ? [{ region }] : []), {}];
   for (const filters of searches) {
-    const found = await find(filters);
-    if (found.total > 0) return { ...found, filters };
+    const { items, total } = await listPlayers(filters, sees);
+    if (!total) continue;
+    return (
+      <Section
+        title={`New players in ${filters.region ?? 'Southern California'}`}
+        more={{ href: filters.region ? `/players?${new URLSearchParams({ region: filters.region })}` : '/players', label: total > 4 ? `See all ${total}` : 'Search players' }}
+      >
+        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 max-sm:[&>li:nth-child(n+4)]:hidden">
+          {items.slice(0, 4).map((player) => (
+            <li key={player.userId}>
+              <PlayerCard player={player} linked={sees} as="p" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    );
   }
   return null;
 }
 
-/** Tryouts for a player's age where they live, or as close to that as there is. */
-async function Tryouts({ player, alerts }: { player: OwnPlayer | null; alerts: React.ReactNode }) {
-  const region = regionByName(player?.region)?.name;
-  const ageGroup = player?.ageGroup || undefined;
-  const suits = SIDES.find((side) => side === player?.gender);
-  const found = await firstFound(
-    [...(region && ageGroup ? [{ ageGroup, region }] : []), ...(ageGroup ? [{ ageGroup }] : []), ...(region ? [{ region }] : []), {}],
-    (f) => listSpots({ ...f, suits }, 4)
-  );
-  if (!found) return <>{alerts}</>;
-  const { ageGroup: age, region: area } = found.filters;
-  const wanted = [ageGroup && [ageGroup, suits?.toLowerCase()].filter(Boolean).join(' '), region].filter(Boolean).join(' in ');
-  const others = [ageGroup && !age && 'for other ages', region && !area && 'in other areas'].filter(Boolean).join(' and ');
-  return (
-    <Section
-      title={`${[age, suits?.toLowerCase(), 'tryouts'].filter(Boolean).join(' ').replace(/^./, (c) => c.toUpperCase())} in ${area ?? 'Southern California'}`}
-      note={others ? `Nothing listed for ${wanted} yet. These are ${others}.` : undefined}
-      more={{
-        href: listUrl('/posts', found.filters),
-        // The list it opens has boys and girls together, so the number would be off.
-        label: found.total <= found.items.length ? 'Search tryouts' : suits ? `See all${age ? ` ${age}` : ''} tryouts` : `See all ${found.total}`,
-      }}
-    >
-      <ul className={POST_LIST}>
-        {found.items.map((spot) => (
-          <li key={spot.id}>
-            <SpotCard spot={spot} as="h3" />
-          </li>
-        ))}
-      </ul>
-      {alerts && <div className="mt-6">{alerts}</div>}
-    </Section>
-  );
+/** What someone has ever done here, for their stickers. */
+async function whatTheyDid(id: string, isCoach: boolean) {
+  const one = { select: { userId: true } } as const;
+  const [joined, hosted, entered, ran, posted, scrimmage] = await Promise.all([
+    prisma.pickupPlayer.findFirst({ where: { userId: id }, ...one }),
+    prisma.pickupGame.findFirst({ where: { hostId: id }, select: { id: true } }),
+    prisma.tournamentEntry.findFirst({ where: { userId: id }, ...one }),
+    prisma.tournament.findFirst({ where: { coachId: id }, select: { id: true } }),
+    isCoach ? prisma.post.findFirst({ where: { coachUserId: id }, select: { id: true } }) : null,
+    isCoach ? prisma.scrimmage.findFirst({ where: { coachId: id }, select: { id: true } }) : null,
+  ]);
+  return { game: isCoach ? !!(posted || scrimmage) : !!(joined || hosted), tournament: !!(entered || ran) };
 }
 
-async function Players({ region, sees }: { region?: string; sees: boolean }) {
-  const found = await firstFound([...(region ? [{ region }] : []), {}], (f) => listPlayers(f, sees));
-  if (!found) return null;
-  return (
-    <Section
-      title={`New players in ${found.filters.region ?? 'Southern California'}`}
-      more={{ href: listUrl('/players', found.filters), label: found.total > 3 ? `See all ${found.total}` : 'Search players' }}
-    >
-      <ul className="grid gap-2.5 sm:grid-cols-3 sm:gap-5">
-        {found.items.slice(0, 3).map((player) => (
-          <li key={player.userId}>
-            <PlayerCard player={player} linked={sees} as="p" />
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-async function Tournaments({ region, going }: { region?: string; going: Set<string> }) {
-  const found = await firstFound([...(region ? [{ region }] : []), {}], listTournaments);
-  const items = found?.items.filter((t) => !going.has(t.id)).slice(0, 3) ?? [];
-  if (!found || !items.length) return null;
-  return (
-    <Section
-      title={`Tournaments in ${found.filters.region ?? 'Southern California'}`}
-      more={{ href: listUrl('/tournaments', found.filters), label: `See all ${found.total}` }}
-    >
-      <ul className={`${POST_LIST} ${SHORT}`}>
-        {items.map((t) => (
-          <li key={t.id}>
-            <TournamentRow tournament={t} as="h3" />
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-function ProfilePrompt({ hidden, missing, isCoach, child }: { hidden: boolean; missing: string[]; isCoach: boolean; child?: string }) {
-  const whose = child ? `${child}’s` : 'your';
-  return (
-    <Section title={hidden ? `${child ? whose : 'Your'} profile is hidden` : `Finish ${whose} profile`}>
-      <p>
-        {hidden
-          ? `Nobody can find ${child ?? 'you'} until you turn it back on under “Who can find ${child ?? 'you'}”.`
-          : `Still missing: ${missing.join(', ')}. ${isCoach ? 'Players' : 'Coaches'} look at this before they write to you.`}
-      </p>
-      <Link href="/profile" className="btn-outline mt-4">
-        {hidden ? 'Open the profile' : 'Fill it in'}
-      </Link>
-    </Section>
-  );
-}
-
-const ACTIONS = {
-  COACH: [
-    { href: '/posts/create', label: 'Post an open spot' },
-    { href: '/scrimmages/create', label: 'Post a scrimmage' },
-  ],
-  PLAYER: [
-    { href: '/pickup/create', label: 'Post a pickup game' },
-    { href: '/coaches', label: 'Find coaches' },
-  ],
+const hello = () => {
+  const hour = pacificHour();
+  return hour < 4 ? 'Evening' : hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening';
 };
 
-/** Where members land after signing in. */
+/** Where members land, however they get here. next.config.js sends them on from the front page. */
 export default async function MemberHome() {
+  // Their cookie is still here but the account isn't, so signing in would go nowhere. The front page can help them.
+  if (!(await getSession())?.user && (await cookies()).getAll().some((c) => c.name.endsWith('next-auth.session-token'))) redirect('/about');
   const user = await requireUser('/home');
   const isCoach = user.role === 'COACH';
   const verified = !!user.emailVerified;
   const sees = seesPlayers({ user });
   // For a parent, everything here is about the child they have open.
   const child = user.children?.find((c) => c.id === user.id)?.name;
-  const [coach, player, alert, fixtures, conversations] = await Promise.all([
+  const [coach, player, alert, fixtures, conversations, play, did] = await Promise.all([
     isCoach ? getOwnCoach(user.id) : null,
     isCoach ? null : getOwnPlayer(user.id),
     isCoach ? null : getAlert(user.id),
     listFixtures(user, child),
     listConversations(user),
+    getPlay(user.id),
+    whatTheyDid(user.id, isCoach),
   ]);
   const profile = coach ?? player;
   const region = regionByName(profile?.region);
   const firstName = profile?.firstName?.trim();
+  const wall = await getWall({ viewer: user, sees, region: region?.name, player, skip: new Set(fixtures.map((f) => f.id)) });
 
   const missing = missingFrom(coach, player);
-  const unfinished = verified && !!profile && (!profile.isPublic || missing.length > 0);
+  const parts = isCoach ? 5 : 7;
   // Unread first, otherwise newest first as they came.
   const inbox = [...conversations].sort((a, b) => Number(isUnread(b, user.id)) - Number(isUnread(a, user.id)));
+  const unread = inbox.filter((c) => isUnread(c, user.id));
+  const writer = unread[0]?.participants.find((p) => p.userId !== user.id)?.user;
 
   const next = fixtures.find((f) => f.at && !f.cancelled);
   const later = fixtures.filter((f) => f !== next);
-  const [first, second] = ACTIONS[isCoach ? 'COACH' : 'PLAYER'];
+  const done: Done = {
+    ...did,
+    profile: !!profile && !missing.length,
+    region: region ? { name: region.name, photo: regionPhoto(region.slug) ?? 'field' } : null,
+  };
+  const first = isCoach ? { href: '/posts/create', label: 'Post an open spot' } : { href: '/pickup/create', label: 'Post a pickup game' };
 
   return (
-    <>
-      <PageHeader
-        title={child ? `Next up for ${child}` : firstName ? `Hi ${firstName}` : 'Welcome'}
+    // Starts over when a parent opens another child, or when the page loads again with what was saved.
+    <PlayProvider key={[user.id, play.goals, play.saves].join()} start={play}>
+      <Kickoff
+        hello={child ? `${child}’s turn` : firstName ? `${hello()}, ${firstName}` : `${hello()}!`}
+        name={child ?? firstName ?? 'You'}
+        stripe={region?.kit.body ?? '#1A56DB'}
         above={user.children && <ChildSwitch kids={user.children} current={user.id} />}
-        photo={regionPhoto(region?.slug) ?? 'drone'}
-        flat
-        actions={
-          verified && (
-            <>
-              {/* The bib is already on the date when there is one. */}
-              <Link href={first.href} className={next ? 'btn-ghost' : 'btn-bib'}>
-                {first.label}
-              </Link>
-              <Link href={second.href} className="btn-ghost max-sm:hidden">
-                {second.label}
-              </Link>
-            </>
-          )
-        }
-      >
-        {next?.at ? (
-          <NextUp fixture={next} at={next.at} />
-        ) : (
-          <p>
-            {child
-              ? `Nothing on the calendar yet. Pickup games and tournaments you join for ${child} show up here.`
-              : isCoach
-              ? 'Nothing on your calendar yet. Tryouts, scrimmages and tournaments you post or join show up here.'
-              : 'Nothing on your calendar yet. Pickup games and tournaments you join show up here.'}
-          </p>
-        )}
-      </PageHeader>
+      />
 
-      <div className="page pb-16 pt-8 sm:pt-12">
-        {!verified && (
-          <div className="mb-8">
-            <VerifyNotice>Verify your email to fill in your profile, appear in the directory and send messages.</VerifyNotice>
+      <div className="page relative z-30 -mt-6 grid gap-3 sm:-mt-10 sm:grid-cols-2 sm:gap-4 lg:-mt-14 lg:grid-cols-[1.35fr_1fr_1fr]">
+        <div className="sm:max-lg:col-span-2">
+          {next?.at ? (
+            <Ticket fixture={next} at={next.at} />
+          ) : (
+            <BlankTicket
+              line={
+                isCoach
+                  ? 'Tryouts, scrimmages and tournaments you post or join show up here.'
+                  : `Pickup games and tournaments ${child ? `you join for ${child}` : 'you join'} show up here.`
+              }
+              action={verified ? first : { href: '/pickup', label: 'See pickup games' }}
+            />
+          )}
+        </div>
+        <Streak />
+        {unread.length > 0 && writer ? (
+          <UnreadTile count={unread.length} from={memberName(writer)} />
+        ) : verified && profile && !profile.isPublic ? (
+          <ProfileTile done={parts - missing.length} of={parts} line={`It’s hidden, so nobody can find ${child ?? 'you'}.`} action="Show it" />
+        ) : verified && missing.length > 0 ? (
+          <ProfileTile
+            done={parts - missing.length}
+            of={parts}
+            line={`${isCoach ? 'Players' : 'Coaches'} look here before they write.`}
+            action={`Add ${child ? `${child}’s` : 'your'} ${missing[0]}`}
+          />
+        ) : (
+          <StickerTile done={done} isCoach={isCoach} />
+        )}
+      </div>
+
+      <div className="page space-y-12 pb-14 pt-8 sm:space-y-16 sm:pb-20 sm:pt-12">
+        {(!verified || !sees) && (
+          <div>
+            {verified ? <WaitingNotice /> : <VerifyNotice>Verify your email to fill in your profile, appear in the directory and send messages.</VerifyNotice>}
           </div>
         )}
-        {verified && !sees && (
-          <div className="mb-8">
-            <WaitingNotice />
-          </div>
-        )}
-        <div className="grid gap-x-16 gap-y-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="min-w-0 space-y-10 sm:space-y-12">
+
+        {isCoach && verified && <Players region={region?.name} sees={sees} />}
+
+        <section>
+          <Posters
+            wall={wall}
+            own={
+              isCoach
+                ? { href: '/posts/create', title: 'Need a player?', line: 'Post a tryout or a guest spot.' }
+                : { href: '/pickup/create', title: 'Start your own', line: 'Post a pickup game and see who’s in.' }
+            }
+          />
+        </section>
+
+        {(later.length > 0 || inbox.length > 0 || (!isCoach && verified)) && (
+          <div className="grid grid-cols-1 gap-x-14 gap-y-12 lg:grid-cols-2 lg:[&>:only-child]:col-span-2">
             {later.length > 0 && (
-              <Section
-                title={next ? 'After that' : 'Your games'}
-                more={{ href: '/profile/posts', label: 'See all' }}
-              >
+              <Section title={next ? 'After that' : 'Your games'} more={{ href: '/profile/posts', label: 'See all' }}>
                 <ul className={`${POST_LIST} ${SHORT}`}>
                   {later.slice(0, 3).map((fixture) => (
                     <li key={fixture.id}>
@@ -309,49 +224,28 @@ export default async function MemberHome() {
                 </ul>
               </Section>
             )}
-            {isCoach ? (
-              <>
-                {verified && <Players region={region?.name} sees={sees} />}
-                <Tournaments region={region?.name} going={new Set(fixtures.map((f) => f.id))} />
-              </>
-            ) : (
-              <Tryouts
-                player={player}
-                alerts={
-                  verified && (
-                    <TryoutAlerts
-                      // Starts over when a parent opens another child, or once it's saved.
-                      key={[user.id, alert?.ageGroup, alert?.gender, alert?.region].join()}
-                      saved={alert}
-                      start={{ ageGroup: player?.ageGroup ?? '', gender: player?.gender ?? '', region: region?.name ?? '' }}
-                      email={user.email}
-                      season={currentSeason() + 1}
-                    />
-                  )
-                }
-              />
-            )}
-          </div>
-
-          {/* On a phone these come first: a message or a gap in the profile is waiting on you. */}
-          <aside className={`order-first min-w-0 space-y-10 lg:order-none ${inbox.length || unfinished ? '' : 'max-lg:hidden'}`}>
-            {inbox.length > 0 ? (
+            {inbox.length > 0 && (
               <Section title="Messages" more={{ href: '/profile/messages', label: 'See all' }}>
                 <ConversationList conversations={inbox.slice(0, 3)} userId={user.id} className={SHORT} />
               </Section>
-            ) : (
-              sees && (
-                <Section title="Messages" className="max-lg:hidden">
-                  <p className="border-t border-socal-line pt-4 text-socal-slate">
-                    None yet. Open {isCoach ? 'a player’s' : 'a coach’s'} page to write first.
-                  </p>
-                </Section>
-              )
             )}
-            {unfinished && <ProfilePrompt hidden={!profile.isPublic} missing={missing} isCoach={isCoach} child={child} />}
-          </aside>
-        </div>
+            {!isCoach && verified && (
+              <TryoutAlerts
+                wide={!later.length && !inbox.length}
+                // Starts over when a parent opens another child, or once it's saved.
+                key={[user.id, alert?.ageGroup, alert?.gender, alert?.region].join()}
+                saved={alert}
+                start={{ ageGroup: player?.ageGroup ?? '', gender: player?.gender ?? '', region: region?.name ?? '' }}
+                email={user.email}
+                season={currentSeason() + 1}
+              />
+            )}
+          </div>
+        )}
       </div>
-    </>
+
+      <Album done={done} isCoach={isCoach} />
+      <NewSticker done={done} isCoach={isCoach} />
+    </PlayProvider>
   );
 }

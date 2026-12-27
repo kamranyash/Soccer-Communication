@@ -239,3 +239,85 @@ a:focus-visible .peek {
     animation: joins 420ms ease-out;
   }
 }
+
+/* The member's home page. A number or a ball that has just changed. */
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+}
+
+/* What the crowd shouts after a shot. */
+@keyframes shout {
+  from {
+    opacity: 0;
+    transform: scale(0.45) rotate(-9deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-3deg);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}
+
+/* Posters going up one after another. */
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem) rotate(2deg);
+  }
+}
+
+/* A new sticker, slapped on. */
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(6rem) rotate(7deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.6rem) rotate(-2deg);
+  }
+}
+
+.pop {
+  display: inline-block;
+}
+.shout {
+  transform: rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop {
+    animation: pop 380ms ease-out;
+  }
+  .shout {
+    animation: shout 340ms ease-out;
+  }
+  .wall > li {
+    animation: hang 420ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+  .stick {
+    animation: stick 480ms ease-out;
+  }
+}
+
+/* A torn-off ticket: a half circle out of the top and bottom where the stub starts. */
+.ticket {
+  --stub: 7.25rem;
+  border-radius: 0.5rem;
+  -webkit-mask: radial-gradient(circle 0.7rem at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.7rem at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 0.7rem at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.7rem at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 640px) {
+  .ticket {
+    --stub: 8.5rem;
+  }
+}

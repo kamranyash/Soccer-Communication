@@ -16,6 +16,7 @@ export default function TryoutAlerts({
   start,
   email,
   season,
+  wide = false,
 }: {
   /** What they get now, or null when the emails are off. */
   saved: Wanted | null;
@@ -24,6 +25,8 @@ export default function TryoutAlerts({
   email: string;
   /** The season clubs are picking teams for. */
   season: number;
+  /** It has the whole width of the page on a computer, not half of it. */
+  wide?: boolean;
 }) {
   const router = useRouter();
   const [changing, setChanging] = useState(false);
@@ -82,10 +85,10 @@ export default function TryoutAlerts({
     >
       <h3 className="text-subheading">Get new tryouts by email</h3>
       <p className="mt-1.5 leading-snug text-socal-slate">One email on days something new fits. Nothing on the other days.</p>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_1.5fr]">
+      <div className={`mt-4 grid grid-cols-2 gap-3 ${wide ? 'sm:grid-cols-[1fr_1fr_1.5fr]' : 'sm:max-lg:grid-cols-[1fr_1fr_1.5fr]'}`}>
         <SelectField label="Age group" name="ageGroup" required options={TRYOUT_AGES} placeholder="Choose" value={age} onChange={(e) => setAge(e.target.value)} />
         <SelectField label="Looking for" name="gender" required options={SIDE_CHOICES} placeholder="Choose" defaultValue={from.gender} />
-        <SelectField label="Region" name="region" required options={REGION_NAMES} placeholder="Choose" defaultValue={from.region} wrapperClassName="col-span-2 sm:col-span-1" />
+        <SelectField label="Region" name="region" required options={REGION_NAMES} placeholder="Choose" defaultValue={from.region} wrapperClassName={`col-span-2 ${wide ? 'sm:col-span-1' : 'sm:max-lg:col-span-1'}`} />
       </div>
       <p className="mt-3 leading-snug text-socal-slate">
         Go by the age group for {seasonName(season)}.{TRYOUT_AGES.includes(age) && ` ${age} is born ${birthRange(age, season)}.`}

@@ -179,3 +179,14 @@ CREATE TABLE IF NOT EXISTS "RateLimit" (
     CONSTRAINT "RateLimit_pkey" PRIMARY KEY ("key")
 );
 CREATE INDEX IF NOT EXISTS "RateLimit_resetsAt_idx" ON "RateLimit"("resetsAt");
+
+-- The game on the home page: how each day went.
+CREATE TABLE IF NOT EXISTS "PlayDay" (
+    "userId" TEXT NOT NULL,
+    "day" TEXT NOT NULL,
+    "goals" INTEGER NOT NULL DEFAULT 0,
+    "saves" INTEGER NOT NULL DEFAULT 0,
+    "best" INTEGER NOT NULL DEFAULT 0,
+    CONSTRAINT "PlayDay_pkey" PRIMARY KEY ("userId","day"),
+    CONSTRAINT "PlayDay_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);

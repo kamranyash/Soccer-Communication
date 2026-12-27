@@ -2,11 +2,11 @@ import 'server-only';
 import { headcount, isOn } from '@/components/game-cards';
 import { dateNote } from '@/components/cards';
 import { formatDate, formatDay, formatMonth, formatTime, formatWeekday, joinParts } from './format';
-import { listGames } from './games';
+import { listGames, type Game } from './games';
 import { listingPath, listingTitle, nextSession, sessionDate } from './listings';
 import { listSpots, type Spot } from './queries';
 import { dayOf, whoFor } from './tournament-dates';
-import { listTournaments } from './tournaments';
+import { listTournaments, type TournamentCard } from './tournaments';
 
 export type Kind = 'pickup' | 'tryout' | 'tournament';
 
@@ -33,12 +33,14 @@ function tile(date: Date | null, note?: string) {
     : { at: Infinity, weekday: 'Ask for', day: '?', month: 'the date' };
 }
 
-function fromSpot(spot: Spot) {
+export function fromSpot(spot: Spot) {
+  const kind = 'tryout' as const;
   if (spot.kind === 'listing') {
     const next = nextSession(spot);
     const date = sessionDate(next);
     return {
       ...tile(date, dateNote(spot)),
+      kind,
       id: spot.id,
       href: listingPath(spot),
       label: 'Tryout',
@@ -49,6 +51,7 @@ function fromSpot(spot: Spot) {
   }
   return {
     ...tile(spot.date),
+    kind,
     id: spot.id,
     href: `/posts/${spot.id}`,
     label: spot.type === 'GUEST_PLAYER' ? 'Guest player needed' : 'Tryout',
@@ -58,31 +61,35 @@ function fromSpot(spot: Spot) {
   };
 }
 
+export const fromGame = (g: Game) => ({
+  ...tile(g.startsAt, isOn(g) ? 'On now' : undefined),
+  kind: 'pickup' as const,
+  id: g.id,
+  href: `/pickup/${g.id}`,
+  label: `Pickup, ${headcount(g).toLowerCase()}`,
+  title: `Pickup in ${g.city}`,
+  line: `${g.ages}, ${g.level.toLowerCase()}`,
+  where: joinParts(formatTime(g.startsAt), g.region).join(', '),
+});
+
+export const fromTournament = (t: TournamentCard) => ({
+  ...tile(dayOf(t.starts)),
+  kind: 'tournament' as const,
+  id: t.id,
+  href: `/tournaments/${t.id}`,
+  label: 'Tournament',
+  title: t.name,
+  line: whoFor(t) ?? '',
+  where: joinParts(t.starts === t.ends ? null : `Until ${formatDay(dayOf(t.ends))}`, t.region).join(', '),
+});
+
 /** What's coming up of everything, and how much there is. */
 export async function whatsOn() {
   const [spots, games, tournaments] = await Promise.all([listSpots({}, 500), listGames({}, null), listTournaments({})]);
   const lists = {
-    pickup: games.items.slice(0, SHOWN).map((g) => ({
-      ...tile(g.startsAt, isOn(g) ? 'On now' : undefined),
-      kind: 'pickup' as const,
-      id: g.id,
-      href: `/pickup/${g.id}`,
-      label: `Pickup, ${headcount(g).toLowerCase()}`,
-      title: `Pickup in ${g.city}`,
-      line: `${g.ages}, ${g.level.toLowerCase()}`,
-      where: joinParts(formatTime(g.startsAt), g.region).join(', '),
-    })),
-    tryout: spots.items.slice(0, SHOWN).map((s) => ({ ...fromSpot(s), kind: 'tryout' as const })),
-    tournament: tournaments.items.slice(0, SHOWN).map((t) => ({
-      ...tile(dayOf(t.starts)),
-      kind: 'tournament' as const,
-      id: t.id,
-      href: `/tournaments/${t.id}`,
-      label: 'Tournament',
-      title: t.name,
-      line: whoFor(t) ?? '',
-      where: joinParts(t.starts === t.ends ? null : `Until ${formatDay(dayOf(t.ends))}`, t.region).join(', '),
-    })),
+    pickup: games.items.slice(0, SHOWN).map(fromGame),
+    tryout: spots.items.slice(0, SHOWN).map(fromSpot),
+    tournament: tournaments.items.slice(0, SHOWN).map(fromTournament),
   };
   // Tryouts outnumber the rest by far, so the others get their places first.
   const others = [...lists.pickup.slice(0, 2), ...lists.tournament.slice(0, 2)];

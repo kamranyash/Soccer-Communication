@@ -59,6 +59,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // However members get here (a bookmark, a search, the icon on their phone), they land on their own home page.
+      // The front page is made ahead of time and is the same for everyone, so this can't wait until it renders.
+      ...SIGNED_IN.map((key) => ({ source: '/', has: [{ type: 'cookie', key }], destination: '/home', permanent: false })),
       // Moved under the profile in December 2026.
       { source: '/messages/:id*', destination: '/profile/messages/:id*', permanent: false },
       { source: '/profile/edit', destination: '/profile', permanent: false },

@@ -63,6 +63,7 @@ model User {
   tournaments        Tournament[]
   tournamentEntries  TournamentEntry[]
   tryoutAlert        TryoutAlert?
+  playDays           PlayDay[]
   admin              Admin?
   blocked            Block[]                   @relation("Blocker")
   blockedBy          Block[]                   @relation("Blocked")
@@ -333,6 +334,19 @@ model TryoutAlert {
   since    DateTime
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// How someone did against the bear in one day, in the game on their home page. Only they see it. /privacy says so.
+model PlayDay {
+  userId String
+  day    String // YYYY-MM-DD, Pacific
+  goals  Int    @default(0)
+  saves  Int    @default(0) // By the bear
+  best   Int    @default(0) // Most goals in a row
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day])
 }
 
 /// When each tryout in data/tryouts.json was first seen on the live site, so alerts know what's new.
