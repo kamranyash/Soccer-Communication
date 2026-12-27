@@ -9,6 +9,7 @@ import FamilyCard from '@/components/front/FamilyCard';
 import PickupField from '@/components/front/PickupField';
 import RegionStrips from '@/components/front/RegionStrips';
 import WhatsOn from '@/components/front/WhatsOn';
+import { founderRef } from '@/lib/founder';
 import { openGraph } from '@/lib/metadata';
 import { PHOTOS, photoSrc } from '@/lib/photos';
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
@@ -79,6 +80,7 @@ export default async function Home() {
               description: SITE_DESCRIPTION,
               email: SUPPORT_EMAIL,
               sameAs: [INSTAGRAM_URL],
+              founder: founderRef,
               areaServed: { '@type': 'Place', name: 'Southern California' },
             },
             {

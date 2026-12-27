@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
+import { FOUNDER } from '@/lib/founder';
 import { openGraph } from '@/lib/metadata';
 import { SUPPORT_EMAIL } from '@/lib/site';
 import ContactForm from './ContactForm';
@@ -30,7 +32,12 @@ export default function ContactPage() {
               {SUPPORT_EMAIL}
             </a>
           </p>
-          <p className="mt-1 text-socal-slate">Contact person: Kamran Yashouafar</p>
+          <p className="mt-1 text-socal-slate">
+            Contact person:{' '}
+            <Link href={FOUNDER.path} className="link">
+              {FOUNDER.name}
+            </Link>
+          </p>
         </aside>
       </div>
     </>

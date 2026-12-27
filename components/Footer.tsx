@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ARTICLES, articlePath } from '@/lib/articles';
 import { BEAR_INK, BEAR_YELLOW } from '@/lib/bear';
+import { FOUNDER } from '@/lib/founder';
 import { GUIDES } from '@/lib/guides';
 import { REGIONS } from '@/lib/options';
 import { INSTAGRAM_URL, SITE_NAME, SUPPORT_EMAIL } from '@/lib/site';
@@ -39,6 +40,7 @@ const COLUMNS = [
 ];
 
 const SMALL_PRINT = [
+  { href: FOUNDER.path, label: 'Founder' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },

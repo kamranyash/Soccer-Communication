@@ -17,7 +17,7 @@ import { today } from './tournament-dates';
  */
 
 const PAGES = new Set([
-  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/guides', '/articles', '/contact',
+  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/guides', '/articles', '/founder', '/contact',
   '/privacy', '/terms', '/photo-credits', '/auth/signin', '/auth/signup',
   ...GUIDES.map((g) => `/guides/${g.slug}`),
   ...ARTICLES.map(articlePath),
