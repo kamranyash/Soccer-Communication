@@ -40,11 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     joinParts(`${t.name}: ${daysLabel(t.starts, t.ends)}, ${t.place ?? t.region}.`, whoFor(t) && `${whoFor(t)}.`, t.note).join(' ')
   );
   const url = `/tournaments/${t.id}`;
+  // Drop the default image so opengraph-image.tsx in this folder is used.
+  const { images: _default, ...og } = openGraph({ title, description, url });
   return {
     title: pageTitle(title),
     description,
     alternates: { canonical: url },
-    openGraph: openGraph({ title, description, url }),
+    openGraph: og,
     ...(t.ends < today() && { robots: { index: false, follow: true } }),
   };
 }

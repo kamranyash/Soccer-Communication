@@ -1,5 +1,6 @@
 import { listingPath, listingTitle, sessionDate, type Listing, type Session } from './listings';
 import { SITE_NAME, SITE_URL } from './site';
+import { whoFor } from './tournament-dates';
 
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
@@ -47,6 +48,7 @@ const event = {
 export function listingEvents(listing: Listing, sessions: Session[]) {
   if (listing.starts !== 'on') return [];
   const url = `${SITE_URL}${listingPath(listing)}`;
+  const club = { '@type': 'SportsOrganization', name: listing.club, url: new URL(listing.url).origin };
   return sessions.flatMap((s) =>
     s.place
       ? [
@@ -59,7 +61,8 @@ export function listingEvents(listing: Listing, sessions: Session[]) {
             url,
             image: `${url}/opengraph-image`,
             location: place(s.place),
-            organizer: { '@type': 'SportsOrganization', name: listing.club, url: new URL(listing.url).origin },
+            organizer: club,
+            performer: club,
           },
         ]
       : []
@@ -76,6 +79,11 @@ export function tryoutEvent(post: {
   club: string | null;
   coachUserId: string;
 }) {
+  const club = {
+    '@type': 'SportsOrganization',
+    name: post.club || SITE_NAME,
+    url: `${SITE_URL}/coaches/${post.coachUserId}`,
+  };
   return {
     ...event,
     name: post.title,
@@ -84,12 +92,16 @@ export function tryoutEvent(post: {
     url: `${SITE_URL}/posts/${post.id}`,
     image: `${SITE_URL}/posts/${post.id}/opengraph-image`,
     location: place(post.location),
-    organizer: {
-      '@type': 'SportsOrganization',
-      name: post.club || SITE_NAME,
-      url: `${SITE_URL}/coaches/${post.coachUserId}`,
-    },
+    organizer: club,
+    performer: club,
   };
+}
+
+/** "$460 to $560 a team" is 460, since Google asks for the lowest price. Null for a fee in any other words. */
+function lowestFee(fee: string | null) {
+  if (/^free\.?$/i.test(fee ?? '')) return 0;
+  const price = fee?.match(/^\$(\d[\d,]*(?:\.\d\d)?)(?: to \$\d[\d,]*(?:\.\d\d)?)?(?: (?:a|per) team)?$/)?.[1];
+  return price ? Number(price.replaceAll(',', '')) : null;
 }
 
 export function tournamentEvent(t: {
@@ -98,11 +110,20 @@ export function tournamentEvent(t: {
   host: string | null;
   starts: string;
   ends: string;
+  ages: string[] | null;
+  gender: string | null;
   place: string | null;
   region: string;
+  fee: string | null;
+  deadline: string | null;
   note: string | null;
+  url: string | null;
+  coachId?: string;
 }) {
   const url = `${SITE_URL}/tournaments/${t.id}`;
+  const hostUrl = t.coachId ? `${SITE_URL}/coaches/${t.coachId}` : t.url;
+  const price = lowestFee(t.fee);
+  const who = whoFor(t);
   return {
     ...event,
     name: t.name,
@@ -110,7 +131,19 @@ export function tournamentEvent(t: {
     startDate: t.starts,
     endDate: t.ends,
     url,
+    image: `${url}/opengraph-image`,
     location: place(t.place ?? `${t.region}, Southern California`),
-    ...(t.host && { organizer: { '@type': 'SportsOrganization', name: t.host } }),
+    ...(t.host && { organizer: { '@type': 'SportsOrganization', name: t.host, ...(hostUrl && { url: hostUrl }) } }),
+    performer: { '@type': 'SportsTeam', name: who ? `Youth soccer teams, ${who}` : 'Youth soccer teams' },
+    // No availability or on-sale date: we don't know when a host opens sign-ups or runs out of room.
+    ...(price !== null && {
+      offers: {
+        '@type': 'Offer',
+        price,
+        priceCurrency: 'USD',
+        url: t.url ?? url,
+        ...(t.deadline && { validThrough: t.deadline }),
+      },
+    }),
   };
 }
