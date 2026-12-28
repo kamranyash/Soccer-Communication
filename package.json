@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && prisma db execute --file prisma/additions.sql --schema prisma/schema.prisma && next build --webpack",
-    "postbuild": "prisma migrate deploy",
     "start": "next start",
     "lint": "eslint .",
     "db:push": "prisma db push",
