@@ -1,0 +1,64 @@
+{
+  "title": "Is soccer canceled for rain? Southern California rules",
+  "description": "Rain alone doesn’t cancel a youth soccer game. Who closes the field, what lightning changes, and when a stopped game counts in SOCAL, Coast and State Cup.",
+  "intro": "Usually not. Plan to play until the league or the field’s owner says it’s closed. Thunder or lightning is different: everyone leaves, and the wait is at least 30 minutes.",
+  "topic": "Leagues",
+  "photo": "net",
+  "published": "2026-12-28",
+  "body": [
+    "Coast Soccer League and Cal South State Cup both put it in their rules: in bad weather, teams should assume the game is on unless they’re officially told otherwise. A wet forecast on Friday isn’t a cancellation, and neither is a group text from another parent.",
+    { "h2": "Who makes the call" },
+    "The owner of the field goes first. That might be a city, a school district or a park. If they close it, nobody plays, however blue the sky is by kickoff.",
+    "If the field is open, the referee decides whether it’s safe. State Cup is an exception. There, the person running the cup and the field’s owner decide if weather stops a game.",
+    { "h2": "Why a field is closed on a sunny day" },
+    "Wet grass needs time. LAFC So Cal Youth’s rec league says most of its cancellations come from heavy rain the night before, not from the weather at game time. One school field it uses is off limits for 48 hours after rain.",
+    { "h2": "Where to check" },
+    {
+      "list": [
+        "**Your team’s messages.** Coast warns that news of a different field can come as late as the morning of the game.",
+        "**The league.** Coast shows closed fields on its weather page and in its app.",
+        "**The city.** Irvine updates field conditions by 3 p.m. on weekdays for youth sports, and from 7:30 a.m. on weekends. You can sign up for its email alerts. Fields on school property are listed by the school district instead."
+      ]
+    },
+    "Check your own game, not the one before it. Under Coast’s rules, a canceled 8 a.m. game doesn’t cancel the 10 a.m. game on the same field.",
+    { "h2": "Thunder and lightning" },
+    "This part isn’t a judgment call. U.S. Soccer’s safety guidelines say no place outside is safe when a thunderstorm is in the area.",
+    {
+      "steps": [
+        "Stop and leave the field. The National Weather Service says that if you can hear thunder, the storm is probably within ten miles.",
+        "Get inside a real building, or a hard-topped car with the windows closed. Dugouts, sheds and rain shelters aren’t safe.",
+        "Wait 30 minutes after the last thunder or lightning. Every new flash or rumble starts the clock again."
+      ]
+    },
+    "If lightning hits someone, call 911. They don’t carry a charge, so it’s safe to touch them and start CPR if they need it.",
+    { "h2": "Does a stopped game count" },
+    "Halftime is the line to remember. The details depend on who runs the game.",
+    {
+      "table": {
+        "head": ["Competition", "Stopped in the first half", "Stopped in the second half"],
+        "rows": [
+          ["SOCAL (2026/27)", "May be replayed from the start. The league decides", "May count as complete. The league decides"],
+          ["Coast (fall 2026)", "Replayed from the start", "Counts as a full game"],
+          ["Cal South State Cup (2026)", "Replayed from the start, though some early-round games may not be", "Counts, unless the cup’s coordinator says otherwise"]
+        ]
+      }
+    },
+    "In SOCAL, the referee can end a game for bad weather but can’t declare a winner or order a replay. Only the league can. Coast and State Cup also make exceptions if a team misuses the rule.",
+    { "h2": "Two things that catch families out" },
+    "A rainout doesn’t clear a red card. In SOCAL, a player who was due to sit out a rained-out game sits out the next one instead.",
+    "Tournament money may not come back either. Cal South’s 2026 Winter Classic gave no refunds for weather once its deadline had passed. Read the refund rule before you pay for any [tournament](/tournaments), and before you book a hotel.",
+    { "h2": "If it feels unsafe to you" },
+    "You can take your child off the field. LAFC So Cal Youth tells parents not to hesitate, and says there’s no penalty for it. In another league, tell the coach first so the team isn’t caught short."
+  ],
+  "sources": [
+    { "name": "SOCAL Soccer League Handbook, 2026/27", "url": "https://docs.google.com/document/d/1YFsz467E0DVdZwOfTE2D0724YaDWQIaoiSIr1aA3VjU/edit" },
+    { "name": "Coast Soccer League rules, fall 2026 (PDF)", "url": "https://www.coastsoccer.com/CSL-rules-2026.pdf" },
+    { "name": "Coast Soccer League: weather and field status", "url": "https://www.coastsoccer.com/info/weather.html" },
+    { "name": "Cal South State Cup rules, 2026 (PDF)", "url": "https://calsouth.com/wp-content/uploads/2026/01/2026_StateCup_Rules.pdf" },
+    { "name": "Cal South Winter Classic rules, 2026 (PDF)", "url": "https://calsouth.com/wp-content/uploads/2025/10/2026_CS_Winter_Classic_Tournament_Rules_FINAL.pdf" },
+    { "name": "U.S. Soccer Recognize to Recover: lightning and severe weather", "url": "https://www.recognizetorecover.org/environmental" },
+    { "name": "National Weather Service: lightning and outdoor sports", "url": "https://www.weather.gov/safety/lightning-sports" },
+    { "name": "LAFC So Cal Youth: field status and weather policy", "url": "https://lafcsocalyouth.org/recreational/field-status-open-closed" },
+    { "name": "City of Irvine: field conditions", "url": "https://cityofirvine.gov/node/1926" }
+  ]
+}
