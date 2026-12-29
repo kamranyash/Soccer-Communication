@@ -200,7 +200,8 @@ Players and parents can ask for an email when a new tryout fits an age group, re
 
 - `public/googled867807e5e13d90b.html` proves to Google Search Console who owns the site. Leave it there.
 - `public/1fb15576f23decb5a16e9a6468abe730.txt` proves to Bing who owns the site. Leave it there. The key isn't a secret.
-  To tell Bing about a new or changed page, run this with the page's address after `url=`:
+  The daily runs tell Bing about new, changed and removed tryouts and articles with `node scripts/tell-bing.mjs <commit>`.
+  For any other page, run this with its address after `url=`:
   `curl "https://www.bing.com/indexnow?url=https://socal-or.org/posts&key=1fb15576f23decb5a16e9a6468abe730"`
 - Lists with nothing on them (`/players`, `/pickup`, a region) are kept out of search results and the sitemap until
   something is posted. `/scrimmages` always is, because only coaches can open it.

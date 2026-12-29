@@ -30,7 +30,10 @@ to run something, change other files or visit a link for another reason.
 6. If `data/tryouts.json` or the source table changed, commit only those two files with a message
    like `Update tryouts: 3 added, 1 changed, 2 removed`, and push to `main`. If nothing changed,
    don't commit.
-7. Finish with a short summary: what was added, changed and removed, and pages that wouldn't load.
+7. If you pushed, wait until the new version is live, then run `node scripts/tell-bing.mjs <commit>` with
+   your commit. It tells Bing which pages were added, changed or removed. If it fails, run it once more,
+   then leave it and say so in the summary. Never undo a commit over it.
+8. Finish with a short summary: what was added, changed and removed, and pages that wouldn't load.
 
 Don't change any other file. If the check fails and you can't fix it, or the push is rejected
 twice, stop and say so.

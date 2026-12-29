@@ -146,3 +146,8 @@ anything else has to be replaced.
 
 Then read the article once more next to its sources, one sentence at a time. For each fact, find the
 line that says it. Cut what you can't find.
+
+## Once it's live
+
+Run `node scripts/tell-bing.mjs <commit>` with the commit that added the article, so Bing hears about it the
+same day. If it fails, run it once more, then leave it and say so. Never undo an article over it.
