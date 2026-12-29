@@ -1,0 +1,67 @@
+{
+  "title": "How long are youth soccer games? Game length by age",
+  "description": "Youth soccer game length by age for SOCAL, Coast, Cal South State Cup, AYSO and high school, plus halftime, added time, and when a tied game keeps going.",
+  "intro": "Most club games are two halves of 25 to 30 minutes at U10, 30 at U12, 35 at U14, 40 at U16 and 45 from U17 up. Halftime is usually 10 minutes.",
+  "topic": "Rules",
+  "photo": "corner",
+  "published": "2026-12-29",
+  "body": [
+    "Those are the minutes on the referee’s watch. With halftime, a U12 league game takes about 70 minutes and a U17 game about 100, before any added time.",
+    { "h2": "Minutes in each half" },
+    {
+      "table": {
+        "head": ["Age", "SOCAL (2026/27)", "Coast (2026)", "AYSO, at most"],
+        "rows": [
+          ["U8", "30", "25", "20"],
+          ["U9 and U10", "30", "25", "25"],
+          ["U11 and U12", "30", "30", "30"],
+          ["U13 and U14", "35", "35", "35"],
+          ["U15 and U16", "40", "40", "40"],
+          ["U17 to U19", "45", "45", "45"]
+        ]
+      }
+    },
+    "From U11 up, the three agree. The gap is at the younger ages. A U10 game in SOCAL has ten more minutes of soccer than a U10 game in Coast, so a child who changes leagues may notice it.",
+    "AYSO’s numbers are limits, not promises. Its rules tell local programs to shorten both halves equally when the schedule is tight. At 6U, a half is 10 minutes at most.",
+    "Go by the team’s age group, not your child’s birthday. A U12 playing up on a U13 team plays the longer game. You can [look up an age group here](/guides/youth-soccer-age-groups).",
+    { "h2": "The youngest players may have quarters" },
+    "The U.S. Soccer chart that Cal South shares for 2026/27 has a different plan for 5U to 8U: four players a side, no goalkeepers, and four quarters of 10 minutes with 5-minute breaks. Ask your coach which way your league does it.",
+    { "h2": "High school games" },
+    "In the CIF Southern Section, varsity plays two 40-minute halves. Junior varsity and frosh-soph play two 35-minute halves.",
+    "So a 17-year-old on varsity plays ten minutes less than in a club game at the same age. If your school is in another section, check its own rules.",
+    { "h2": "Halftime" },
+    "SOCAL and Coast both set it at 10 minutes. In AYSO the referee picks something between five and ten. The Laws of the Game allow up to 15.",
+    { "h2": "Why the game is still going" },
+    "Your phone’s timer won’t match the referee’s watch. Under the Laws of the Game, the referee adds time to each half for what was lost to substitutions, injuries, time-wasting, cards and drinks breaks. The referee decides how much.",
+    "A half also can’t end in the middle of a penalty kick. It’s extended until the kick is finished.",
+    { "h2": "When the score is tied" },
+    "In a SOCAL league game, nothing more happens. The tie stands and everyone goes home. Cup games are where you can end up staying late.",
+    {
+      "list": [
+        "**Cal South State Cup (2026):** early-round games can end in a tie. After that, a tied game goes to two periods of extra time: 5 minutes each at 8U to 10U, 10 at 11U to 14U, and 15 at 15U to 19U. If it’s still tied, there are penalty kicks.",
+        "**Coast League Cup (2026):** from the round of 32 through the quarterfinals, a tie goes straight to penalty kicks. Finals have overtime first.",
+        "**High school, Southern Section:** a league can choose to play two extra 10-minute periods. In a non-league game, both coaches have to agree. If it’s still tied after that, it’s a tie."
+      ]
+    },
+    { "h2": "Cup and tournament games can be shorter" },
+    "Don’t assume a weekend event uses league times. Coast’s own League Cup lists 50 minutes in total for U8 to U12, 60 for U13 and U14, and 70 for U15 to U19. A U17 game there is 20 minutes shorter than one in the Coast season.",
+    "Every event sets its own times, so look for “game duration” in the rules of any [tournament](/tournaments) you enter. Check what happens after a tie while you’re there.",
+    { "h2": "Planning your Saturday" },
+    {
+      "steps": [
+        "Double the minutes in the table and add 10 for halftime.",
+        "Add a cushion for added time and a late start. SOCAL and Coast both give a 15-minute grace period before a league game is in trouble.",
+        "In a knockout round, leave room for extra time and penalty kicks before you promise to be anywhere else."
+      ]
+    }
+  ],
+  "sources": [
+    { "name": "SOCAL Soccer League Handbook, 2026/27", "url": "https://docs.google.com/document/d/1YFsz467E0DVdZwOfTE2D0724YaDWQIaoiSIr1aA3VjU/edit" },
+    { "name": "Coast Soccer League rules, 2026 (PDF)", "url": "https://www.coastsoccer.com/CSL-rules-2026.pdf" },
+    { "name": "AYSO Reference Book: National Rules & Regulations, November 2024 (PDF)", "url": "https://wiki.ayso.org/w/images/AYSO-Reference-Book.pdf" },
+    { "name": "Cal South: U.S. Soccer player development chart, 2026/27 (PDF)", "url": "https://calsouth.com/wp-content/uploads/2025/11/2026_27-PDI_Matrix.pdf" },
+    { "name": "Cal South State Cup rules, 2026 (PDF)", "url": "https://calsouth.com/wp-content/uploads/2026/01/2026_StateCup_Rules.pdf" },
+    { "name": "CIF Southern Section soccer rules, 2026-27 (PDF)", "url": "https://cifss.org/wp-content/uploads/2026/07/Soccer-2026-27-Blue-Book.pdf" },
+    { "name": "IFAB Laws of the Game: Law 7, the duration of the match", "url": "https://www.theifab.com/laws/latest/the-duration-of-the-match/" }
+  ]
+}
