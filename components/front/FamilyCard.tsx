@@ -19,7 +19,7 @@ export default function FamilyCard() {
 
   return (
     <div className="relative overflow-hidden rounded-2xl bg-[#3f5f2c] p-3.5 sm:p-10">
-      <Photo id="cleats" sizes="(min-width: 1024px) 60rem, 100vw" className="absolute inset-0 object-[100%_40%]" />
+      <Photo id="cleats" sizes="(min-width: 1024px) 42rem, 100vw" className="absolute inset-0 object-[100%_40%]" />
       <div className="relative max-w-md overflow-hidden rounded-2xl bg-white shadow-lift">
         <div className="on-dark bg-socal-night p-4 text-white sm:p-6">
           <div role="group" aria-label="Example children" className="flex gap-2">

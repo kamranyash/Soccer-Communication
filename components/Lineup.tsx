@@ -70,7 +70,7 @@ export default function Lineup() {
             <legend className="sr-only">Choose a position on the field</legend>
             <div className="absolute inset-0" style={{ transform: `scale(${ZOOM})` }}>
               <DrawnField />
-              <Photo id="lineup" sizes="(min-width: 1216px) 68rem, 130vw" className="relative brightness-[1.3] saturate-[1.1]" />
+              <Photo id="lineup" sizes="(min-width: 1216px) 60rem, 130vw" className="relative brightness-[1.3] saturate-[1.1]" />
             </div>
             <span
               data-roll="via"

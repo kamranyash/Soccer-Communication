@@ -98,7 +98,7 @@ export default async function Home() {
       <BallField>
         <section className="on-dark relative flex min-h-[31rem] items-start pb-40 overflow-hidden bg-[#04141c] text-white sm:min-h-[min(46rem,calc(100svh-var(--header)))]">
           <picture className="absolute inset-0">
-            <source media="(max-width: 639px)" srcSet="/photos/hero-phone-720.webp 720w, /photos/hero-phone-1080.webp 1080w" sizes="100vw" />
+            <source media="(max-width: 639px)" srcSet="/photos/hero-phone-720.webp 720w, /photos/hero-phone-800.webp 800w, /photos/hero-phone-1080.webp 1080w" sizes="100vw" />
             <img
               src={photoSrc('hero', 1400)}
               srcSet={PHOTOS.hero.widths.map((w) => `${photoSrc('hero', w)} ${w}w`).join(', ')}
