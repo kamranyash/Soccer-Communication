@@ -59,6 +59,13 @@ export function agesLabel(ages: string[]) {
 export const listingTitle = (l: Listing) =>
   [agesLabel(l.ages), l.gender?.toLowerCase(), 'tryouts'].filter(Boolean).join(' ');
 
+/** Places end with the city ("Allen Field, La Jolla"). Null if one doesn't, or if the dates are in different cities. */
+export function listingCity(l: Listing) {
+  const cities = l.sessions.map((s) => s.place?.match(/, ([^,]+)$/)?.[1]);
+  const [city] = cities;
+  return city && !/\d|field|school|center|complex/i.test(city) && cities.every((c) => c === city) ? city : null;
+}
+
 /** Goes before the date. */
 export const WHEN = { on: '', from: 'Starting ', week: 'Week of ' };
 export const timeOf = (s: Session) =>

@@ -1,7 +1,7 @@
 import { excerpt, joinParts } from '@/lib/format';
 import { ogImage, ogSize } from '@/lib/og-image';
 import { regionByName } from '@/lib/options';
-import { daysLabel } from '@/lib/tournament-dates';
+import { daysLabel, withYear } from '@/lib/tournament-dates';
 import { getTournament } from '@/lib/tournaments';
 
 export const size = ogSize;
@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   return ogImage({
     label: 'Tournament',
     region: regionByName(t.region)?.slug,
-    title: excerpt(t.name, 90),
+    title: excerpt(withYear(t), 90),
     detail: excerpt(joinParts(daysLabel(t.starts, t.ends), t.place ?? t.region).join(' · '), 100),
   });
 }

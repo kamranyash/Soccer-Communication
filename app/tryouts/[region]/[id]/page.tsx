@@ -8,11 +8,13 @@ import Notice from '@/components/Notice';
 import ShareButton from '@/components/ShareButton';
 import { dateNote, DateTile, POST_LIST, PostType, SpotCard } from '@/components/cards';
 import { Breadcrumbs } from '@/components/list-parts';
+import { clubPageFor } from '@/lib/club-pages';
 import { excerpt, formatDay, formatFullDay, formatTime, joinParts } from '@/lib/format';
 import {
   LISTINGS,
   WHEN,
   getListing,
+  listingCity,
   listingPath,
   listingTitle,
   nextSession,
@@ -56,9 +58,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ages = first === last ? first : `${first}-${last}`;
   const year = nextSession(listing).date.slice(0, 4);
   const name = `${joinParts(listing.club, ages, gender).join(' ')} Tryouts`;
+  const where = listingCity(listing) ?? region.searchName.replace(/^the /, '');
   const title = fitTitle(
-    `${name} ${year}, ${region.searchName.replace(/^the /, '')}`,
-    `${name}, ${region.searchName.replace(/^the /, '')}`,
+    `${name} ${year}, ${where}`,
+    `${name}, ${where}`,
     `${name} ${year}`,
     name
   );
@@ -80,6 +83,8 @@ export default async function ListingPage({ params }: Props) {
   const sessions = upcomingSessions(listing);
   const next = nextSession(listing);
   const site = sourceName(listing);
+  const clubPage = clubPageFor(listing);
+  const city = listingCity(listing);
   const season = currentSeason(sessionDate(next)) + 1;
   // The club's other ages first, then other clubs with the same ages.
   const fits = (s: Spot) =>
@@ -129,6 +134,7 @@ export default async function ListingPage({ params }: Props) {
               </div>
               <h1 className="mt-3 text-title [overflow-wrap:anywhere]">
                 {listing.club} {listingTitle(listing)}
+                {city && ` in ${city}`}
               </h1>
             </div>
           </div>
@@ -187,6 +193,11 @@ export default async function ListingPage({ params }: Props) {
             <div className="min-w-0">
               <h2 className="font-sans text-lg font-semibold leading-snug">{listing.club}</h2>
               <p className="text-socal-slate">{listing.region}</p>
+              {clubPage && (
+                <Link href={clubPage} className="link">
+                  All tryouts at this club
+                </Link>
+              )}
             </div>
           </div>
           <div className="mt-5 space-y-3">

@@ -51,13 +51,13 @@ twice, stop and say so.
 | Field | What goes in it |
 | --- | --- |
 | `id` | Becomes the web address, so never change it: `club-city-ages-month-year` |
-| `club` | The club's name as the club writes it |
+| `club` | The club's name as the club writes it. Spell it the same in every listing, because listings with the same name share a page under `/clubs` |
 | `ages` | Every age group, in order, `U6` to `U19` |
 | `gender` | `Boys`, `Girls`, `Boys and girls`, or `null` if the page doesn't say |
 | `levels` | Leagues the page names for these teams, using the names in `LEVELS` in `lib/options.ts`. Otherwise `[]` |
 | `region` | One of the region names in `lib/options.ts`, by where the field is |
 | `starts` | `on` for set dates, `from` for "tryouts begin", `week` for "week of" |
-| `sessions` | `date` (YYYY-MM-DD), and `start`, `end` (24-hour) and `place` (field, street, city) if given |
+| `sessions` | `date` (YYYY-MM-DD), and `start`, `end` (24-hour) and `place` (field, street, city) if given. End it with the city, because the page's title uses it |
 | `note` | Optional. One or two plain sentences in your own words, no copied text, emails or phone numbers |
 | `url` | The exact page that shows the dates |
 | `foundOn`, `checkedOn` | The date you added it, and the date you last saw it on the page |

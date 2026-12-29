@@ -25,10 +25,10 @@ export const GUIDES = [
   },
   {
     slug: 'youth-soccer-age-groups',
-    title: 'Youth soccer age groups by birth date',
+    title: 'Youth soccer age groups: chart by birth date',
     short: 'Age group chart',
     description:
-      'Find your U6 to U19 soccer age group for 2026/27 and 2027/28. Birth date chart for the new August 1 cutoff, plus field, ball and game sizes for each age.',
+      'What U6 to U19 mean in soccer, with an age chart by birth date for 2026/27 and 2027/28 under the new August 1 cutoff, plus ball and game sizes.',
     photo: 'corner',
     checked: '2026-12-24',
   },

@@ -108,6 +108,9 @@ export async function listTournaments(f: Filters): Promise<{ items: TournamentCa
   return { items: await withCounts(all.slice(skip, skip + take)), total: all.length };
 }
 
+/** Everything coming up in one region, soonest first. */
+export const listTournamentsIn = async (region: string) => withCounts((await upcoming()).filter((t) => t.region === region));
+
 /** One tournament. A coach can still open their own when it's off the list. */
 export async function getTournament(id: string, viewerId?: string): Promise<Tournament | null> {
   const found = FOUND.find((t) => t.id === id);

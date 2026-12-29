@@ -36,7 +36,7 @@ const ageTopic = (age: string): Topic => {
     label: age,
     title: `${age} soccer tryouts in Southern California`,
     description: `${age} club soccer tryouts in Los Angeles, Orange County, San Diego, the Inland Empire and Ventura. For ${seasonName(next)}, ${age} players are born ${birthRange(age, next)}.`,
-    intro: AGE_INTROS.find(([ages]) => ages.includes(age))![1],
+    intro: `${age} is for players who turn ${age.slice(1)} during the season, August to July. ${AGE_INTROS.find(([ages]) => ages.includes(age))![1]}`,
     filters: { ageGroup: age, type: 'TRYOUT' },
     facts: [
       { label: `Born, for ${seasonName(next)}`, value: birthRange(age, next) },

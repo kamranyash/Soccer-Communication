@@ -5,7 +5,7 @@ import PageHeader from '@/components/PageHeader';
 import { DateTile, POST_LIST, Row } from '@/components/cards';
 import { EmptyState, Pagination, ResultCount } from '@/components/list-parts';
 import { listMetadata, type ListProps, type readFilters } from '@/lib/list-params';
-import { REGION_NAMES, TRYOUT_AGES } from '@/lib/options';
+import { REGIONS, REGION_NAMES, TRYOUT_AGES } from '@/lib/options';
 import { dayOf, daysLabel, whoFor } from '@/lib/tournament-dates';
 import { listTournaments, type TournamentCard } from '@/lib/tournaments';
 
@@ -45,6 +45,24 @@ export function TournamentRow({ tournament: t, as }: { tournament: TournamentCar
   );
 }
 
+/** Each region's own page, as plain links. */
+export function TournamentRegions({ current }: { current?: string }) {
+  return (
+    <nav aria-labelledby="by-region" className="mt-12 border-t border-socal-line pt-8">
+      <h2 id="by-region" className="text-heading">Tournaments by region</h2>
+      <ul className="mt-3 flex flex-wrap gap-x-5">
+        {REGIONS.filter((r) => r.slug !== current).map((r) => (
+          <li key={r.slug}>
+            <Link href={`/tournaments/in/${r.slug}`} className="link inline-block py-1">
+              {r.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default async function TournamentsList({ filters, page, session }: ListProps) {
   const { items, total } = await listTournaments({ ...filters, page });
   const filtered = Object.keys(filters).length > 0;
@@ -53,7 +71,7 @@ export default async function TournamentsList({ filters, page, session }: ListPr
   return (
     <>
       <PageHeader
-        title="Tournaments"
+        title="Youth soccer tournaments in Southern California"
         photo="field"
         actions={
           canPost && (
@@ -103,6 +121,7 @@ export default async function TournamentsList({ filters, page, session }: ListPr
             Coaches can post one their club is hosting, with the dates, ages and where to sign up.
           </EmptyState>
         )}
+        <TournamentRegions />
       </div>
     </>
   );

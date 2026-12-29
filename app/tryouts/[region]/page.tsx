@@ -10,6 +10,7 @@ import { EmptyState } from '@/components/list-parts';
 import SpotList from '@/components/SpotList';
 import { CoachCard } from '@/components/cards';
 import FirstDates from '@/components/FirstDates';
+import { clubHref, clubRegions, clubsWithTryouts } from '@/lib/club-pages';
 import { WAITING_ON } from '@/lib/clubs';
 import { findListings, firstDate } from '@/lib/listings';
 import { openGraph, pageTitle } from '@/lib/metadata';
@@ -74,6 +75,7 @@ export default async function RegionPage({ params }: Props) {
     const first = firstDate(listings.filter((l) => l.ages.includes(age)));
     return first ? [{ ...first, label: age, href: `/posts?${new URLSearchParams({ ageGroup: age, region: region.name })}` }] : [];
   });
+  const clubs = clubsWithTryouts().filter((c) => clubRegions(c).includes(region));
   const waiting = WAITING_ON.filter((club) => club.region === region.name && !listings.some((l) => l.club === club.name));
 
   return (
@@ -158,6 +160,26 @@ export default async function RegionPage({ params }: Props) {
           <section>
             <h2 className="font-sans text-lg font-semibold">Cities covered</h2>
             <p className="mt-2 text-socal-slate">{region.cities.join(', ')} and nearby.</p>
+          </section>
+          {clubs.length > 0 && (
+            <section>
+              <h2 className="font-sans text-lg font-semibold">Clubs with tryouts</h2>
+              <ul className="mt-2">
+                {clubs.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={clubHref(c)} className="link inline-block py-0.5">
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section>
+            <h2 className="font-sans text-lg font-semibold">Tournaments</h2>
+            <Link href={`/tournaments/in/${region.slug}`} className="link mt-2 inline-block py-0.5">
+              Tournaments in {region.inName}
+            </Link>
           </section>
           <section>
             <h2 className="font-sans text-lg font-semibold">Other regions</h2>

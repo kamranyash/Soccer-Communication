@@ -50,6 +50,22 @@ export default function AgeGroupsPage() {
         </tbody>
       </table>
 
+      <h2>What does U14 mean in soccer?</h2>
+      <p>
+        The U is for “under”. A U14 team is for players who turn 14 during the season, August 1 to July 31, and anyone
+        younger who is ready to play up. Most U14 players are 13 when the season starts. Every other group works the same way:
+      </p>
+      <ul className="!grid !max-w-2xl !list-none grid-cols-2 gap-x-6 !space-y-0 !pl-0 sm:grid-cols-3">
+        {TRYOUT_AGES.map((age) => {
+          const turns = Number(age.slice(1));
+          return (
+            <li key={age} className="border-t border-socal-line py-2">
+              <strong>{age}</strong>: {turns - 1}, turning {turns}
+            </li>
+          );
+        })}
+      </ul>
+
       <h2>What changed</h2>
       <p>
         US Youth Soccer, US Club Soccer and AYSO moved together from birth years to the August 1 cutoff, starting with

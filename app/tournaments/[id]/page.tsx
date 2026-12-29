@@ -20,7 +20,7 @@ import { positionText, regionByName } from '@/lib/options';
 import { regionPhoto } from '@/lib/photos';
 import { getSession, isMember, seesPlayers } from '@/lib/session';
 import { breadcrumbs, tournamentEvent } from '@/lib/structured-data';
-import { dayOf, daysLabel, today, whoFor } from '@/lib/tournament-dates';
+import { dayOf, daysLabel, shortDays, today, whoFor, withYear } from '@/lib/tournament-dates';
 import { getTournament, listTournaments, whoIsGoing } from '@/lib/tournaments';
 
 type Props = { params: Promise<{ id: string }> };
@@ -34,10 +34,11 @@ const load = cache(async (id: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tournament: t } = await load((await params).id);
-  const name = `${t.name} ${t.starts.slice(0, 4)}`;
-  const title = fitTitle(`${name}, ${t.region}`, name);
+  const name = withYear(t);
+  const days = shortDays(t.starts, t.ends);
+  const title = fitTitle(`${name}: ${days}, ${t.region}`, `${name}: ${days}`, name);
   const description = excerpt(
-    joinParts(`${t.name}: ${daysLabel(t.starts, t.ends)}, ${t.place ?? t.region}.`, whoFor(t) && `${whoFor(t)}.`, t.note).join(' ')
+    joinParts(`${name}: ${daysLabel(t.starts, t.ends)}, ${t.place ?? t.region}.`, whoFor(t) && `${whoFor(t)}.`, t.fee && `Entry fee ${t.fee}.`, t.note).join(' ')
   );
   const url = `/tournaments/${t.id}`;
   // Drop the default image so opengraph-image.tsx in this folder is used.
@@ -89,10 +90,13 @@ export default async function TournamentPage({ params }: Props) {
   const url = `/api/tournaments/${t.id}`;
   const region = regionByName(t.region);
   const who = whoFor(t);
-  const crumbs = [{ name: 'Tournaments', href: '/tournaments' }];
+  const crumbs = [
+    { name: 'Tournaments', href: '/tournaments' },
+    ...(region ? [{ name: region.name, href: `/tournaments/in/${region.slug}` }] : []),
+  ];
 
   const facts = [
-    { label: 'Days', value: daysLabel(t.starts, t.ends) },
+    { label: 'Dates', value: daysLabel(t.starts, t.ends) },
     { label: 'Where', value: t.place ?? `${t.region}, fields not posted yet`, map: t.place },
     { label: 'Who for', value: joinParts(who || 'Ages not posted yet', t.aysoOnly && 'AYSO teams only').join(', ') },
     ...(t.fee ? [{ label: 'Entry fee', value: t.fee }] : []),
@@ -111,8 +115,8 @@ export default async function TournamentPage({ params }: Props) {
           '@graph': [
             ...(past ? [] : [tournamentEvent(t)]),
             breadcrumbs([
-              { name: 'Tournaments', path: '/tournaments' },
-              { name: t.name, path: `/tournaments/${t.id}` },
+              ...crumbs.map((c) => ({ name: c.name, path: c.href })),
+              { name: withYear(t), path: `/tournaments/${t.id}` },
             ]),
           ],
         }}
@@ -131,7 +135,7 @@ export default async function TournamentPage({ params }: Props) {
           <div className="mt-6 flex items-start gap-5 sm:gap-7">
             <DateTile date={dayOf(t.starts)} className="sm:origin-top-left sm:scale-110" />
             <div className="min-w-0">
-              <h1 className="text-title [overflow-wrap:anywhere]">{t.name}</h1>
+              <h1 className="text-title [overflow-wrap:anywhere]">{withYear(t)}</h1>
               {t.host && <p className="mt-2 text-lg text-socal-slate">{t.coachId ? 'Posted by a coach at' : 'Hosted by'} {t.host}</p>}
             </div>
           </div>
@@ -277,6 +281,11 @@ export default async function TournamentPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {region && (
+            <Link href={`/tournaments/in/${region.slug}`} className="link mt-5 inline-block">
+              See every tournament in {region.inName}
+            </Link>
+          )}
         </section>
       )}
     </>

@@ -1,6 +1,6 @@
 import { listingPath, listingTitle, sessionDate, type Listing, type Session } from './listings';
 import { SITE_NAME, SITE_URL } from './site';
-import { whoFor } from './tournament-dates';
+import { whoFor, withYear } from './tournament-dates';
 
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
@@ -126,8 +126,8 @@ export function tournamentEvent(t: {
   const who = whoFor(t);
   return {
     ...event,
-    name: t.name,
-    description: t.note ?? `${t.name}, a youth soccer tournament in ${t.region}.`,
+    name: withYear(t),
+    description: t.note ?? `${withYear(t)}, a youth soccer tournament in ${t.region}.`,
     startDate: t.starts,
     endDate: t.ends,
     url,

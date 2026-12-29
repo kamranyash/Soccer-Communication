@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { ARTICLES, articlePath } from './articles';
+import { CLUB_SLUGS } from './club-pages';
 import { prisma } from './db';
 import { parsePacific } from './format';
 import { GUIDES } from './guides';
@@ -17,10 +18,12 @@ import { today } from './tournament-dates';
  */
 
 const PAGES = new Set([
-  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/guides', '/articles', '/founder', '/contact',
+  '/', '/home', '/posts', '/players', '/coaches', '/pickup', '/tournaments', '/scrimmages', '/clubs', '/guides', '/articles', '/founder', '/contact',
   '/privacy', '/terms', '/photo-credits', '/auth/signin', '/auth/signup',
   ...GUIDES.map((g) => `/guides/${g.slug}`),
   ...ARTICLES.map(articlePath),
+  ...CLUB_SLUGS.map((slug) => `/clubs/${slug}`),
+  ...REGIONS.map(({ slug }) => `/tournaments/in/${slug}`),
   ...[...REGIONS, ...TOPICS].map(({ slug }) => `/tryouts/${slug}`),
 ]);
 const LISTS = ['posts', 'players', 'coaches', 'pickup', 'tournaments', 'scrimmages'];

@@ -8,6 +8,7 @@ import { SpotCard, POST_LIST } from '@/components/cards';
 import { listMetadata, type ListProps, type readFilters } from '@/lib/list-params';
 import { LEVELS, POST_TYPES, REGION_NAMES, TRYOUT_AGES } from '@/lib/options';
 import { listSpots } from '@/lib/queries';
+import { currentSeason, seasonName } from '@/lib/seasons';
 
 
 export const postsMetadata = (at: ReturnType<typeof readFilters>): Metadata =>
@@ -15,7 +16,7 @@ export const postsMetadata = (at: ReturnType<typeof readFilters>): Metadata =>
     '/posts',
     at,
     {
-      title: 'SoCal Club Soccer Tryouts and Guest Player Spots',
+      title: `Youth Club Soccer Tryouts in Southern California ${seasonName(currentSeason() + 1)}`,
       description:
         'Upcoming club soccer tryouts and guest player spots across Southern California, from Los Angeles to San Diego. Filter by age group, level and region.',
     }
@@ -29,7 +30,7 @@ export default async function PostsList({ filters, page, session }: ListProps) {
   return (
     <>
       <PageHeader
-        title="Tryouts and guest player spots"
+        title="Youth club soccer tryouts in Southern California"
         actions={
           <>
             {isCoach && (
@@ -43,7 +44,7 @@ export default async function PostsList({ filters, page, session }: ListProps) {
           </>
         }
       >
-        <p>Posted by coaches here or found on club websites across Southern California, soonest first.</p>
+        <p>Tryouts and guest player spots, soonest first. Coaches post them here, and we check club websites every day for new dates.</p>
       </PageHeader>
       <FilterBar
         path="/posts"

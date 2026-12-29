@@ -17,6 +17,7 @@ const COLUMNS = [
       { href: '/tournaments', label: 'Tournaments' },
       { href: '/players', label: 'Players' },
       { href: '/coaches', label: 'Coaches' },
+      { href: '/clubs', label: 'Clubs' },
     ],
   },
   {

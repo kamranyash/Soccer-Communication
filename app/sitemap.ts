@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { clubsWithTryouts, hasOwnPage } from '@/lib/club-pages';
 import { ARTICLES, articlePath, lastChanged } from '@/lib/articles';
 import { FOUNDER } from '@/lib/founder';
 import { GUIDES } from '@/lib/guides';
@@ -30,6 +31,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(players ? [{ url: `${SITE_URL}/players` }] : []),
     ...(games ? [{ url: `${SITE_URL}/pickup` }] : []),
     { url: `${SITE_URL}/tournaments` },
+    ...REGIONS.flatMap(({ slug, name }) => {
+      const local = tournaments.filter((t) => t.region === name);
+      return local.length
+        ? [{ url: `${SITE_URL}/tournaments/in/${slug}`, lastModified: newest(local.flatMap((t) => (t.checkedOn ? [new Date(t.checkedOn)] : []))) }]
+        : [];
+    }),
+    { url: `${SITE_URL}/clubs`, lastModified: newest(found.map((l) => l.updatedAt)) },
+    ...clubsWithTryouts()
+      .filter(hasOwnPage)
+      .map((c) => ({ url: `${SITE_URL}/clubs/${c.slug}`, lastModified: newest(c.listings.map((l) => new Date(l.checkedOn))) })),
     { url: `${SITE_URL}/guides` },
     ...GUIDES.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: new Date(g.checked) })),
     { url: `${SITE_URL}/articles`, lastModified: newest(ARTICLES.map((a) => new Date(lastChanged(a)))) },
