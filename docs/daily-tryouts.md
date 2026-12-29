@@ -80,6 +80,8 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | PSG Academy LA | Los Angeles | https://www.psgacademyla.com/tryouts/ |
 | City SC Santa Clarita | Los Angeles | https://cityscsantaclarita.com/join/ |
 | City SC South Bay | Los Angeles | https://cityscsouthbay.com/join/ |
+| City SC Antelope Valley (only U7 to U10 boys have 2027 dates, the rest are last season's) | Los Angeles | https://cityscantelopevalley.com/join |
+| Culver City FC (says its dates are the earliest allowed, real ones still to come) | Los Angeles | https://www.culvercityfootballclub.com/member-areas-3 |
 | LA Breakers FC (ignore its April and February dates, they are last year's) | Los Angeles | https://labreakersfc.com/club/tryouts |
 | SoCal Elite FC (every branch) | LA, OC, IE | https://socalelitefc.com/tryouts/ |
 | SoCal Reds FC Gateway Cities (no dates yet) | Los Angeles | https://www.socalredsfc.com/gateway-cities-tryouts |
@@ -123,6 +125,7 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | Eli7e FC (page gives no year; its January dates were added after June 2026, so they are 2027) | San Diego | https://eli7efc.com/tryouts/ |
 | Blast SC, Pacific Beach | San Diego | https://pyslblast.org/join-blast/ |
 | San Diego Rush | San Diego | https://www.sandiegorush.com/tryoutsf6ebb26f |
+| San Diego Sockers Youth (Cardiff and Rancho Santa Fe) | San Diego | https://www.sdsockersyouth.org/join |
 | Sporting San Diego | San Diego | https://sportingsd.com/club/tryouts |
 | City SC San Marcos (U10 to U19 dates still to come) | San Diego | https://cityscsanmarcos.com/join/ |
 | Ventura County Fusion | Ventura | https://www.vcfusion.com/team-3 |
