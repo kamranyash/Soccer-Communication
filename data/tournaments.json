@@ -215,10 +215,10 @@
     "city": "Del Mar",
     "place": "Surf Sports Park",
     "fee": "$1,195 to $1,595 a team",
-    "deadline": null,
-    "note": "3 games each. The page gave two sign-up deadlines, December 12 and 26, so check with the host.",
+    "deadline": "2026-12-29",
+    "note": "3 games each. The host has moved the sign-up deadline before, so check its page.",
     "url": "https://somsports.athletes2events.com/events/202/details",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-28"
   },
   {
     "id": "surf-n-turf-2027",
