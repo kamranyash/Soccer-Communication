@@ -1107,6 +1107,28 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "san-diego-surf-cup-u16-u19-2027",
+    "name": "San Diego Surf Cup (U16 to U19 weekend)",
+    "host": "Surf Sports",
+    "starts": "2027-07-16",
+    "ends": "2027-07-19",
+    "ages": [
+      "U16",
+      "U17",
+      "U18",
+      "U19"
+    ],
+    "gender": "Boys and girls",
+    "region": "San Diego County",
+    "city": "Del Mar",
+    "place": "Surf Sports Park",
+    "fee": null,
+    "deadline": null,
+    "note": "Save the date, details still to come. At least 3 games each, with semifinals and finals on Monday.",
+    "url": "https://surfsports.com/san-diego-surf-cup/",
+    "checkedOn": "2026-12-28"
+  },
+  {
     "id": "pats-cup-girls-2027",
     "name": "PATS CUP (girls weekend)",
     "host": "Pateadores Soccer Club",
@@ -1167,6 +1189,27 @@
     "checkedOn": "2026-12-24"
   },
   {
+    "id": "san-diego-surf-cup-u13-u15-2027",
+    "name": "San Diego Surf Cup (U13 to U15 weekend)",
+    "host": "Surf Sports",
+    "starts": "2027-07-23",
+    "ends": "2027-07-26",
+    "ages": [
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": null,
+    "region": "San Diego County",
+    "city": null,
+    "place": null,
+    "fee": null,
+    "deadline": null,
+    "note": "Save the date, details still to come. At least 3 games each, with semifinals and finals on Monday.",
+    "url": "https://surfsports.com/san-diego-surf-cup/",
+    "checkedOn": "2026-12-28"
+  },
+  {
     "id": "socal-cup-2027",
     "name": "SoCal Cup",
     "host": "Oceanside Breakers",
@@ -1196,6 +1239,29 @@
     "note": "Traveling teams must stay in a partner hotel. Fees hadn’t been posted yet.",
     "url": "https://www.socalcup.com",
     "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "san-diego-surf-cup-u8-u12-2027",
+    "name": "San Diego Surf Cup (U8 to U12 weekend)",
+    "host": "Surf Sports",
+    "starts": "2027-07-31",
+    "ends": "2027-08-02",
+    "ages": [
+      "U8",
+      "U9",
+      "U10",
+      "U11",
+      "U12"
+    ],
+    "gender": null,
+    "region": "San Diego County",
+    "city": null,
+    "place": null,
+    "fee": null,
+    "deadline": null,
+    "note": "Save the date, details still to come. At least 3 games each, with semifinals and finals on Monday.",
+    "url": "https://surfsports.com/san-diego-surf-cup/",
+    "checkedOn": "2026-12-28"
   },
   {
     "id": "carlsbad-coastal-classic-girls-2027",
