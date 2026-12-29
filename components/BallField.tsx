@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { drawBall, roll, type Quat } from '@/lib/ball';
+import { Route } from '@/lib/route';
 
 /**
  * The ball that travels down the homepage with the reader.
@@ -49,7 +50,6 @@ type Refs = {
 
 function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
   const ctx = canvas.getContext('2d')!;
-  const probe = document.createElementNS(SVG, 'path');
 
   // The route
   let xs: number[] = [];
@@ -130,11 +130,7 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
     const lane = Math.max(margin - big - 28, margin / 2);
     const side = (i: number) => (i % 2 ? lane : width - lane);
 
-    let d = `M${start.x} ${start.y}`;
-    const length = () => {
-      probe.setAttribute('d', d);
-      return probe.getTotalLength();
-    };
+    const path = new Route(start.x, start.y);
     const view = window.innerHeight;
     const top = box.top + window.scrollY;
     const reach = (y: number, part: number) => top + y - view * part;
@@ -153,16 +149,16 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
         const via = place(el);
         if (from) {
           const half = (via.y - from.y) / 2;
-          d += `C${from.x} ${from.y + half} ${via.x} ${via.y - half} ${via.x} ${via.y}`;
-          sizes.push([length() * 0.45, big * 0.9]);
+          path.curveTo(from.x, from.y + half, via.x, via.y - half, via.x, via.y);
+          sizes.push([path.length * 0.45, big * 0.9]);
         } else {
           const x = side(passed - 1);
           const turn = Math.max(down + 1, via.y - 260);
-          d += `L${x} ${turn}`;
-          sizes.push([length(), big]);
-          d += `C${x} ${lerp(turn, via.y, 0.75)} ${lerp(x, via.x, 0.35)} ${via.y} ${via.x} ${via.y}`;
+          path.lineTo(x, turn);
+          sizes.push([path.length, big]);
+          path.curveTo(x, lerp(turn, via.y, 0.75), lerp(x, via.x, 0.35), via.y, via.x, via.y);
         }
-        const at = length();
+        const at = path.length;
         sizes.push([at, via.w / 2]);
         stops.push({ scroll: reach(via.y, 0.74), s: at }, { scroll: reach(via.y, 0.2), s: at });
         from = via;
@@ -172,17 +168,17 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
       const y = place(el).top + gap / 2;
       if (from) {
         const x = side(passed);
-        d += `C${from.x} ${lerp(from.y, y, 0.7)} ${x} ${lerp(from.y, y, 0.3)} ${x} ${y + gap / 2}`;
-        const s1 = length();
+        path.curveTo(from.x, lerp(from.y, y, 0.7), x, lerp(from.y, y, 0.3), x, y + gap / 2);
+        const s1 = path.length;
         sizes.push([lerp(sizes[sizes.length - 1][0], s1, 0.7), big]);
         stops.push({ scroll: reach(y, 0.58), s: s1 });
       } else {
         const [a, b] = [side(passed - 1), side(passed)];
         const bend = gap / 2;
-        d += `L${a} ${y - bend}`;
-        const cross = length();
-        d += `C${a} ${y + bend} ${b} ${y - bend} ${b} ${y + bend}`;
-        const to = length();
+        path.lineTo(a, y - bend);
+        const cross = path.length;
+        path.curveTo(a, y + bend, b, y - bend, b, y + bend);
+        const to = path.length;
         // Low enough to stay off the words above.
         hops.push([cross + bend, to - bend, Math.max(5, bend - big - 4)]);
         stops.push({ scroll: reach(y, 0.86), s: cross }, { scroll: reach(y, 0.44), s: to });
@@ -194,22 +190,16 @@ function startBall({ root, layer, canvas, shadow, grip, trail }: Refs) {
 
     const lastSide = side(sections.length - 1);
     const inward = Math.sign(spot.x - lastSide);
-    d += `L${lastSide} ${spot.y - 240}`;
-    const curl = length();
-    d += `C${lastSide} ${spot.y + 40} ${spot.x - inward * width * 0.2} ${spot.y + 26} ${spot.x} ${spot.y}`;
-    total = length();
+    path.lineTo(lastSide, spot.y - 240);
+    const curl = path.length;
+    path.curveTo(lastSide, spot.y + 40, spot.x - inward * width * 0.2, spot.y + 26, spot.x, spot.y);
+    total = path.length;
     sizes.push([curl, big], [total, spot.w / 2]);
     const end = Math.max(0, document.documentElement.scrollHeight - view);
     stops.push({ scroll: reach(spot.y, 1.05), s: curl }, { scroll: Math.min(end - 4, reach(spot.y, 0.84)), s: total });
     for (let i = stops.length - 2; i >= 0; i--) stops[i].scroll = Math.min(stops[i].scroll, stops[i + 1].scroll - 1);
 
-    xs = [];
-    ys = [];
-    for (let at = 0; at <= total; at += STEP) {
-      const p = probe.getPointAtLength(at);
-      xs.push(p.x);
-      ys.push(p.y);
-    }
+    ({ xs, ys } = path.every(STEP));
 
     // The trail is drawn like a coach draws a run: dashes, in chalk on grass and blue on paper.
     const paper = [place(sections[0]).top, place(spotEl.closest('section')!).top];

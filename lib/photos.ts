@@ -89,7 +89,7 @@ export const PHOTOS = {
     by: 'Sarah Pflug',
     license: 'Burst',
     source: burst('soccer-cleats-and-ball'),
-    widths: [640, 1080, 1500],
+    widths: [640, 880, 1080, 1500],
   },
   sit: {
     alt: 'A player sitting at the corner of a field with a ball, seen from behind',
@@ -103,7 +103,7 @@ export const PHOTOS = {
     by: 'Matthew Henry',
     license: 'Burst',
     source: burst('soccer-field-goal-drone'),
-    widths: [640, 1080, 1500],
+    widths: [640, 880, 1080, 1500],
   },
   field: {
     alt: 'A whole soccer field from above in daylight',
