@@ -1,0 +1,75 @@
+{
+  "title": "Can you wear earrings in youth soccer? Casts and glasses too",
+  "description": "Earrings, taped studs, medical bracelets, casts and glasses: what SOCAL, Coast, AYSO and high school soccer allow in 2026/27, and what the referee decides.",
+  "intro": "Take them out. SOCAL, AYSO and high school soccer all say no to earrings, even under tape. Medical alert bracelets are usually fine if taped. Casts depend on the league.",
+  "topic": "Parents",
+  "photo": "cleats",
+  "published": "2026-12-30",
+  "body": [
+    "You may have heard that the rule was relaxed. That’s half true. The worldwide rule did change, but some leagues here are stricter.",
+    { "h2": "What changed in 2026/27" },
+    "The Laws of the Game used to ban all jewelry and said tape didn’t help. The 2026/27 edition dropped that. A player can now wear an accessory if it isn’t dangerous and it’s safely and securely covered. Anything dangerous still has to come off, and tape doesn’t fix it.",
+    "The people who write the Laws even say small earrings can be covered instead of removed. But SOCAL and AYSO have their own rules on top, and those are stricter. High school soccer has a separate rule book.",
+    { "h2": "Earrings, league by league" },
+    {
+      "table": {
+        "head": ["Where you play", "Earrings", "Medical alert bracelet"],
+        "rows": [
+          ["SOCAL (2026/27)", "No, even taped over", "Yes, taped flat to the skin"],
+          ["AYSO (2026/27)", "No, even taped over", "Yes, secured, with the information showing"],
+          ["High school (2026-27)", "No, even taped over", "Yes, taped. It can stay visible"],
+          ["Coast (2026)", "Nothing dangerous, “including jewelry”", "Not mentioned. Ask before game day"],
+          ["Cal South State Cup (2026)", "The referee decides, under the Laws", "Not mentioned. Ask before game day"]
+        ]
+      }
+    },
+    "The high school row is the national rule book, which the CIF Southern Section plays under. Coast and State Cup don’t mention tape. Their 2026 rules still name jewelry as something that can be dangerous, so plan on taking earrings out there too.",
+    { "h2": "If the piercing is new" },
+    "AYSO’s referee guidance lets a player keep a recent piercing open with something soft and flexible, if the referee approves it. A hard replacement stud isn’t allowed. It has to come out like any other earring.",
+    "SOCAL lists no exception like that. If your child wants their ears pierced, look at the game schedule before you book it.",
+    { "h2": "Necklaces, watches and wristbands" },
+    {
+      "list": [
+        "**Watches:** SOCAL and AYSO both say no. SOCAL does allow a fitness tracker held under a vest, beneath the shirt.",
+        "**Necklaces:** AYSO says no. SOCAL bans any that can’t be safely covered.",
+        "**Religious items:** SOCAL allows one worn under the uniform and secured. High school rules allow a religious medal if it’s taped and under the uniform.",
+        "**Soft wristbands:** SOCAL allows fabric or rubber ones."
+      ]
+    },
+    { "h2": "Casts" },
+    "A cast is where the rules differ most.",
+    {
+      "list": [
+        "**SOCAL:** no hard casts, air splints or metal splints. A soft cast with no metal is up to the referee.",
+        "**Coast:** no hard or plaster casts.",
+        "**AYSO:** no cast or splint of any type, in games or practice. Taking it off at the field so you can play isn’t allowed either.",
+        "**High school:** a hard cast or splint has to be padded with closed-cell foam at least half an inch thick."
+      ]
+    },
+    "So a hard cast that’s padded for a high school game still keeps the same player out of a SOCAL or Coast game. Your child’s doctor decides if they’re ready to play at all.",
+    { "h2": "Glasses, hearing aids and insulin pumps" },
+    "AYSO lets players who need prescription glasses wear them, and suggests a strap. SOCAL wants lenses that can’t break, in frames of unbreakable plastic or sturdy metal, and encourages sports goggles.",
+    "SOCAL also lists glucose monitors and insulin pumps as allowed. AYSO allows pumps and hearing aids, and says devices like these need enough padding to protect other players. Hearing aids are legal in high school games.",
+    { "h2": "What happens at the field" },
+    "The referee is supposed to check players before kickoff, and substitutes before they go in. If an earring is spotted during the game, the player goes off to fix it and waits for the referee’s signal to come back. Under the Laws, refusing, or putting the item back on, is a yellow card.",
+    {
+      "steps": [
+        "Take earrings out at home, where you won’t lose one in the grass.",
+        "Put tape in the bag if your child wears a medical alert bracelet.",
+        "For a cast, brace or medical device, ask the coach days ahead. The referee still has the last word."
+      ]
+    },
+    "Do the same before a [tryout](/tryouts/u12) or a [tournament](/tournaments). Going to a tryout soon? Here’s [what else to pack](/guides/soccer-tryout-checklist)."
+  ],
+  "sources": [
+    { "name": "IFAB Laws of the Game: Law 4, the players’ equipment, with FAQs", "url": "https://www.theifab.com/laws/latest/the-players-equipment/" },
+    { "name": "IFAB: law changes for 2026/27", "url": "https://theifab.com/law-changes/latest/" },
+    { "name": "SOCAL Soccer League Handbook, 2026/27", "url": "https://docs.google.com/document/d/1YFsz467E0DVdZwOfTE2D0724YaDWQIaoiSIr1aA3VjU/edit" },
+    { "name": "Coast Soccer League rules, 2026 (PDF)", "url": "https://www.coastsoccer.com/CSL-rules-2026.pdf" },
+    { "name": "AYSO: updates to the Laws of the Game, 2026/27 (PDF)", "url": "https://wiki.ayso.org/w/images/Ayso_updates_lotg.pdf" },
+    { "name": "AYSO referee FAQ: players’ equipment", "url": "https://wiki.ayso.org/wiki/Referee/FAQ/Player" },
+    { "name": "NFHS: comparison of high school, college and IFAB soccer rules, 2026-27 (PDF)", "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf" },
+    { "name": "CIF Southern Section soccer rules, 2026-27 (PDF)", "url": "https://cifss.org/wp-content/uploads/2026/07/Soccer-2026-27-Blue-Book.pdf" },
+    { "name": "Cal South State Cup rules, 2026 (PDF)", "url": "https://calsouth.com/wp-content/uploads/2026/01/2026_StateCup_Rules.pdf" }
+  ]
+}
