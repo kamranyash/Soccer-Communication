@@ -86,7 +86,7 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | City SC Antelope Valley (only U7 to U10 boys have 2027 dates, the rest are last season's) | Los Angeles | https://cityscantelopevalley.com/join |
 | Culver City FC (says its dates are the earliest allowed, real ones still to come) | Los Angeles | https://www.culvercityfootballclub.com/member-areas-3 |
 | LA Breakers FC (ignore its April and February dates, they are last year's) | Los Angeles | https://labreakersfc.com/club/tryouts |
-| SoCal Elite FC (every branch) | LA, OC, IE | https://socalelitefc.com/tryouts/ |
+| SoCal Elite FC (every branch; Riverside gives no exact days, and Lake Elsinore's dates don't match their weekdays in 2027) | LA, OC, IE | https://socalelitefc.com/tryouts/ |
 | SoCal Reds FC Gateway Cities (no dates yet) | Los Angeles | https://www.socalredsfc.com/gateway-cities-tryouts |
 | Beach FC (March and April dates still to come) | Los Angeles | https://www.beachfutbolclub.com/tryouts |
 | LA City United (27/28 days still to come) | Los Angeles | https://recreation.parks.lacity.gov/lacityunited/tryout |
