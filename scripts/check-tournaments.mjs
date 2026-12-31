@@ -32,6 +32,7 @@ const tournament = z
     place: text(140),
     fee: text(80),
     deadline: day.nullable(),
+    openSince: day.optional(),
     note: text(240),
     aysoOnly: z.literal(true).optional(),
     url: z.string().url().startsWith('http'),
@@ -43,6 +44,7 @@ const tournament = z
     if (t.ends < t.starts) fail('ends before it starts');
     if (Date.parse(t.ends) - Date.parse(t.starts) > 7 * 864e5) fail('runs over a week; split it by weekend');
     if (t.deadline && t.deadline > t.starts) fail('the deadline is after it starts');
+    if (t.openSince && t.openSince > t.starts) fail('sign-ups open after it starts');
     const order = (t.ages ?? []).map((a) => AGES.indexOf(a));
     if (order.some((n, i) => i && n !== order[i - 1] + 1)) fail('ages must be in order with none skipped');
     if (/@|\d{3}[ .-]\d{4}/.test(`${t.note ?? ''} ${t.place ?? ''}`)) fail('leave out emails and phone numbers');

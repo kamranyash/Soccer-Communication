@@ -1,6 +1,6 @@
 import { listingPath, listingTitle, sessionDate, type Listing, type Session } from './listings';
 import { SITE_NAME, SITE_URL } from './site';
-import { whoFor, withYear } from './tournament-dates';
+import { today, whoFor, withYear } from './tournament-dates';
 
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
@@ -104,6 +104,27 @@ function lowestFee(fee: string | null) {
   return price ? Number(price.replaceAll(',', '')) : null;
 }
 
+/**
+ * The entry fee, only while we know teams can sign up. Google wants to hear whether there's room and since
+ * when, and we won't guess. A host we saw open after its own deadline is taking late teams, so that day no
+ * longer says when it closes.
+ */
+function entryOffer(t: { fee: string | null; deadline: string | null; openSince?: string }, url: string) {
+  const price = lowestFee(t.fee);
+  const opened = t.openSince;
+  const closes = opened && t.deadline && t.deadline >= opened ? t.deadline : null;
+  if (price === null || !opened || opened > today() || (closes && closes < today())) return null;
+  return {
+    '@type': 'Offer',
+    price,
+    priceCurrency: 'USD',
+    url,
+    availability: 'https://schema.org/InStock',
+    validFrom: opened,
+    ...(closes && { validThrough: closes }),
+  };
+}
+
 export function tournamentEvent(t: {
   id: string;
   name: string;
@@ -116,13 +137,14 @@ export function tournamentEvent(t: {
   region: string;
   fee: string | null;
   deadline: string | null;
+  openSince?: string;
   note: string | null;
   url: string | null;
   coachId?: string;
 }) {
   const url = `${SITE_URL}/tournaments/${t.id}`;
   const hostUrl = t.coachId ? `${SITE_URL}/coaches/${t.coachId}` : t.url;
-  const price = lowestFee(t.fee);
+  const offers = entryOffer(t, t.url ?? url);
   const who = whoFor(t);
   return {
     ...event,
@@ -135,15 +157,6 @@ export function tournamentEvent(t: {
     location: place(t.place ?? `${t.region}, Southern California`),
     ...(t.host && { organizer: { '@type': 'SportsOrganization', name: t.host, ...(hostUrl && { url: hostUrl }) } }),
     performer: { '@type': 'SportsTeam', name: who ? `Youth soccer teams, ${who}` : 'Youth soccer teams' },
-    // No availability or on-sale date: we don't know when a host opens sign-ups or runs out of room.
-    ...(price !== null && {
-      offers: {
-        '@type': 'Offer',
-        price,
-        priceCurrency: 'USD',
-        url: t.url ?? url,
-        ...(t.deadline && { validThrough: t.deadline }),
-      },
-    }),
+    ...(offers && { offers }),
   };
 }

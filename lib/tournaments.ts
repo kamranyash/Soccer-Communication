@@ -26,6 +26,8 @@ export type FoundTournament = {
   place: string | null;
   fee: string | null;
   deadline: string | null;
+  /** The day sign-ups opened, or the first day we saw them open. Left out while they're closed or we can't tell. */
+  openSince?: string;
   note: string | null;
   aysoOnly?: true;
   /** The host's page that shows the dates. */

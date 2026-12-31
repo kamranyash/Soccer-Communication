@@ -96,6 +96,7 @@
     "place": null,
     "fee": "$895 to $1,155 a team",
     "deadline": "2026-12-04",
+    "openSince": "2026-12-30",
     "note": "On December 24 the host was still asking for teams in some brackets.",
     "url": "https://ourcitysc.com/tournaments/premier-cup/",
     "checkedOn": "2026-12-24"
@@ -143,6 +144,7 @@
     "place": "Santana Regional Park",
     "fee": "$625 to $700 a team",
     "deadline": "2026-12-31",
+    "openSince": "2026-12-30",
     "note": "4 pool games each, with finals on Monday. Some games are at Shearer Park in Norco.",
     "url": "https://dt5602vnjxv0c.cloudfront.net/portals/14811/docs/tournament/2027%20pony%20express/10u-14u%20team%20invitation.pdf",
     "checkedOn": "2026-12-24",
@@ -170,6 +172,7 @@
     "place": "SilverLakes Park and Ontario Sports Empire",
     "fee": "$1,255 a team",
     "deadline": null,
+    "openSince": "2026-12-30",
     "note": "Traveling teams book hotels through the tournament. A processing fee is added to the entry fee.",
     "url": "https://www.legendsfc.net/winter-classic",
     "checkedOn": "2026-12-24"
@@ -191,6 +194,7 @@
     "place": "Santa Ynez Elementary School",
     "fee": "$650 to $700 a team",
     "deadline": "2027-01-01",
+    "openSince": "2026-12-30",
     "note": "Open to AYSO and other teams. U14 games weren’t confirmed yet.",
     "url": "http://aysosyv.org/portals/14743/contentrotator/a._2027%20winter%20classic%20team%20invite.pdf",
     "checkedOn": "2026-12-24"
@@ -239,6 +243,7 @@
     "place": "Damon Garcia Sports Fields",
     "fee": "$650 to $700 a team",
     "deadline": "2026-12-31",
+    "openSince": "2026-12-30",
     "note": "Open to AYSO and other teams. 3 games each. Some games are at Talley Fields in Arroyo Grande.",
     "url": "http://www.ayso599.org/Default.aspx?tabid=977014",
     "checkedOn": "2026-12-24"
@@ -262,6 +267,7 @@
     "place": "North Valley Fields",
     "fee": "$650 to $700 a team",
     "deadline": "2026-12-31",
+    "openSince": "2026-12-30",
     "note": "3 pool games each.",
     "url": "https://www.ayso174.org/Default.aspx?tabid=976345",
     "checkedOn": "2026-12-24",
@@ -286,6 +292,7 @@
     "place": "Riverbend Park",
     "fee": "$600 to $650 a team",
     "deadline": "2027-01-15",
+    "openSince": "2026-12-30",
     "note": "Open to club and AYSO teams. 3 games each.",
     "url": "https://www.ayso77.org/Default.aspx?tabid=940162",
     "checkedOn": "2026-12-24"
@@ -345,6 +352,7 @@
     "place": "Great Park and city fields",
     "fee": "$995 to $1,195 a team",
     "deadline": "2027-01-23",
+    "openSince": "2026-12-30",
     "note": "Open to teams from any U.S. Soccer affiliate. At least 3 games each.",
     "url": "https://pateadores.org/pats-jr-cup-2027/",
     "checkedOn": "2026-12-24"
@@ -373,6 +381,7 @@
     "place": null,
     "fee": "$550 to $650 a team",
     "deadline": "2027-01-15",
+    "openSince": "2026-12-30",
     "note": "Rain dates are February 27 and 28.",
     "url": "https://www.aysodowney24.org/Default.aspx?tabid=971341",
     "checkedOn": "2026-12-24",
@@ -404,6 +413,7 @@
     "place": null,
     "fee": "$750 to $1,050 a team",
     "deadline": "2027-02-05",
+    "openSince": "2026-12-30",
     "note": "Lower early prices end January 8. Fields hadn’t been posted yet.",
     "url": "https://calsouth.com/winter-classic/",
     "checkedOn": "2026-12-24"
@@ -432,6 +442,7 @@
     "place": "Central Park and College of the Canyons",
     "fee": "$950 to $1,100 a team",
     "deadline": null,
+    "openSince": "2026-12-30",
     "note": "The page also lists a price for teams up to U18.",
     "url": "https://www.legendsfc.net/scv-invitational",
     "checkedOn": "2026-12-24"
@@ -472,6 +483,7 @@
     "place": "Conejo Creek South Soccer Fields",
     "fee": "$550 to $650 a team",
     "deadline": "2027-02-13",
+    "openSince": "2026-12-30",
     "note": "Rain dates are April 3 and 4.",
     "url": "http://aysoregion9.web803.discountasp.net/POG2027/POG2027InfoPage.htm",
     "checkedOn": "2026-12-24",
@@ -544,6 +556,7 @@
     "place": "Conejo Creek South Soccer Fields",
     "fee": "$550 to $650 a team",
     "deadline": "2027-02-20",
+    "openSince": "2026-12-30",
     "note": "Rain dates are April 3 and 4.",
     "url": "http://aysoregion9.web803.discountasp.net/POG2027/POG2027InfoPage.htm",
     "checkedOn": "2026-12-24",
@@ -601,6 +614,7 @@
     "place": "Ruben S. Ayala Park",
     "fee": "$550 to $700 a team",
     "deadline": "2027-02-28",
+    "openSince": "2026-12-30",
     "note": "3 pool games each.",
     "url": "https://www.areabgames.com",
     "checkedOn": "2026-12-24",
@@ -664,6 +678,7 @@
     "place": "Walnut Ranch Park",
     "fee": "$725 a team",
     "deadline": "2027-04-10",
+    "openSince": "2026-12-30",
     "note": "Friday games are for local teams.",
     "url": "https://www.ayso624.org/Default.aspx?tabid=971463",
     "checkedOn": "2026-12-24",
@@ -696,6 +711,7 @@
     "place": "Frances Ryan Park",
     "fee": "$975 to $1,175 a team",
     "deadline": "2027-04-05",
+    "openSince": "2026-12-30",
     "note": "At least 3 games each. A $20 GotSport fee is added to the entry fee.",
     "url": "https://swscelitetournaments.com/tournaments/swsc-spring-madness-cup-2027",
     "checkedOn": "2026-12-28"
@@ -719,6 +735,7 @@
     "place": "Walnut Ranch Park",
     "fee": "$675 to $700 a team",
     "deadline": "2027-04-17",
+    "openSince": "2026-12-30",
     "note": "Friday games are for local teams.",
     "url": "https://www.ayso624.org/Default.aspx?tabid=971463",
     "checkedOn": "2026-12-24",
@@ -747,7 +764,8 @@
     "city": "Camarillo",
     "place": "Pleasant Valley Fields Sports Complex",
     "fee": "$750 to $825 a team",
-    "deadline": null,
+    "deadline": "2027-03-15",
+    "openSince": "2026-12-30",
     "note": "An AYSO event. This weekend is for boys U10 to U19 and girls U16 and U19.",
     "url": "http://camarilloaysosoccer.org/Default.aspx?tabid=865902",
     "checkedOn": "2026-12-24"
@@ -778,6 +796,7 @@
     "place": "SilverLakes Sports Complex",
     "fee": "$800 to $1,100 a team",
     "deadline": "2027-03-26",
+    "openSince": "2026-12-30",
     "note": "Lower early prices end February 26.",
     "url": "https://calsouth.com/soccer-de-mayo/",
     "checkedOn": "2026-12-24"
@@ -800,7 +819,8 @@
     "city": "Camarillo",
     "place": "Pleasant Valley Fields Sports Complex",
     "fee": "$750 to $800 a team",
-    "deadline": null,
+    "deadline": "2027-03-15",
+    "openSince": "2026-12-30",
     "note": "An AYSO event. This weekend is for girls U10 to U14.",
     "url": "http://camarilloaysosoccer.org/Default.aspx?tabid=865902",
     "checkedOn": "2026-12-24"
@@ -831,6 +851,7 @@
     "place": "Surf Sports Park, SoCal Sports Park and Galway Downs",
     "fee": "$1,345 to $1,895 a team",
     "deadline": "2027-04-18",
+    "openSince": "2026-12-30",
     "note": "One international group starts May 27. Everyone else starts May 29.",
     "url": "https://somsports.athletes2events.com/events/228/details",
     "checkedOn": "2026-12-24"
@@ -862,6 +883,7 @@
     "place": "SilverLakes Soccer Complex",
     "fee": "$1,100 to $1,500 a team",
     "deadline": "2027-05-01",
+    "openSince": "2026-12-30",
     "note": "Girls divisions play the same weekend at the Great Park in Irvine.",
     "url": "https://cerritoschallenge.com",
     "checkedOn": "2026-12-24"
@@ -893,6 +915,7 @@
     "place": "Great Park",
     "fee": "$1,100 to $1,500 a team",
     "deadline": "2027-05-01",
+    "openSince": "2026-12-30",
     "note": "Boys divisions play the same weekend at SilverLakes in Norco.",
     "url": "https://cerritoschallenge.com",
     "checkedOn": "2026-12-24"
@@ -952,6 +975,7 @@
     "place": "4S Ranch Sports Park",
     "fee": "$895 to $1,095 a team",
     "deadline": "2027-05-12",
+    "openSince": "2026-12-30",
     "note": null,
     "url": "https://sts.athletes2events.com/events/238/details",
     "checkedOn": "2026-12-24"
@@ -1012,6 +1036,7 @@
     "place": "4S Ranch Sports Park and fields in Poway and San Diego",
     "fee": "$895 to $1,095 a team",
     "deadline": null,
+    "openSince": "2026-12-30",
     "note": "No girls U14 division is listed.",
     "url": "https://sts.athletes2events.com/events/237/details",
     "checkedOn": "2026-12-24"
@@ -1347,6 +1372,7 @@
     "place": "Ryan Park",
     "fee": "$895 to $1,095 a team",
     "deadline": "2027-07-21",
+    "openSince": "2026-12-30",
     "note": "Boys play U7 to U16 and girls play U9 to U14.",
     "url": "https://sts.athletes2events.com/events/234/details",
     "checkedOn": "2026-12-24"
@@ -1519,6 +1545,7 @@
     "place": "Cliffridge Park, La Jolla High School and other fields",
     "fee": "$995 to $1,195 a team",
     "deadline": "2027-08-03",
+    "openSince": "2026-12-30",
     "note": null,
     "url": "https://sts.athletes2events.com/events/239/details",
     "checkedOn": "2026-12-24"
