@@ -41,7 +41,7 @@
     "note": "New competitive teams. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-25",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fcgs-force-u6-u9-january-2027",
@@ -53,31 +53,25 @@
       "U9"
     ],
     "gender": null,
-    "levels": [],
+    "levels": [
+      "SOCAL"
+    ],
     "region": "Los Angeles Area",
     "starts": "on",
     "sessions": [
       {
-        "date": "2027-01-05",
+        "date": "2027-01-26",
         "place": "Almansor Park, 800 S Almansor St, Alhambra"
       },
       {
-        "date": "2027-01-07",
-        "place": "Almansor Park, 800 S Almansor St, Alhambra"
-      },
-      {
-        "date": "2027-01-12",
-        "place": "Almansor Park, 800 S Almansor St, Alhambra"
-      },
-      {
-        "date": "2027-01-14",
+        "date": "2027-01-28",
         "place": "Almansor Park, 800 S Almansor St, Alhambra"
       }
     ],
-    "note": "For the 2027/28 season. Beginners and experienced players are both welcome.",
+    "note": "For the 2027/28 season. Beginners and experienced players are both welcome. The club has not posted times yet.",
     "url": "https://fcgsforce.com/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "juventus-academy-north-hollywood-u9-u12-january-2027",
@@ -123,7 +117,7 @@
     "note": "New competitive teams. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-25",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "juventus-academy-la-u8-january-2027",
@@ -155,7 +149,7 @@
     "note": "For players born in August 2019 or later. The two dates are at different fields. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-costa-mesa-u7-u14-january-2027",
@@ -194,7 +188,7 @@
     "note": "For the Costa Mesa and Huntington Beach teams. The first date is at a different field from the other two.",
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "eli7e-fc-chula-vista-u6-u9-january-2027",
@@ -230,7 +224,7 @@
     "note": "Free, but register online first. The club has not posted times, so ask before you go.",
     "url": "https://eli7efc.com/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "eli7e-fc-spring-valley-u6-u9-january-2027",
@@ -266,7 +260,7 @@
     "note": "Free, but register online first. The club has not posted times, so ask before you go.",
     "url": "https://eli7efc.com/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-upland-u7-u14-january-2027",
@@ -299,7 +293,7 @@
     ],
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "eli7e-fc-rancho-penasquitos-u6-u9-january-2027",
@@ -323,7 +317,7 @@
     "note": "Free, but register online first. The club has not posted times, so ask before you go.",
     "url": "https://eli7efc.com/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-chino-u10-u12-january-2027",
@@ -352,7 +346,7 @@
     "note": "For the club's Chino and Pomona teams.",
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-chino-u13-u14-january-2027",
@@ -380,7 +374,7 @@
     "note": "For the club's Chino and Pomona teams.",
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-chino-u7-u9-january-2027",
@@ -409,7 +403,7 @@
     "note": "For the club's Chino and Pomona teams.",
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-bell-gardens-u6-u14-january-2027",
@@ -443,7 +437,7 @@
     ],
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-elite-north-oc-u6-u14-january-2027",
@@ -478,7 +472,7 @@
     "note": "For the club's North Orange County teams. The page names the park but not the city, so check the address with the club.",
     "url": "https://socalelitefc.com/tryouts/",
     "foundOn": "2026-12-30",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "cda-slammers-u10-u15-march-2027",
@@ -505,7 +499,7 @@
     "note": "Dates are staggered by team. Register with the club and it sends the details.",
     "url": "https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "cfa-orange-county-u10-u15-march-2027",
@@ -530,7 +524,7 @@
     "note": "Free. The club emails times and fields to registered players before the tryout week.",
     "url": "https://www.cfaorangecounty.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u11-march-2027",
@@ -559,7 +553,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u12-march-2027",
@@ -588,7 +582,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u15-march-2027",
@@ -617,7 +611,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-chula-vista-u10-u15-march-2027",
@@ -645,7 +639,7 @@
     "note": "Dates are set. The club has not posted the times or the field yet.",
     "url": "https://cityscchulavista.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-south-bay-u10-u14-march-2027",
@@ -669,7 +663,7 @@
     "note": "Register online first. The day for each age group comes later.",
     "url": "https://cityscsouthbay.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-southwest-u10-u15-march-2027",
@@ -703,7 +697,7 @@
     "note": "Temecula Valley club. It has not named the field yet.",
     "url": "https://cityscsouthwest.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-torrance-u10-march-2027",
@@ -731,7 +725,7 @@
     ],
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-torrance-u11-march-2027",
@@ -759,7 +753,7 @@
     ],
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-torrance-u12-march-2027",
@@ -787,7 +781,7 @@
     ],
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-breakers-u10-u14-march-2027",
@@ -811,7 +805,7 @@
     "note": "Fields are around Culver City, Santa Monica, El Segundo and West LA. Confirm the day for your age group with the club.",
     "url": "https://labreakersfc.com/club/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-jolla-impact-boys-u10-u15-march-2027",
@@ -845,7 +839,7 @@
     "note": "New and returning players both need to sign up before the day.",
     "url": "https://lajollasoccer.org/club/2027-28tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "lafc-so-cal-youth-u10-u14-march-2027",
@@ -873,7 +867,7 @@
     "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
     "url": "https://www.realsocal.org/try-out-information",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "laguna-united-u10-u15-march-2027",
@@ -903,7 +897,7 @@
     "note": "The club has a form to sign up before the schedule comes out.",
     "url": "https://www.lagunaunited.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "legends-fc-van-nuys-u10-u14-march-2027",
@@ -928,7 +922,7 @@
     "note": "San Fernando Valley teams. Enter the field from Ethel Ave.",
     "url": "https://www.legendsfc.net/tryouts-2027-season-sfv",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "nomads-sc-u10-u15-march-2027",
@@ -974,7 +968,7 @@
     "note": "The same tryout runs at two campuses, so pick the one closer to you. No club experience needed.",
     "url": "https://nomadssoccer.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-girls-u10-march-2027",
@@ -1009,7 +1003,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-girls-u11-march-2027",
@@ -1044,7 +1038,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-girls-u12-u13-march-2027",
@@ -1080,7 +1074,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-girls-u14-u15-march-2027",
@@ -1116,7 +1110,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "sdsc-surf-u10-u14-march-2027",
@@ -1140,7 +1134,7 @@
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sdscsurf.com/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "vaqueros-fc-poway-u10-u15-march-2027",
@@ -1166,7 +1160,7 @@
     "note": "The club has not posted the days and times yet. Check-in opens 30 minutes before.",
     "url": "https://www.vaquerosfc.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fc-balboa-san-diego-u10-u14-march-2027",
@@ -1190,7 +1184,7 @@
     "note": "Tryouts run March 1 to 5. The club has not posted the day for each age group, the times or the field yet.",
     "url": "https://www.fcbalboa.org/tryouts",
     "foundOn": "2026-12-25",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "lake-sc-lake-elsinore-u10-u15-march-2027",
@@ -1224,7 +1218,7 @@
     "note": "Register online first. All of these age groups share the same time.",
     "url": "https://lakesc.com/tryouts/",
     "foundOn": "2026-12-26",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-reds-irvine-u10-u15-march-2027",
@@ -1249,7 +1243,7 @@
     "note": "Tryouts run March 1 to 4 by age group, on fields around Irvine. The club shares the time once your tryout is booked.",
     "url": "https://go.socalredsfc.com/tryout",
     "foundOn": "2026-12-26",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-girls-u10-march-2027",
@@ -1280,7 +1274,7 @@
     "note": "Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-girls-u11-u12-march-2027",
@@ -1310,7 +1304,7 @@
     "note": "For DPL teams. Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-girls-u13-u15-march-2027",
@@ -1344,7 +1338,7 @@
     "note": "DPL teams at every age, SOCAL at U13, and GA Aspire and NPL at U15. Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u10-march-2027",
@@ -1373,7 +1367,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u13-march-2027",
@@ -1402,7 +1396,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-carlsbad-boys-u14-march-2027",
@@ -1431,7 +1425,7 @@
     "note": "Register online first. The club has not posted girls dates yet.",
     "url": "https://ourcitysc.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-carson-girls-u13-march-2027",
@@ -1462,7 +1456,7 @@
     "note": "For the Girls Academy and Aspire teams.",
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-carson-girls-u14-march-2027",
@@ -1493,7 +1487,7 @@
     "note": "For the Girls Academy and Aspire teams.",
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-carson-girls-u15-march-2027",
@@ -1524,7 +1518,7 @@
     "note": "For the Girls Academy and Aspire teams.",
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-torrance-boys-u13-march-2027",
@@ -1555,7 +1549,7 @@
     ],
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fram-torrance-boys-u14-u15-march-2027",
@@ -1587,7 +1581,7 @@
     ],
     "url": "https://www.framsoccer.com/tryoutregistration",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-jolla-impact-girls-u10-u15-march-2027",
@@ -1621,7 +1615,7 @@
     "note": "New and returning players both need to sign up before the day.",
     "url": "https://lajollasoccer.org/club/2027-28tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-boys-u10-u11-march-2027",
@@ -1657,7 +1651,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U10 is on Field 1 and U11 is on Field 2.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-boys-u12-u13-march-2027",
@@ -1693,7 +1687,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U12 is on Field 1 and U13 is on Field 2.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-crusaders-boys-u14-u15-march-2027",
@@ -1729,7 +1723,7 @@
     "note": "Go to all three sessions if you can, and get there 15 minutes early to check in. On Saturday, U14 is on Field 1 and U15 is on Field 2.",
     "url": "https://crusaderssoccer.org/events/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-boys-u10-march-2027",
@@ -1760,7 +1754,7 @@
     "note": "Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-boys-u11-u12-march-2027",
@@ -1792,7 +1786,7 @@
     "note": "Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "rangers-fc-south-villa-park-boys-u13-u15-march-2027",
@@ -1826,7 +1820,7 @@
     "note": "EA2 and NPL teams at U13, SOCAL at U14, and NPL at U15. Register online first. The club's page still shows last season's birth dates, so confirm the age group.",
     "url": "https://rangersfcsouth.org/tryouts/",
     "foundOn": "2026-12-27",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "cda-slammers-u16-u19-april-2027",
@@ -1851,7 +1845,7 @@
     "note": "Dates are staggered by team. Register with the club and it sends the details.",
     "url": "https://cdaslammers.com/the-cda-way/join-cda-slammers-fc/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "cfa-orange-county-u16-u19-april-2027",
@@ -1874,7 +1868,7 @@
     "note": "Free. The club emails times and fields to registered players before the tryout week.",
     "url": "https://www.cfaorangecounty.com/tryouts/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-chula-vista-u16-u19-april-2027",
@@ -1900,7 +1894,7 @@
     "note": "Dates are set. The club has not posted the times or the field yet.",
     "url": "https://cityscchulavista.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-south-bay-u15-u17-april-2027",
@@ -1922,7 +1916,7 @@
     "note": "Register online first. The club's U19 group tries out the same week.",
     "url": "https://cityscsouthbay.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-southwest-u16-u19-april-2027",
@@ -1954,7 +1948,7 @@
     "note": "Temecula Valley club. It has not named the field yet.",
     "url": "https://cityscsouthwest.com/join/",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-breakers-u14-u19-april-2027",
@@ -1979,7 +1973,7 @@
     "note": "Fields are around Culver City, Santa Monica, El Segundo and West LA. Confirm the day for your age group with the club.",
     "url": "https://labreakersfc.com/club/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-jolla-impact-boys-u16-u19-april-2027",
@@ -2011,7 +2005,7 @@
     "note": "New and returning players both need to sign up before the day.",
     "url": "https://lajollasoccer.org/club/2027-28tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "lafc-so-cal-youth-u14-u19-april-2027",
@@ -2040,7 +2034,7 @@
     "note": "Mostly around Woodland Hills, with some teams in Thousand Oaks. Enroll online first. The club publishes exact days and fields closer to the week.",
     "url": "https://www.realsocal.org/try-out-information",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "laguna-united-u16-u19-april-2027",
@@ -2068,7 +2062,7 @@
     "note": "The club has a form to sign up before the schedule comes out.",
     "url": "https://www.lagunaunited.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "legends-fc-van-nuys-u15-u19-april-2027",
@@ -2093,7 +2087,7 @@
     "note": "San Fernando Valley teams. Enter the field from Ethel Ave.",
     "url": "https://www.legendsfc.net/tryouts-2027-season-sfv",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "nomads-sc-u16-u19-april-2027",
@@ -2137,7 +2131,7 @@
     "note": "The same tryout runs at two campuses, so pick the one closer to you. No club experience needed.",
     "url": "https://nomadssoccer.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "sdsc-surf-u15-u19-april-2027",
@@ -2161,7 +2155,7 @@
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sdscsurf.com/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "vaqueros-fc-poway-u16-u18-april-2027",
@@ -2188,7 +2182,7 @@
     "note": "The club has not posted the times yet. Check-in opens 30 minutes before.",
     "url": "https://www.vaquerosfc.org/tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "fc-balboa-san-diego-u15-u19-april-2027",
@@ -2212,7 +2206,7 @@
     "note": "Tryouts run April 26 to 30. The club has not posted the day for each age group, the times or the field yet.",
     "url": "https://www.fcbalboa.org/tryouts",
     "foundOn": "2026-12-25",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "lake-sc-lake-elsinore-u16-u19-april-2027",
@@ -2244,7 +2238,7 @@
     "note": "Register online first. All of these age groups share the same time.",
     "url": "https://lakesc.com/tryouts/",
     "foundOn": "2026-12-26",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "socal-reds-irvine-u16-u19-april-2027",
@@ -2267,7 +2261,7 @@
     "note": "Tryouts run April 26 to 29 by age group, on fields around Irvine. The club shares the time once your tryout is booked.",
     "url": "https://go.socalredsfc.com/tryout",
     "foundOn": "2026-12-26",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "la-jolla-impact-girls-u16-u19-april-2027",
@@ -2299,7 +2293,7 @@
     "note": "New and returning players both need to sign up before the day.",
     "url": "https://lajollasoccer.org/club/2027-28tryouts",
     "foundOn": "2026-12-24",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "juventus-academy-west-la-girls-u8-u9-january-2027",
@@ -2331,7 +2325,7 @@
     "note": "New teams for girls born in August 2017 or later. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "juventus-academy-chatsworth-u7-u10-january-2027",
@@ -2359,7 +2353,7 @@
     "note": "New teams for players born in August 2016 or later. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "juventus-academy-chatsworth-u11-u14-january-2027",
@@ -2387,7 +2381,7 @@
     "note": "For players born in August 2012 or later. Request a session online first and wait for the club to confirm it.",
     "url": "https://www.juveacademyla.com/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "albion-sc-antelope-valley-u7-u10-january-2027",
@@ -2413,7 +2407,7 @@
     "note": "The page gives no times or field. Send in the tryout form and the club shares the details.",
     "url": "https://www.albionscantelopevalley.org/tryouts/tryout-information",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "albion-sc-santa-monica-u10-u14-march-2027",
@@ -2437,7 +2431,7 @@
     "note": "In Santa Monica. The club has not posted exact days or fields yet.",
     "url": "https://albionscsantamonica.org/tryouts/tryout-for-albion-santa-monica",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "albion-sc-santa-monica-u15-u19-april-2027",
@@ -2461,7 +2455,7 @@
     "note": "In Santa Monica. The page also mentions U14 for this week, so U14 players should check with the club.",
     "url": "https://albionscsantamonica.org/tryouts/tryout-for-albion-santa-monica",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-boys-u10-march-2027",
@@ -2490,7 +2484,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-girls-u10-march-2027",
@@ -2519,7 +2513,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-u11-march-2027",
@@ -2548,7 +2542,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-u12-march-2027",
@@ -2577,7 +2571,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-u13-march-2027",
@@ -2606,7 +2600,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "blast-sc-pacific-beach-u14-march-2027",
@@ -2635,7 +2629,7 @@
     "note": "For the 2027/28 season. Fill out the online form and the liability waiver first.",
     "url": "https://pyslblast.org/join-blast/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "so-cal-blues-u10-u15-march-2027",
@@ -2669,7 +2663,7 @@
     "note": "At Great Park in Irvine and in San Juan Capistrano. The page does not say which ages go to which field, or the times.",
     "url": "https://bluessoccer.com/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "so-cal-blues-u16-u19-april-2027",
@@ -2701,7 +2695,7 @@
     "note": "At Great Park in Irvine and in San Juan Capistrano. The page does not say which ages go to which field, or the times.",
     "url": "https://bluessoccer.com/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-rush-u10-u15-march-2027",
@@ -2726,7 +2720,7 @@
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sandiegorush.com/tryoutsf6ebb26f",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-rush-u16-u19-april-2027",
@@ -2749,7 +2743,7 @@
     "note": "The club has not posted exact days or fields yet.",
     "url": "https://www.sandiegorush.com/tryoutsf6ebb26f",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-clemente-surf-u10-u15-march-2027",
@@ -2774,7 +2768,7 @@
     "note": "The club has not posted sessions yet. Register online and it arranges a time for you.",
     "url": "https://scsurfsoccer.com/join-surf/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-clemente-surf-u16-u19-april-2027",
@@ -2797,7 +2791,7 @@
     "note": "The club has not posted sessions yet. Register online and it arranges a time for you.",
     "url": "https://scsurfsoccer.com/join-surf/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "sporting-san-diego-u10-u14-march-2027",
@@ -2821,7 +2815,7 @@
     "note": "For the 2027/28 season. The club has not posted times or fields yet.",
     "url": "https://sportingsd.com/club/tryouts",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "anaheim-fc-u10-u15-march-2027",
@@ -2846,7 +2840,7 @@
     "note": "Tryouts happen during regular team training at the club's fields in Anaheim.",
     "url": "https://www.anaheimfc.org/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "anaheim-fc-u16-u19-april-2027",
@@ -2869,7 +2863,7 @@
     "note": "Tryouts happen during regular team training at the club's fields in Anaheim.",
     "url": "https://www.anaheimfc.org/",
     "foundOn": "2026-12-28",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-santa-clarita-girls-u10-u12-march-2027",
@@ -2900,7 +2894,7 @@
     "note": "Register online first. Get there 15 to 30 minutes early, and bring your numbered bib back for the second night.",
     "url": "https://cityscsantaclarita.com/join/",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-santa-clarita-girls-u13-u14-march-2027",
@@ -2930,7 +2924,7 @@
     "note": "Register online first. Get there 15 to 30 minutes early, and bring your numbered bib back for the second night.",
     "url": "https://cityscsantaclarita.com/join/",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-santa-clarita-boys-u10-u12-march-2027",
@@ -2961,7 +2955,7 @@
     "note": "Register online first. Get there 15 to 30 minutes early, and bring your numbered bib back for the second night.",
     "url": "https://cityscsantaclarita.com/join/",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-santa-clarita-boys-u13-u14-march-2027",
@@ -2991,7 +2985,7 @@
     "note": "Register online first. Get there 15 to 30 minutes early, and bring your numbered bib back for the second night.",
     "url": "https://cityscsantaclarita.com/join/",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-antelope-valley-boys-u7-u8-january-2027",
@@ -3021,7 +3015,7 @@
     "note": "Register online first.",
     "url": "https://cityscantelopevalley.com/join",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-antelope-valley-boys-u9-january-2027",
@@ -3044,7 +3038,7 @@
     "note": "Runs every Monday and Wednesday through March 3. Register online first.",
     "url": "https://cityscantelopevalley.com/join",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "city-sc-antelope-valley-boys-u10-march-2027",
@@ -3067,7 +3061,7 @@
     "note": "Runs on Tuesdays and Thursdays from March 1 to 30, which makes March 2 the first session. Register online first.",
     "url": "https://cityscantelopevalley.com/join",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-sockers-youth-u10-u15-march-2027",
@@ -3092,7 +3086,7 @@
     "note": "The club has not posted exact days, times or fields yet. It asks players to go to both sessions for their age group.",
     "url": "https://www.sdsockersyouth.org/join",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
   },
   {
     "id": "san-diego-sockers-youth-u16-u19-april-2027",
@@ -3115,6 +3109,164 @@
     "note": "The club has not posted exact days, times or fields yet. It asks players to go to both sessions for their age group.",
     "url": "https://www.sdsockersyouth.org/join",
     "foundOn": "2026-12-29",
-    "checkedOn": "2026-12-30"
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "long-beach-united-ayso-u9-u10-january-2027",
+    "club": "Long Beach United",
+    "ages": [
+      "U9",
+      "U10"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "AYSO"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-23",
+        "start": "09:00",
+        "end": "10:30",
+        "place": "Heartwell Park, Soccer Field 8, Long Beach"
+      }
+    ],
+    "note": "AYSO Region 114 advanced teams for fall 2027. Sign up online at least three days before, and get there 15 minutes early.",
+    "url": "https://ayso114.tryoutos.com/",
+    "foundOn": "2026-12-31",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "long-beach-united-ayso-u11-u12-january-2027",
+    "club": "Long Beach United",
+    "ages": [
+      "U11",
+      "U12"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "AYSO"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-23",
+        "start": "11:00",
+        "end": "12:30",
+        "place": "Heartwell Park, Soccer Field 8, Long Beach"
+      }
+    ],
+    "note": "AYSO Region 114 advanced teams for fall 2027. Sign up online at least three days before, and get there 15 minutes early.",
+    "url": "https://ayso114.tryoutos.com/",
+    "foundOn": "2026-12-31",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "long-beach-united-ayso-u13-u14-january-2027",
+    "club": "Long Beach United",
+    "ages": [
+      "U13",
+      "U14"
+    ],
+    "gender": "Boys and girls",
+    "levels": [
+      "AYSO"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-01-23",
+        "start": "13:00",
+        "end": "14:30",
+        "place": "Heartwell Park, Soccer Field 8, Long Beach"
+      }
+    ],
+    "note": "AYSO Region 114 advanced teams for fall 2027. Sign up online at least three days before, and get there 15 minutes early.",
+    "url": "https://ayso114.tryoutos.com/",
+    "foundOn": "2026-12-31",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "fcgs-force-pasadena-boys-u10-u15-march-2027",
+    "club": "FCGS Force Soccer",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Boys",
+    "levels": [
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-01",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-03",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-08",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-10",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      }
+    ],
+    "note": "For the 2027/28 season. Beginners and experienced players are both welcome. The club has not posted times yet.",
+    "url": "https://fcgsforce.com/tryouts",
+    "foundOn": "2026-12-31",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "fcgs-force-pasadena-girls-u10-u15-march-2027",
+    "club": "FCGS Force Soccer",
+    "ages": [
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15"
+    ],
+    "gender": "Girls",
+    "levels": [
+      "SOCAL"
+    ],
+    "region": "Los Angeles Area",
+    "starts": "on",
+    "sessions": [
+      {
+        "date": "2027-03-02",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-04",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-09",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      },
+      {
+        "date": "2027-03-11",
+        "place": "Blair High School, 1201 S Marengo Ave, Pasadena"
+      }
+    ],
+    "note": "For the 2027/28 season. Beginners and experienced players are both welcome. The club has not posted times yet.",
+    "url": "https://fcgsforce.com/tryouts",
+    "foundOn": "2026-12-31",
+    "checkedOn": "2026-12-31"
   }
 ]

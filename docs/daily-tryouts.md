@@ -74,7 +74,8 @@ Add a club here when you find a page worth checking again. Remove one that has b
 
 | Club | Region | Page |
 | --- | --- | --- |
-| FCGS Force Soccer | Los Angeles | https://fcgsforce.com/tryouts |
+| FCGS Force Soccer (Bell Gardens, Los Angeles and Chino dates still to come) | Los Angeles | https://fcgsforce.com/tryouts |
+| Long Beach United, AYSO Region 114 (dates show in a browser only) | Los Angeles | https://ayso114.tryoutos.com/ |
 | Juventus Academy Los Angeles | Los Angeles | https://www.juveacademyla.com/tryouts |
 | Legends FC (links to every branch) | LA, OC, IE, SD | https://www.legendsfc.net/tryouts-2027 |
 | FRAM Soccer Club | Los Angeles | https://www.framsoccer.com/tryoutregistration |
