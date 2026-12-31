@@ -1,0 +1,64 @@
+{
+  "title": "When can college soccer coaches contact you? Dates by division",
+  "description": "College soccer recruiting dates for 2026/27: when Division I, II, III and NAIA coaches can call, meet you or pay for a visit, and what you can do first.",
+  "intro": "For NCAA Division I, June 15 after your sophomore year. Division II, Division III and NAIA coaches can call, text or email before that. Meeting in person and paid visits have later dates.",
+  "topic": "Playing",
+  "photo": "sit",
+  "published": "2026-12-31",
+  "body": [
+    "These are the 2026/27 rules, and the dates in the table are the same for men’s and women’s soccer. Other sports have different ones, so don’t go by what a friend in lacrosse or baseball tells you.",
+    { "h2": "The dates, side by side" },
+    {
+      "table": {
+        "head": ["College level", "Calls, texts, emails", "Meeting you off campus", "A visit the college pays for"],
+        "rows": [
+          ["NCAA Division I", "June 15 after sophomore year", "August 1 before junior year", "August 1 before junior year"],
+          ["NCAA Division II", "Any time", "June 15 before junior year", "June 15 before junior year"],
+          ["NCAA Division III", "Any time", "After sophomore year ends", "January 1 of junior year"],
+          ["NAIA", "Any time", "No recruiting calendar", "Ask the college"]
+        ]
+      }
+    },
+    "If you’re a sophomore now, that makes your Division I dates June 15 and August 1, 2027.",
+    { "h2": "If you write to a Division I coach first" },
+    "You can send an email whenever you like. What the coach can say back is limited. Before June 15, a reply can explain the rules or send you to the admissions office. It can’t start recruiting you or talk up the soccer program.",
+    "Calling doesn’t get around it. A Division I soccer coach can’t take a call from you or your parents before that date either.",
+    "So if you’re a freshman and a Division I coach sends a dull answer, or none, don’t read much into it. Information about the college’s soccer camps is different. They can send that at any age.",
+    { "h2": "Visiting a campus" },
+    "An official visit is one the college pays for. An unofficial visit is one your family pays for, and you can take as many of those as you want.",
+    "Division I has a catch. Until August 1 before your junior year, an unofficial visit can’t involve the athletics department. That means no meeting with the coach, no tour of the soccer facilities and no free tickets.",
+    "Before an official visit to a Division I or II college, you have to register with the NCAA Eligibility Center, and the college needs your high school transcripts.",
+    { "h2": "Why a coach walks past you at a game" },
+    "The NCAA counts it as contact when a coach says more than hello to you or your family, face to face, away from the college. In Divisions II and III, a coach also can’t talk recruiting with you at a game until you’ve finished for the day and your coach has let you go.",
+    "Keep that in mind at a [tournament](/tournaments) with college coaches on the sideline. One who watches and leaves without a word may be following the rules.",
+    { "h2": "Weeks when Division I coaches can’t see you" },
+    "In a dead period, coaches can’t watch you play, meet you or host you on campus. They can still call and write if you’re old enough. For Division I soccer in 2026/27, these are the ones left:",
+    {
+      "list": [
+        "**Women’s soccer:** through January 6, and again from July 28 to 31.",
+        "**Men’s soccer:** none left on the calendar the NCAA updated on November 30."
+      ]
+    },
+    { "h2": "Community colleges in California" },
+    "They belong to a separate group, the 3C2A, with its own recruiting rules. Don’t assume the NCAA dates apply. Ask the coach at the college you like what they’re allowed to do.",
+    { "h2": "What to do at each age" },
+    {
+      "steps": [
+        "**Freshman:** keep your grades up and save game video. Division II, Division III and NAIA coaches can already answer you.",
+        "**Sophomore:** make a list of colleges you’d want to attend even without soccer, and write to the coaches before June 15.",
+        "**Junior:** the dates in the table open up. Ask each coach where you stand and when you could visit."
+      ]
+    },
+    "If a coach offers you a spot out loud and you say yes, that’s a verbal commitment. The NCAA says it doesn’t bind you or the college.",
+    "Playing for your school this winter? Read [what you can and can’t play in during the high school season](/articles/high-school-and-club-soccer-same-season) before you say yes to a showcase."
+  ],
+  "sources": [
+    { "name": "NCAA Division I Manual, 2026-27: Bylaw 13, recruiting (PDF)", "url": "https://web3.ncaa.org/lsdbi/reports/getReport/90008" },
+    { "name": "NCAA Division II off-campus recruiting guide, 2026-27 (PDF)", "url": "https://ncaaorg.s3.amazonaws.com/compliance/recruiting/calendar/2026-27/2026-27D2REC_RecGuide.pdf" },
+    { "name": "NCAA Division III Manual: Bylaw 13, recruiting (PDF)", "url": "https://web3.ncaa.org/lsdbi/reports/getReport/90011" },
+    { "name": "NCAA Division I recruiting calendar for soccer and other sports, 2026-27 (PDF)", "url": "https://ncaaorg.s3.amazonaws.com/compliance/recruiting/calendar/2026-27/2026%E2%80%9327D1Rec_OtherRecruitingCalendar.pdf" },
+    { "name": "NCAA Guide for the College-Bound Student-Athlete, 2026-27 (PDF)", "url": "http://fs.ncaa.org/Docs/eligibility_center/Student_Resources/CBSA.pdf" },
+    { "name": "NAIA: information for parents", "url": "https://www.naia.org/student-athletes/prospective/parents/" },
+    { "name": "3C2A: 2026-27 constitution and bylaws for California community colleges", "url": "https://www.cccaasports.org/Constitution/Constitution26-27" }
+  ]
+}
