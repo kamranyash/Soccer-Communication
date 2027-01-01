@@ -105,6 +105,9 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | San Clemente Surf | Orange County | https://scsurfsoccer.com/join-surf/ |
 | Anaheim FC | Orange County | https://www.anaheimfc.org/ |
 | West Coast FC (March and April dates still to come) | Orange County | https://westcoastfc.org/club/tryouts |
+| South Huntington Beach Community Soccer Club, AYSO Region 56 | Orange County | https://ayso.bluesombrero.com/Default.aspx?tabid=855219 |
+| AYSO Region 55 Huntington Beach | Orange County | https://www.ayso55.org/Default.aspx?tabid=971371 |
+| AYSO Irvine, Region 213 (16U dates still to come; skip its "Olders" rows, they are this season's teams) | Orange County | https://www.ayso213.org/Default.aspx?tabid=865535 |
 | City SC Southwest | Inland Empire | https://cityscsouthwest.com/join/ |
 | Lake SC, Lake Elsinore | Inland Empire | https://lakesc.com/tryouts/ |
 | Southwest SC | Inland Empire | https://www.southwestsc.org/register |
