@@ -1,0 +1,65 @@
+{
+  "title": "Soccer handball rule: when it’s a foul and when it isn’t",
+  "description": "What counts as a handball in soccer in 2026/27, where the arm starts, when an accident still gets called, and how high school rules differ from club.",
+  "intro": "Ball touches arm isn’t enough. It’s a foul if the player meant it, or if the arm was making their body bigger for no good reason. You also can’t score with your arm, even by accident.",
+  "topic": "Rules",
+  "photo": "net",
+  "published": "2027-01-01",
+  "body": [
+    "A shot hits a defender’s arm and half the sideline yells for it. The first thing the rule says, once it has told you where the arm starts, is that not every touch is an offense.",
+    { "h2": "Where the arm starts" },
+    "Draw a line level with the bottom of the armpit. Below it is arm. Above it is shoulder, and playing the ball with your shoulder is fine.",
+    { "h2": "The three ways it’s a foul" },
+    {
+      "list": [
+        "**On purpose.** Moving the hand or arm toward the ball is the usual sign.",
+        "**Making the body bigger.** The arm is somewhere the player’s movement doesn’t explain, and the ball hits it. The player doesn’t have to mean it.",
+        "**Scoring.** A goal doesn’t count if it goes in off the scorer’s hand or arm, or if they score right after the ball touched it. An accident makes no difference here."
+      ]
+    },
+    "The second one is the hard one. Arms move when you run, jump and turn, so an arm that’s out isn’t a foul by itself. The referee has to decide if its position fits what the player was doing. Two good referees can see the same play differently.",
+    { "h2": "Common plays, club and high school" },
+    "SOCAL plays by the Laws of the Game, with some exceptions of its own. High school teams in the CIF Southern Section play under the national high school rules, and at least one line there is different.",
+    {
+      "table": {
+        "head": ["What happened", "Laws of the Game", "High school"],
+        "rows": [
+          ["Defender moves a hand to the ball", "Foul", "Foul"],
+          ["Ball goes in off the scorer’s arm by accident", "No goal", "No goal"],
+          ["Ball hits an attacker’s arm by accident and a teammate scores", "Goal counts", "Foul, if the touch led directly to the chance"]
+        ]
+      }
+    },
+    "That last row used to be a foul under the Laws too. They dropped it in 2021, so a parent who learned the rule before then may still go by the old one.",
+    { "h2": "Blocking a ball to the face" },
+    "The Laws don’t mention this one. Michigan’s high school association, in a short lesson on the rule, says a player who puts a hand up by instinct to protect their face hasn’t committed a handball. AYSO tells its 7U and 8U referees not to punish a child for protecting themselves, and to look for players who mean to use the hand.",
+    { "h2": "Free kick, penalty or card" },
+    "A handball is a direct free kick, so the other team can shoot straight from it. If a defender does it in their own penalty area, it’s a penalty kick. AYSO’s 7U and 8U games are different: no penalty area, no penalties, and every free kick is indirect.",
+    "A handball doesn’t mean a card by itself. Under the Laws, these do:",
+    {
+      "list": [
+        "**Yellow:** stopping a promising attack, unless it was an accident and a penalty is given.",
+        "**Yellow:** trying to score with the hand, even if it misses.",
+        "**Yellow:** stopping a goal or a clear chance by accident, when a penalty is given.",
+        "**Red:** stopping a goal or a clear chance on purpose, anywhere on the field. The keeper in their own penalty area is the exception."
+      ]
+    },
+    "An accidental handball outside the player’s own penalty area is also a red if it stops a goal or a clear chance. If the referee lets play go on and the other team scores anyway, the defender gets no card. In SOCAL, a red card means missing at least one game.",
+    { "h2": "What the goalkeeper can’t pick up" },
+    "Outside the penalty area, the keeper is treated like everyone else. Inside it, they still can’t use their hands on a ball a teammate kicked to them on purpose, or one that came straight from a teammate’s throw-in. They also can’t let the ball go and pick it up again before someone else touches it.",
+    "Those give the other team an indirect free kick, not a penalty.",
+    { "h2": "How to practice it" },
+    "Have a friend shoot from about ten steps away while you block. Keep your arms close and let them move only as much as your run needs. Do it at the speed you’d play, because standing still with your hands behind your back doesn’t teach you to turn.",
+    "The other call that splits a sideline is [offside](/articles/offside-rule-explained). You can practice both in a [pickup game](/pickup), where there’s no referee to blame."
+  ],
+  "sources": [
+    { "name": "IFAB Laws of the Game: Law 12, fouls and misconduct, with FAQs", "url": "https://www.theifab.com/laws/latest/fouls-and-misconduct/" },
+    { "name": "IFAB Laws of the Game 2026/27, with Law 14 on penalty kicks (PDF)", "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en" },
+    { "name": "FIFA: the 2021 change to the handball Law", "url": "https://inside.fifa.com/refereeing/media-releases/the-ifab-clarifies-handball-law-and-confirms-decision-on-concussion-substitute-t" },
+    { "name": "NFHS: comparison of high school, college and IFAB soccer rules, 2026-27 (PDF)", "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf" },
+    { "name": "CIF Southern Section soccer rules, 2026-27 (PDF)", "url": "https://cifss.org/wp-content/uploads/2026/07/Soccer-2026-27-Blue-Book.pdf" },
+    { "name": "Michigan High School Athletic Association: soccer handling", "url": "https://www.mhsaa.com/sports/boys-soccer/stories/be-referee-soccer-handling" },
+    { "name": "AYSO: guide for 7U and 8U referees", "url": "https://wiki.ayso.org/wiki/8U_Official" },
+    { "name": "SOCAL Soccer League Handbook, 2026/27", "url": "https://docs.google.com/document/d/1YFsz467E0DVdZwOfTE2D0724YaDWQIaoiSIr1aA3VjU/edit" }
+  ]
+}
