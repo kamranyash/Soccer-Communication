@@ -123,7 +123,7 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | Coronado Youth Soccer | San Diego | https://coronadoyouthsoccerleague.com/club/tryouts |
 | San Diego Crusaders | San Diego | https://crusaderssoccer.org/events/tryouts/ |
 | La Jolla Impact | San Diego | https://lajollasoccer.org/club/2027-28tryouts |
-| City SC Carlsbad (girls dates still to come) | San Diego | https://ourcitysc.com/join/ |
+| City SC Carlsbad (U16 to U19 dates still to come) | San Diego | https://ourcitysc.com/join/ |
 | City SC Chula Vista | San Diego | https://cityscchulavista.com/join/ |
 | Vaqueros FC | San Diego | https://www.vaquerosfc.org/tryouts |
 | FC Balboa (its 2026 dates higher up the page are last season's) | San Diego | https://www.fcbalboa.org/tryouts |
@@ -135,6 +135,7 @@ Add a club here when you find a page worth checking again. Remove one that has b
 | San Diego Sockers Youth (Cardiff and Rancho Santa Fe) | San Diego | https://www.sdsockersyouth.org/join |
 | Sporting San Diego | San Diego | https://sportingsd.com/club/tryouts |
 | City SC San Marcos (U10 to U19 dates still to come) | San Diego | https://cityscsanmarcos.com/join/ |
+| Athletic Soccer Club San Marcos (March times still to come) | San Diego | https://athleticsoccerclub.org/register/california/socal-locations/sanmarcos/ |
 | Ventura County Fusion | Ventura | https://www.vcfusion.com/team-3 |
 | Ventura Surf (no dates on its site yet) | Ventura | https://venturasurfsoccer.com/join/ |
 | Valley United SC (no dates on its site yet, adding Thousand Oaks in March) | LA, Ventura | https://valleyunitedsoccerclub.com/tryouts/ |
